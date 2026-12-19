@@ -1,5 +1,18 @@
 [
   {
+    "id": 1797677583720,
+    "title": "Закулисье Реальности",
+    "type": "movie",
+    "year": 2026,
+    "genres": [
+      "ужасы"
+    ],
+    "rating": 7,
+    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10853012/1b107a37-1e3b-4fb1-8b0f-0725d69f45cc/3840x",
+    "link": "https://www.kinopoisk.ru/film/5452841/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": true
+  },
+  {
     "id": 1797677487051,
     "title": "Обитель зла",
     "type": "movie",
