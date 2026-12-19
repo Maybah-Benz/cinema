@@ -1,5 +1,20 @@
 [
   {
+    "id": 1797677693116,
+    "title": "Вот это Драма!",
+    "type": "movie",
+    "year": 2026,
+    "genres": [
+      "драма",
+      "мелодрама",
+      "комедия"
+    ],
+    "rating": 8.5,
+    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10768063/7f6c90d5-9e6f-4977-8e68-7ad2b054ffbe/3840x",
+    "link": "https://www.kinopoisk.ru/film/6530127/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": true
+  },
+  {
     "id": 1797677583720,
     "title": "Закулисье Реальности",
     "type": "movie",
