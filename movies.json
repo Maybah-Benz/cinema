@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": 1797677064053,
+    "title": "Обсессия",
+    "type": "movie",
+    "year": 2026,
+    "genres": [
+      "ужасы"
+    ],
+    "rating": 10,
+    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10812607/91ce01f1-900b-40c4-810f-9c596c655e59/3840x",
+    "link": "https://www.kinopoisk.ru/film/10355286/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": true
+  }
+]
