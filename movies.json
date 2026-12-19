@@ -1,5 +1,19 @@
 [
   {
+    "id": 1797712689758,
+    "title": "Субстанция",
+    "type": "movie",
+    "year": 2024,
+    "genres": [
+      "ужасы",
+      "драма"
+    ],
+    "rating": 7.5,
+    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1898899/ea9b46e9-1b6e-4547-89e9-d0bab1b7422f/1080x",
+    "link": "https://www.kinopoisk.ru/film/4860213/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false
+  },
+  {
     "id": 1797695201897,
     "title": "Тренировочный День",
     "type": "movie",
