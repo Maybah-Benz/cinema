@@ -167,7 +167,7 @@
       <input type="number" id="f-rating" placeholder="Оценка (1 - 10)" step="0.1" min="1" max="10" required />
     </div>
     <input type="url" id="f-poster" placeholder="Ссылка на постер (необязательно)" />
-    <textarea id="f-review" rows="2" placeholder="Короткая заметка или впечатление..."></textarea>
+        <input type="url" id="f-link" placeholder="Ссылка на фильм (необязательно)" />
     <label class="checkbox-label">
       <input type="checkbox" id="f-best" />
       <span>Добавить в подборку «Лучшее за этот год»</span>
@@ -352,7 +352,15 @@
       const gd = document.createElement('div'); gd.className = 'genres';
       if (item.genres) item.genres.forEach(g => { const tg = document.createElement('span'); tg.className = 'genre-tag'; tg.textContent = g; gd.appendChild(tg); });
       bd.appendChild(gd);
-      if (item.review) { const rv = document.createElement('div'); rv.className = 'review'; rv.textContent = item.review; bd.appendChild(rv); }
+         if (item.link) {
+     c.style.cursor = 'pointer';
+     c.title = 'Открыть страницу фильма';
+     c.onclick = (e) => {
+       if (e.target.closest('button')) return;
+       window.open(item.link, '_blank', 'noopener,noreferrer');
+     };
+   }
+
       const ac = document.createElement('div'); ac.className = 'card-actions';
       const db = document.createElement('button'); db.className = 'btn-del'; db.textContent = 'Удалить'; db.onclick = () => deleteItem(item.id);
       ac.appendChild(db); bd.appendChild(ac);
@@ -373,7 +381,7 @@
       genres: document.getElementById('f-genres').value.split(',').map(s => s.trim().toLowerCase()).filter(Boolean),
       rating: Number(document.getElementById('f-rating').value),
       poster: document.getElementById('f-poster').value.trim() || null,
-      review: document.getElementById('f-review').value.trim() || null,
+      link: document.getElementById('f-link').value.trim() || null,
       is_best_of_year: document.getElementById('f-best').checked
     };
     const updated = new Array(newItem).concat(items);
