@@ -1,5 +1,20 @@
 [
   {
+    "id": 1797715575427,
+    "title": "Солнцестояние",
+    "type": "movie",
+    "year": 2019,
+    "genres": [
+      "ужасы",
+      "драма",
+      "триллер"
+    ],
+    "rating": 7.8,
+    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/6201401/6702b172-f680-4f90-9e36-a230aba89735/1080x",
+    "link": "https://www.kinopoisk.ru/film/1178137/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false
+  },
+  {
     "id": 1797715374457,
     "title": "Старикам тут не Место",
     "type": "movie",
