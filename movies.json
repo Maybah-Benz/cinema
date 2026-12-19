@@ -1,5 +1,18 @@
 [
   {
+    "id": 1797694276510,
+    "title": "28 Лет Спустя: Храм костей",
+    "type": "movie",
+    "year": 2026,
+    "genres": [
+      "ужасы"
+    ],
+    "rating": 6.3,
+    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10703959/b62b0521-f61b-48dd-8fbc-993faa07933c/3840x",
+    "link": "https://www.kinopoisk.ru/film/6745035/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false
+  },
+  {
     "id": 1797694171134,
     "title": "28 Лет Спустя",
     "type": "movie",
