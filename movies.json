@@ -1,5 +1,18 @@
 [
   {
+    "id": 1797693324356,
+    "title": "Восстание Зловещих Мертвецов",
+    "type": "movie",
+    "year": 2023,
+    "genres": [
+      "ужасы"
+    ],
+    "rating": 8.2,
+    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/4483445/dc018659-fcf0-4d7b-9a41-958eca4a7f97/3840x",
+    "link": "https://www.kinopoisk.ru/film/1446132/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false
+  },
+  {
     "id": 1797693186992,
     "title": "Зловещие Мертвецы: Черная книга",
     "type": "movie",
