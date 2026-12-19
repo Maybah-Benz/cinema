@@ -1,5 +1,19 @@
 [
   {
+    "id": 1797694171134,
+    "title": "28 Лет Спустя",
+    "type": "movie",
+    "year": 2025,
+    "genres": [
+      "ужасы",
+      "боевик"
+    ],
+    "rating": 6.5,
+    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10671298/3db3b016-df82-4002-bfc7-38e1856d7375/3840x",
+    "link": "https://www.kinopoisk.ru/film/5445182/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false
+  },
+  {
     "id": 1797694085827,
     "title": "28 Недель Спустя",
     "type": "movie",
