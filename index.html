@@ -73,7 +73,7 @@
     .genres { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
     .genre-tag { background: var(--bg); color: var(--muted); font-size: 0.75rem; padding: 3px 8px; border-radius: 4px; }
     .review { font-size: 0.85rem; color: #d1d5db; margin-top: 6px; line-height: 1.4; }
-    .card-actions { margin-top: auto; padding-top: 10px; display: flex; justify-content: flex-end; gap: 8px; }
+    .card-actions { margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .btn-del {
       background: transparent; border: 1px solid #4b2323; color: #f87171;
       padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8rem;
@@ -386,16 +386,18 @@
     document.getElementById('modal').classList.add('open');
   }
 
-  function editItem(id) {
+   function editItem(id) {
     if (!getToken()) setSecret();
-    const item = items.find(i => i.id === id);
+    const item = items.find(i => String(i.id) === String(id));
     if (!item) return;
-    editId = id;
+    editId = item.id;
+    const form = document.querySelector('#modal form');
+    if (form) form.reset();
     document.getElementById('modal-title').textContent = 'Редактировать запись';
     document.getElementById('f-title').value = item.title || '';
     document.getElementById('f-type').value = item.type || 'movie';
     document.getElementById('f-year').value = item.year || '';
-    document.getElementById('f-genres').value = (item.genres || new Array()).join(', ');
+    document.getElementById('f-genres').value = Array.isArray(item.genres) ? item.genres.join(', ') : '';
     document.getElementById('f-rating').value = item.rating || '';
     document.getElementById('f-poster').value = item.poster || '';
     document.getElementById('f-link').value = item.link || '';
