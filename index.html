@@ -430,10 +430,7 @@
       closeModal();
     }
   }
-      e.target.reset();
-      closeModal();
-  }
-
+ 
   async function deleteItem(id) {
     if (!confirm('Удалить запись?')) return;
     const updated = items.filter(i => i.id !== id);
