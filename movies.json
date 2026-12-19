@@ -1,0 +1,15 @@
+[
+  {
+    "id": 1797672789123,
+    "title": "Обсессия",
+    "type": "movie",
+    "year": 2026,
+    "genres": [
+      "ужасы"
+    ],
+    "rating": 10,
+    "poster": "https://zvezda-kino.ru/upload/iblock/411/91qimezdqwmtik9g2xpxh3g8g7zq0941.jpeg",
+    "review": null,
+    "is_best_of_year": true
+  }
+]
