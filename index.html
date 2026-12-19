@@ -78,11 +78,13 @@
       background: transparent; border: 1px solid #4b2323; color: #f87171;
       padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8rem;
     }
-    .btn-del:hover { background: #4b2323; }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none;
-      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+      .btn-edit {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.9rem;
+      display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+      transition: 0.2s;
     }
+    .btn-edit:hover { background: var(--border); color: var(--text); }
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
@@ -153,7 +155,7 @@
 
 <div class="modal-backdrop" id="modal">
   <form class="modal" onsubmit="saveItem(event)">
-    <h2>Добавить в коллекцию</h2>
+    <h2 id="modal-title">Добавить в коллекцию</h2>
     <input type="text" id="f-title" placeholder="Название фильма или сериала" required />
     <div class="row-2">
       <select id="f-type">
@@ -337,7 +339,12 @@
     list.forEach(item => {
       const c = document.createElement('div'); c.className = 'card';
       const w = document.createElement('div'); w.className = 'poster-wrap';
-      const rt = document.createElement('div'); rt.className = 'badge-rating'; rt.textContent = '★ ' + Number(item.rating).toFixed(1); w.appendChild(rt);
+       const score = Math.max(1, Math.min(10, Number(item.rating)));
+ const hue = Math.round(((score - 1) / 9) * 120);
+ const rt = document.createElement('div'); rt.className = 'badge-rating';
+ rt.style.color = 'hsl(' + hue + ', 90%, 60%)';
+ rt.style.borderColor = 'hsla(' + hue + ', 90%, 55%, 0.45)';
+ rt.textContent = '★ ' + score.toFixed(1); w.appendChild(rt);
       if (item.is_best_of_year) { const bs = document.createElement('div'); bs.className = 'badge-best'; bs.textContent = 'Топ года'; w.appendChild(bs); }
       if (item.poster) {
         const im = document.createElement('img'); im.src = item.poster; im.alt = item.title;
@@ -362,19 +369,49 @@
    }
 
       const ac = document.createElement('div'); ac.className = 'card-actions';
+      const eb = document.createElement('button'); eb.className = 'btn-edit'; eb.innerHTML = '⚙'; eb.title = 'Редактировать'; eb.onclick = () => editItem(item.id);
       const db = document.createElement('button'); db.className = 'btn-del'; db.textContent = 'Удалить'; db.onclick = () => deleteItem(item.id);
-      ac.appendChild(db); bd.appendChild(ac);
+      ac.appendChild(eb); ac.appendChild(db); bd.appendChild(ac);
       c.appendChild(w); c.appendChild(bd); grid.appendChild(c);
     });
   }
 
-  function openModal() { if (!getToken()) setSecret(); document.getElementById('modal').classList.add('open'); }
-  function closeModal() { document.getElementById('modal').classList.remove('open'); }
+   let editId = null;
+
+  function openModal() {
+    if (!getToken()) setSecret();
+    editId = null;
+    document.getElementById('modal-title').textContent = 'Добавить в коллекцию';
+    document.querySelector('#modal form').reset();
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function editItem(id) {
+    if (!getToken()) setSecret();
+    const item = items.find(i => i.id === id);
+    if (!item) return;
+    editId = id;
+    document.getElementById('modal-title').textContent = 'Редактировать запись';
+    document.getElementById('f-title').value = item.title || '';
+    document.getElementById('f-type').value = item.type || 'movie';
+    document.getElementById('f-year').value = item.year || '';
+    document.getElementById('f-genres').value = (item.genres || new Array()).join(', ');
+    document.getElementById('f-rating').value = item.rating || '';
+    document.getElementById('f-poster').value = item.poster || '';
+    document.getElementById('f-link').value = item.link || '';
+    document.getElementById('f-best').checked = Boolean(item.is_best_of_year);
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function closeModal() {
+    editId = null;
+    document.getElementById('modal').classList.remove('open');
+  }
 
   async function saveItem(e) {
     e.preventDefault();
-    const newItem = {
-      id: Date.now(),
+    const itemData = {
+      id: editId || Date.now(),
       title: document.getElementById('f-title').value.trim(),
       type: document.getElementById('f-type').value,
       year: Number(document.getElementById('f-year').value),
@@ -384,9 +421,15 @@
       link: document.getElementById('f-link').value.trim() || null,
       is_best_of_year: document.getElementById('f-best').checked
     };
-    const updated = new Array(newItem).concat(items);
+    const updated = editId
+      ? items.map(i => i.id === editId ? itemData : i)
+      : new Array(itemData).concat(items);
     const ok = await syncToGitHub(updated);
     if (ok) {
+      e.target.reset();
+      closeModal();
+    }
+  }
       e.target.reset();
       closeModal();
     }
