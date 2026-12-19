@@ -1,5 +1,19 @@
 [
   {
+    "id": 1797713259557,
+    "title": "На Вершине",
+    "type": "movie",
+    "year": 2026,
+    "genres": [
+      "боевик",
+      "триллер"
+    ],
+    "rating": 7.8,
+    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/4486362/811bbc51-d387-48e8-a3bc-cd6b6410af51/1080x",
+    "link": "https://www.kinopoisk.ru/film/6553387/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false
+  },
+  {
     "id": 1797713084820,
     "title": "Бесславные Ублюдки",
     "type": "movie",
