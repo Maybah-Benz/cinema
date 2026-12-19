@@ -1,5 +1,19 @@
 [
   {
+    "id": 1797693638993,
+    "title": "Клара и Солнце",
+    "type": "movie",
+    "year": 2026,
+    "genres": [
+      "фантастика",
+      "драма"
+    ],
+    "rating": 7,
+    "poster": "https://news.store.rambler.ru/img/1e85718c6d8c33bf0d2371cadf3bc75f?img-format=avif&img-1-resize=width:1280",
+    "link": "https://www.kinopoisk.ru/film/5450043/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false
+  },
+  {
     "id": 1797693495719,
     "title": "Искатели Могил 2",
     "type": "movie",
