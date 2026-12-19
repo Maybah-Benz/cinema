@@ -1,5 +1,20 @@
 [
   {
+    "id": 1797677487051,
+    "title": "Обитель зла",
+    "type": "movie",
+    "year": 2026,
+    "genres": [
+      "ужасы",
+      "боевик",
+      "чёрная комедия"
+    ],
+    "rating": 10,
+    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10809116/3fd06fd1-3942-451a-8ec7-e52d8e88ed3d/3840x",
+    "link": "https://www.kinopoisk.ru/film/7378605/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": true
+  },
+  {
     "id": 1797677351651,
     "title": "Орудия",
     "type": "movie",
