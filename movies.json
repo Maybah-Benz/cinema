@@ -1,5 +1,18 @@
 [
   {
+    "id": 1797693095025,
+    "title": "Зловещие Мертвецы: Пекло",
+    "type": "movie",
+    "year": 2026,
+    "genres": [
+      "ужасы"
+    ],
+    "rating": 8.5,
+    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/4486362/b4a01028-1718-40eb-b24b-652c4b3cf2bf/3840x",
+    "link": "https://www.kinopoisk.ru/film/5463793/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": true
+  },
+  {
     "id": 1797692962350,
     "title": "Микки 17",
     "type": "movie",
