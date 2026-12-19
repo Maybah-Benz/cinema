@@ -1,5 +1,19 @@
 [
   {
+    "id": 1797693739015,
+    "title": "Выход 8",
+    "type": "movie",
+    "year": 2025,
+    "genres": [
+      "ужасы",
+      "драма"
+    ],
+    "rating": 7,
+    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/4716873/91b71c6a-dc55-4574-9226-894943d77a5c/3840x",
+    "link": "https://www.kinopoisk.ru/film/7519616/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false
+  },
+  {
     "id": 1797693638993,
     "title": "Клара и Солнце",
     "type": "movie",
