@@ -1,5 +1,19 @@
 [
   {
+    "id": 1797694486896,
+    "title": "Варвар",
+    "type": "movie",
+    "year": 2022,
+    "genres": [
+      "ужасы",
+      "триллер"
+    ],
+    "rating": 6.7,
+    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/4486454/bbfabe51-fe82-4f91-b9a5-09709b41b67f/3840x",
+    "link": "https://www.kinopoisk.ru/film/4749790/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false
+  },
+  {
     "id": 1797694384999,
     "title": "Паразиты",
     "type": "movie",
