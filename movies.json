@@ -1,5 +1,20 @@
 [
   {
+    "id": 1797691891085,
+    "title": "Прайм-тайм",
+    "type": "movie",
+    "year": 2026,
+    "genres": [
+      "драма",
+      "биография",
+      "криминал"
+    ],
+    "rating": 8.5,
+    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10900341/e338c4ad-0f13-4557-ac29-af0df7494d5f/3840x",
+    "link": "https://www.kinopoisk.ru/film/7400696/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": true
+  },
+  {
     "id": 1797677693116,
     "title": "Вот это Драма!",
     "type": "movie",
