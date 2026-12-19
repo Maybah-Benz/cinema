@@ -1,5 +1,20 @@
 [
   {
+    "id": 1797677197809,
+    "title": "Компаньон",
+    "type": "movie",
+    "year": 2025,
+    "genres": [
+      "фантастика",
+      "триллер",
+      "чёрная комедия"
+    ],
+    "rating": 7,
+    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1898899/34a5e863-718b-4c09-8779-88b9d1441cee/3840x",
+    "link": "https://www.kinopoisk.ru/film/6275518/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false
+  },
+  {
     "id": 1797677064053,
     "title": "Обсессия",
     "type": "movie",
