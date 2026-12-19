@@ -1,5 +1,20 @@
 [
   {
+    "id": 1797691987843,
+    "title": "Одиссея",
+    "type": "movie",
+    "year": 2026,
+    "genres": [
+      "фэнтези",
+      "боевик",
+      "приключения"
+    ],
+    "rating": 8,
+    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10592371/b0bccf5e-1740-4c46-ae4a-3566f2710ea2/3840x",
+    "link": "https://www.kinopoisk.ru/film/6385370/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false
+  },
+  {
     "id": 1797691891085,
     "title": "Прайм-тайм",
     "type": "movie",
