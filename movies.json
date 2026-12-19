@@ -1,28 +1,15 @@
 [
   {
-    "id": 1797674122012,
-    "title": "Закулисье Реальности",
+    "id": 1797674210754,
+    "title": "в",
     "type": "movie",
-    "year": 2026,
+    "year": 2002,
     "genres": [
-      "ужасы"
+      "2"
     ],
-    "rating": 8,
-    "poster": "https://www.kinopoisk.ru/picture/4338876/",
+    "rating": 2,
+    "poster": null,
     "review": null,
-    "is_best_of_year": true
-  },
-  {
-    "id": 1797672789123,
-    "title": "Обсессия",
-    "type": "movie",
-    "year": 2026,
-    "genres": [
-      "ужасы"
-    ],
-    "rating": 10,
-    "poster": "https://zvezda-kino.ru/upload/iblock/411/91qimezdqwmtik9g2xpxh3g8g7zq0941.jpeg",
-    "review": null,
-    "is_best_of_year": true
+    "is_best_of_year": false
   }
 ]
