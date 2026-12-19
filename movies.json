@@ -1,5 +1,18 @@
 [
   {
+    "id": 1797693495719,
+    "title": "Искатели Могил 2",
+    "type": "movie",
+    "year": 2012,
+    "genres": [
+      "ужасы"
+    ],
+    "rating": 5.8,
+    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1777765/d5677471-04a6-4f9c-832e-b6da4d6b212e/3840x",
+    "link": "https://www.kinopoisk.ru/film/690133/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false
+  },
+  {
     "id": 1797693409775,
     "title": "Искатели Могил",
     "type": "movie",
