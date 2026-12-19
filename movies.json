@@ -1,5 +1,20 @@
 [
   {
+    "id": 1797694703087,
+    "title": "Прочь",
+    "type": "movie",
+    "year": 2017,
+    "genres": [
+      "ужасы",
+      "триллер",
+      "детектив"
+    ],
+    "rating": 7.9,
+    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1946459/65900897-7d4b-4b8b-9e32-81b871fc417e/3840x",
+    "link": "https://www.kinopoisk.ru/film/944708/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false
+  },
+  {
     "id": 1797694591485,
     "title": "Нет",
     "type": "movie",
