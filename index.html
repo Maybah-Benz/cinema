@@ -1896,7 +1896,7 @@
         im.replaceWith(fb);
       };
       right.appendChild(im);
-      mobBg.style.backgroundImage = 'url("' + item.poster.replace(/"/g, '\\"') + '")';
+      mobBg.style.backgroundImage = "url('" + encodeURI(item.poster) + "')";
     } else {
       const np = document.createElement('div');
       np.className = 'no-poster';
