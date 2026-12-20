@@ -1,0 +1,146 @@
+[
+  {
+    "id": "lotr",
+    "name": "Властелин Колец",
+    "kind": "top",
+    "icon_type": "url",
+    "icon": "icons/lotr.png",
+    "tint": true
+  },
+  {
+    "id": "harry-potter",
+    "name": "Гарри Поттер",
+    "kind": "top",
+    "icon_type": "url",
+    "icon": "icons/harry-potter.png",
+    "tint": true
+  },
+  {
+    "id": "marvel",
+    "name": "Марвел",
+    "kind": "top",
+    "icon_type": "url",
+    "icon": "icons/marvel.png",
+    "tint": true
+  },
+  {
+    "id": "star-wars",
+    "name": "Звёздные Войны",
+    "kind": "top",
+    "icon_type": "url",
+    "icon": "icons/icon-1797808593000.jpg",
+    "tint": true
+  },
+  {
+    "id": "fast",
+    "name": "Форсаж",
+    "kind": "franchise",
+    "icon_type": "svg",
+    "icon": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"32\" r=\"26\"/><circle cx=\"32\" cy=\"32\" r=\"5\"/><path d=\"M37 32H58M35.5 35.5L50.4 50.4M32 37V58M28.5 35.5L13.6 50.4M27 32H6M28.5 28.5L13.6 13.6M32 27V6M35.5 28.5L50.4 13.6\"/></svg>",
+    "tint": true
+  },
+  {
+    "id": "ufo",
+    "name": "Про НЛО",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/ufo.png",
+    "tint": true
+  },
+  {
+    "id": "knights",
+    "name": "Про Рыцарей",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/knights.png",
+    "tint": true
+  },
+  {
+    "id": "love",
+    "name": "Про Любовь",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/love.png",
+    "tint": true
+  },
+  {
+    "id": "tanks",
+    "name": "Про Танки",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/tanks.png",
+    "tint": true
+  },
+  {
+    "id": "space",
+    "name": "Про Космос",
+    "kind": "collection",
+    "icon_type": "svg",
+    "icon": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"32\" r=\"12\"/><ellipse cx=\"32\" cy=\"32\" rx=\"27\" ry=\"8\" transform=\"rotate(-25 32 32)\"/><path d=\"M10 12v6M7 15h6M52 8v4M50 10h4M54 50v4M52 52h4\"/></svg>",
+    "tint": true
+  },
+  {
+    "id": "war",
+    "name": "Про Войну",
+    "kind": "collection",
+    "icon_type": "svg",
+    "icon": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 40C10 24 20 14 32 14C44 14 54 24 54 40Z\"/><path d=\"M5 40H59\"/><path d=\"M5 40C8 48 14 50 20 50H44C50 50 56 48 59 40\"/><path d=\"M32 14V24\"/></svg>",
+    "tint": true
+  },
+  {
+    "id": "cowboys",
+    "name": "Про Ковбоев",
+    "kind": "collection",
+    "icon_type": "svg",
+    "icon": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 38C20 26 22 14 32 16C42 14 44 26 44 38\"/><path d=\"M20 32H44\"/><path d=\"M6 36C10 36 14 40 20 40H44C50 40 54 36 58 36C58 46 46 50 32 50C18 50 6 46 6 36Z\"/></svg>",
+    "tint": true
+  },
+  {
+    "id": "police",
+    "name": "Про Полицейских",
+    "kind": "collection",
+    "icon_type": "svg",
+    "icon": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 6L54 14V32C54 44 44 54 32 58C20 54 10 44 10 32V14Z\"/><path d=\"M32.0 20.0L35.2 28.6L44.4 29.0L37.2 34.7L39.6 43.5L32.0 38.5L24.4 43.5L26.8 34.7L19.6 29.0L28.8 28.6Z\"/></svg>",
+    "tint": true
+  },
+  {
+    "id": "crime",
+    "name": "Про Криминал",
+    "kind": "collection",
+    "icon_type": "svg",
+    "icon": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"21\" cy=\"42\" r=\"13\"/><circle cx=\"43\" cy=\"22\" r=\"13\"/><path d=\"M30 33L34 31\"/><circle cx=\"21\" cy=\"42\" r=\"3\"/><circle cx=\"43\" cy=\"22\" r=\"3\"/></svg>",
+    "tint": true
+  },
+  {
+    "id": "music",
+    "name": "Про Музыку",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/music.png",
+    "tint": true
+  },
+  {
+    "id": "pirates",
+    "name": "Про Пиратов",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/pirates.png",
+    "tint": true
+  },
+  {
+    "id": "ghosts",
+    "name": "Про Призраков",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/ghosts.png",
+    "tint": true
+  },
+  {
+    "id": "sport",
+    "name": "Про Спорт",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/sport.png",
+    "tint": true
+  }
+]
