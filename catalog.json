@@ -83,8 +83,8 @@
     "id": "war",
     "name": "Про Войну",
     "kind": "collection",
-    "icon_type": "svg",
-    "icon": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 40C10 24 20 14 32 14C44 14 54 24 54 40Z\"/><path d=\"M5 40H59\"/><path d=\"M5 40C8 48 14 50 20 50H44C50 50 56 48 59 40\"/><path d=\"M32 14V24\"/></svg>",
+    "icon_type": "url",
+    "icon": "icons/icon-1797810032593.png",
     "tint": true
   },
   {
