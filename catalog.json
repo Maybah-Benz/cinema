@@ -150,5 +150,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1797808872215.png",
     "tint": true
+  },
+  {
+    "id": "cmxwi4vda",
+    "name": "Пираты Карибского моря",
+    "kind": "franchise",
+    "icon_type": "url",
+    "icon": "icons/icon-1797810803001.png",
+    "tint": true
   }
 ]
