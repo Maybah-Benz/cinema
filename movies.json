@@ -632,7 +632,12 @@
     "rating": 9.2,
     "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/4486454/c5292109-642c-4ab0-894a-cc304e1bcec4/3840x",
     "link": "https://www.kinopoisk.ru/film/4664634/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "country": null,
+    "best_year": null,
+    "oscar_best_picture": true
   },
   {
     "id": 1797692134081,
