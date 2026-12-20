@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Мой Кинокаталог</title>
+  <script>try { if (localStorage.getItem('cinema_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
   <style>
@@ -16,6 +17,29 @@
       --text: #f3f4f6;
       --muted: #9ca3af;
       --border: #2a2e39;
+      --border-hover: #3f4556;
+      --header-bg: rgba(15, 16, 20, 0.92);
+      --overlay: rgba(15, 16, 20, 0.55);
+      --poster-bg: #131419;
+      --logo-text: #ffffff;
+      --danger: #f87171;
+      --del-border: #4b2323;
+      --ok: #4ade80;
+    }
+    :root[data-theme="light"] {
+      --bg: #f3f4f7;
+      --surface: #ffffff;
+      --text: #1b1d24;
+      --muted: #5f6675;
+      --border: #dde0e7;
+      --border-hover: #c3c8d3;
+      --header-bg: rgba(243, 244, 247, 0.92);
+      --overlay: rgba(243, 244, 247, 0.55);
+      --poster-bg: #e6e8ee;
+      --logo-text: #1b1d24;
+      --danger: #dc2626;
+      --del-border: #f3c4c4;
+      --ok: #15803d;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 60px; }
@@ -23,7 +47,7 @@
 
     /* ---------- ШАПКА ---------- */
     header {
-      background: rgba(15, 16, 20, 0.92);
+      background: var(--header-bg);
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
@@ -106,7 +130,7 @@
     /* ---------- ПОИСК ---------- */
     .blur-overlay {
       position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 40;
-      background: rgba(15, 16, 20, 0.55);
+      background: var(--overlay);
       -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
       opacity: 0; pointer-events: none; transition: opacity 0.2s;
     }
@@ -129,22 +153,9 @@
 
     /* ---------- ОСНОВНОЕ ---------- */
     .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
-    .section-bar { position: relative; display: flex; justify-content: center; align-items: center; min-height: 52px; margin: 6px 0 26px; }
-    .section-title {
-      background: var(--accent); color: #fff; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
-      padding: 10px 26px; border-radius: 12px; font-size: 1.05rem; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
-      max-width: calc(100% - 130px); text-align: center;
-    }
-    .fab {
-      position: absolute; right: 0; top: 50%; transform: translateY(-50%);
-      width: 48px; height: 48px; border-radius: 12px; border: none; cursor: pointer;
-      background: var(--accent); color: #fff; font-size: 2rem; line-height: 1; font-weight: 300;
-      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); transition: background 0.2s;
-      align-items: center; justify-content: center;
-    }
-    .fab:hover { background: var(--accent-hover); }
     .admin-only { display: none; }
-    body.is-admin .fab.admin-only { display: inline-flex; }
+    body.is-admin .icon-btn.admin-only { display: inline-flex; }
+    .nav-add { display: none; }
     body.is-admin .btn-block.admin-only { display: block; }
 
     input, select, textarea {
@@ -159,8 +170,8 @@
       background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
       display: flex; flex-direction: column; transition: transform 0.2s; position: relative;
     }
-    .card:hover { transform: translateY(-4px); border-color: #3f4556; }
-    .poster-wrap { position: relative; aspect-ratio: 2/3; background: #131419; overflow: hidden; }
+    .card:hover { transform: translateY(-4px); border-color: var(--border-hover); }
+    .poster-wrap { position: relative; aspect-ratio: 2/3; background: var(--poster-bg); overflow: hidden; }
     .poster-wrap img { width: 100%; height: 100%; object-fit: cover; }
     .no-poster {
       width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
@@ -189,7 +200,7 @@
     .card-actions { margin-top: auto; padding-top: 10px; display: none; justify-content: space-between; align-items: center; gap: 8px; }
     body.is-admin .card-actions { display: flex; }
     .btn-del {
-      background: transparent; border: 1px solid #4b2323; color: #f87171;
+      background: transparent; border: 1px solid var(--del-border); color: var(--danger);
       padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8rem;
     }
     .btn-edit {
@@ -219,8 +230,8 @@
     .modal h2 { font-size: 1.25rem; }
     .modal-sub { color: var(--muted); font-size: 0.88rem; line-height: 1.4; }
     .modal-msg { font-size: 0.88rem; min-height: 1.2em; color: var(--muted); }
-    .modal-msg.err { color: #f87171; }
-    .modal-msg.ok { color: #4ade80; }
+    .modal-msg.err { color: var(--danger); }
+    .modal-msg.ok { color: var(--ok); }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .checkbox-label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.95rem; }
     .checkbox-label input { width: auto; }
@@ -234,10 +245,10 @@
       padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 0.95rem;
     }
     .btn-secondary:hover { border-color: var(--accent); }
-    .btn-danger { background: transparent; color: #f87171; border: 1px solid #4b2323; padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 0.95rem; }
-    .btn-danger:hover { background: rgba(248, 113, 113, 0.1); }
+    .btn-danger { background: transparent; color: var(--danger); border: 1px solid var(--del-border); padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 0.95rem; }
+    .btn-danger:hover { background: rgba(220, 38, 38, 0.1); }
     .admin-status { font-size: 0.88rem; color: var(--muted); }
-    .admin-status.on { color: #4ade80; }
+    .admin-status.on { color: var(--ok); }
     .empty { text-align: center; color: var(--muted); padding: 48px 16px; }
 
     /* ---------- МОБИЛЬНАЯ ВЕРСИЯ ---------- */
@@ -252,6 +263,7 @@
       }
       .nav.open { display: flex; }
       .nav-btn { width: 100%; padding: 12px; font-size: 1rem; }
+      body.is-admin .nav-add { display: block; }
       .header-inner { justify-content: space-between; }
       .header-icons { margin-left: auto; }
       .container { padding: 16px; }
@@ -262,8 +274,6 @@
       .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .card-body { padding: 10px; }
       .card-title { font-size: 0.95rem; }
-      .section-title { font-size: 0.9rem; padding: 8px 16px; max-width: calc(100% - 110px); }
-      .fab { width: 42px; height: 42px; }
       .row-2 { grid-template-columns: 1fr; }
     }
   </style>
@@ -302,7 +312,7 @@
           <rect x="160" y="265" width="16" height="22" rx="4"/>
           <rect x="160" y="305" width="16" height="20" rx="4"/>
         </g>
-        <text x="262" y="425" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="12" fill="#ffffff" text-anchor="middle">films</text>
+        <text x="262" y="425" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="12" style="fill:var(--logo-text)" text-anchor="middle">films</text>
       </svg>
     </div>
     <!-- ===== конец блока логотипа ===== -->
@@ -314,9 +324,13 @@
       <button class="nav-btn" data-view="anime" onclick="setView('anime')">Аниме</button>
       <button class="nav-btn" data-view="best" onclick="setView('best')">Лучшее за год</button>
       <button class="nav-btn" data-view="catalog" id="nav-catalog" onclick="toggleCatalog()">Каталог</button>
+      <button class="nav-btn nav-add" onclick="closeMenu(); openModal()">+ Добавить фильм</button>
     </nav>
 
     <div class="header-icons">
+      <button class="icon-btn admin-only" onclick="openModal()" title="Добавить фильм или сериал" aria-label="Добавить">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="4" x2="12" y2="20"/><line x1="4" y1="12" x2="20" y2="12"/></svg>
+      </button>
       <button class="icon-btn" onclick="toggleSearch()" title="Поиск" aria-label="Поиск">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>
       </button>
@@ -386,13 +400,9 @@
   <div class="search-hint">Enter или клик по фону — показать результаты без размытия</div>
 </div>
 <div class="blur-overlay" id="blur-overlay" onclick="dismissSearchBlur()"></div>
+<div class="blur-overlay" id="catalog-overlay" onclick="closePanel()"></div>
 
 <div class="container">
-  <div class="section-bar">
-    <div class="section-title" id="section-title">Новинки</div>
-    <button class="fab admin-only" onclick="openModal()" title="Добавить фильм или сериал" aria-label="Добавить">+</button>
-  </div>
-
   <div id="grid" class="grid"></div>
   <div id="empty" class="empty" style="display:none;"></div>
 </div>
@@ -401,6 +411,13 @@
 <div class="modal-backdrop" id="settings-modal" onclick="if (event.target === this) closeModalById('settings-modal')">
   <div class="modal" style="max-width:380px;">
     <h2>Настройки</h2>
+    <div>
+      <div class="modal-sub" style="margin-bottom:8px;">Тема оформления</div>
+      <div class="chips" id="theme-chips">
+        <button type="button" class="chip on" data-theme-val="dark" onclick="setTheme('dark')">Тёмная</button>
+        <button type="button" class="chip" data-theme-val="light" onclick="setTheme('light')">Светлая</button>
+      </div>
+    </div>
     <div class="admin-status" id="admin-status">Режим администратора выключен</div>
     <button class="btn-primary" onclick="openAdminModal()">Админ</button>
     <button class="btn-danger btn-block admin-only" onclick="logoutAdmin()">Выйти из режима админа</button>
@@ -489,15 +506,6 @@
     sort: 'rating-desc'
   };
 
-  const VIEW_TITLES = {
-    home: 'Новинки',
-    movies: 'Фильмы',
-    series: 'Сериалы',
-    anime: 'Аниме',
-    best: 'Лучшее за год',
-    catalog: 'Каталог'
-  };
-
   /* ---------- Поля, по которым работает поиск ----------
      Чтобы добавить новое поле (например, актёров), допишите сюда ещё одну функцию.
      Сейчас cast и director в данных ещё нет, поэтому они просто ничего не находят. */
@@ -520,6 +528,18 @@
     if (RUSSIAN_WORDS.some(w => c.includes(w))) return 'russian';
     if (ASIAN_WORDS.some(w => c.includes(w))) return 'asian';
     return 'foreign';
+  }
+
+  /* ---------- Тема оформления ---------- */
+  function applyTheme(t) {
+    if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    else document.documentElement.removeAttribute('data-theme');
+    document.querySelectorAll('#theme-chips .chip').forEach(c => c.classList.toggle('on', c.dataset.themeVal === (t === 'light' ? 'light' : 'dark')));
+  }
+
+  function setTheme(t) {
+    try { localStorage.setItem('cinema_theme', t); } catch (e) {}
+    applyTheme(t);
   }
 
   /* ---------- Токен и режим админа ---------- */
@@ -745,11 +765,13 @@
   function openPanel() {
     panelOpen = true;
     document.getElementById('catalog-panel').classList.add('open');
+    document.getElementById('catalog-overlay').classList.add('open');
   }
 
   function closePanel() {
     panelOpen = false;
     document.getElementById('catalog-panel').classList.remove('open');
+    document.getElementById('catalog-overlay').classList.remove('open');
   }
 
   function toggleCatalog() {
@@ -930,7 +952,7 @@
     }
     if (view === 'movies') {
       list = list.filter(i => i.type === 'movie');
-      return sortList(list, 'added-desc');
+      return sortList(list, 'rating-desc');
     }
     if (view === 'series') {
       list = list.filter(i => i.type === 'series');
@@ -941,7 +963,7 @@
       return sortList(list, 'added-desc');
     }
     if (view === 'best') {
-      list = list.filter(i => Number(i.rating) >= 8);
+      list = list.filter(i => isTopNow(i) && Number(i.rating) >= 8);
       return sortList(list, 'rating-desc');
     }
     const lo = filters.yFrom === null ? -Infinity : filters.yFrom;
@@ -972,7 +994,6 @@
     const list = getVisibleItems();
     const q = searchQuery.trim();
 
-    document.getElementById('section-title').textContent = q ? 'Результаты поиска' : VIEW_TITLES[view];
     document.getElementById('panel-count').textContent = 'Найдено: ' + list.length;
     document.getElementById('search-count').textContent = q ? ('Найдено: ' + list.length) : '';
 
@@ -1198,6 +1219,9 @@
     if (panelOpen) closePanel();
   });
 
+  let savedTheme = 'dark';
+  try { savedTheme = localStorage.getItem('cinema_theme') || 'dark'; } catch (e) {}
+  applyTheme(savedTheme);
   loadItems();
 </script>
 </body>
