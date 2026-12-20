@@ -75,8 +75,8 @@
     "id": "space",
     "name": "Про Космос",
     "kind": "collection",
-    "icon_type": "svg",
-    "icon": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"32\" r=\"12\"/><ellipse cx=\"32\" cy=\"32\" rx=\"27\" ry=\"8\" transform=\"rotate(-25 32 32)\"/><path d=\"M10 12v6M7 15h6M52 8v4M50 10h4M54 50v4M52 52h4\"/></svg>",
+    "icon_type": "url",
+    "icon": "icons/icon-1797810407330.png",
     "tint": true
   },
   {
