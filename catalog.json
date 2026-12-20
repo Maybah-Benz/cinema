@@ -28,8 +28,8 @@
     "name": "Звёздные Войны",
     "kind": "top",
     "icon_type": "url",
-    "icon": "icons/icon-1797808617232.jpg",
-    "tint": false
+    "icon": "icons/icon-1797808716242.png",
+    "tint": true
   },
   {
     "id": "fast",
