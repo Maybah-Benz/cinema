@@ -255,6 +255,77 @@
     .admin-status.on { color: var(--ok); }
     .empty { text-align: center; color: var(--muted); padding: 48px 16px; }
 
+
+    /* ---------- ОКНО «КАТАЛОГ» (франшизы и подборки) ---------- */
+    .cat-modal { max-width: 1040px; padding: 24px; gap: 22px; }
+    .cat-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .cat-head h2 { font-size: 1.4rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .cat-head-actions { display: flex; align-items: center; gap: 8px; }
+    .cat-add { display: none; padding: 9px 14px; font-size: 0.9rem; border-radius: 10px; }
+    body.is-admin .cat-add { display: inline-flex; }
+    .cat-section-title { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px; font-weight: 700; margin-bottom: 10px; }
+    .cat-grid { display: grid; gap: 14px; }
+    .cat-grid.top { grid-template-columns: repeat(4, 1fr); }
+    .cat-grid.franchise { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .cat-grid.collection { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+    .tile {
+      position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: 16px;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      gap: 10px; padding: 18px 10px 14px; text-align: center;
+      transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .tile:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 10px 26px rgba(255, 85, 0, 0.14); }
+    .tile .cat-icon { width: 100%; height: 118px; }
+    .tile-franchise .cat-icon { height: 84px; }
+    .tile-collection .cat-icon { height: 64px; }
+    .tile-name { font-weight: 800; line-height: 1.2; }
+    .tile-top .tile-name { font-size: 1.1rem; }
+    .tile-franchise .tile-name { font-size: 0.98rem; }
+    .tile-collection .tile-name { font-size: 0.9rem; }
+    .tile-count { font-size: 0.78rem; color: var(--muted); }
+    .cat-icon { display: flex; align-items: center; justify-content: center; color: #ff7a1a; }
+    .cat-icon img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+    .cat-icon img.tinted { filter: brightness(0) saturate(100%) invert(46%) sepia(91%) saturate(525%) hue-rotate(339deg) brightness(106%) contrast(114%); }
+    .cat-icon svg { width: 100%; height: 100%; display: block; }
+    .cat-icon svg:not([fill="none"]) { fill: currentColor; }
+    .cat-icon svg [fill]:not([fill="none"]) { fill: currentColor; }
+    .cat-icon svg [stroke]:not([stroke="none"]) { stroke: currentColor; }
+    .tile-admin { position: absolute; top: 8px; right: 8px; display: none; gap: 4px; }
+    body.is-admin .tile-admin { display: flex; }
+    .tile-admin button {
+      width: 24px; height: 24px; border-radius: 6px; cursor: pointer; padding: 0;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem; line-height: 1;
+    }
+    .tile-admin button svg { width: 13px; height: 13px; }
+    .tile-admin button:hover { border-color: var(--accent); color: var(--accent); }
+    .tile-admin button.del:hover { border-color: var(--danger); color: var(--danger); }
+    .crumb { display: none; align-items: center; gap: 12px; min-width: 0; }
+    .crumb-back { padding: 6px 12px; font-size: 0.85rem; white-space: nowrap; }
+    .crumb-title { font-weight: 800; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .quick-bar { justify-content: space-between; align-items: center; }
+    .quick-bar #quick-filter-btn { margin-left: auto; }
+    .check-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .check-chip input { display: none; }
+    .check-chip span {
+      display: inline-block; background: var(--bg); color: var(--muted); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 8px; cursor: pointer; font-size: 0.82rem; transition: 0.15s;
+    }
+    .check-chip span:hover { border-color: var(--accent); color: var(--text); }
+    .check-chip input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .icon-preview { display: flex; align-items: center; justify-content: center; background: var(--bg); border: 1px dashed var(--border); border-radius: 12px; padding: 12px; }
+    .icon-preview .cat-icon { width: 96px; height: 96px; }
+    #c-svg { font-family: Consolas, Menlo, monospace; font-size: 0.8rem; resize: vertical; }
+    @media (max-width: 700px) {
+      .cat-modal { padding: 16px; }
+      .cat-grid.top { grid-template-columns: repeat(2, 1fr); }
+      .cat-grid.franchise { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+      .cat-grid.collection { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+      .tile .cat-icon { height: 92px; }
+      .tile-franchise .cat-icon { height: 68px; }
+      .tile-collection .cat-icon { height: 54px; }
+    }
+
     /* ---------- МОБИЛЬНАЯ ВЕРСИЯ ---------- */
     @media (max-width: 960px) {
       header { padding: 6px 16px; }
@@ -318,7 +389,7 @@
       <button class="nav-btn" data-view="series" onclick="setView('series')">Сериалы</button>
       <button class="nav-btn" data-view="anime" onclick="setView('anime')">Аниме</button>
       <button class="nav-btn" data-view="best" onclick="setView('best')">Лучшее за год</button>
-      <button class="nav-btn" data-view="catalog" id="nav-catalog" onclick="toggleCatalog()">Каталог</button>
+      <button class="nav-btn" data-view="catalog" id="nav-catalog" onclick="openCatalog()">Каталог</button>
       <button class="nav-btn nav-add" onclick="closeMenu(); openModal()">+ Добавить фильм</button>
     </nav>
 
@@ -398,6 +469,10 @@
 <div class="blur-overlay" id="menu-overlay" onclick="closeMenu()"></div>
 <div class="container">
     <div class="quick-bar" id="quick-bar">
+    <div class="crumb" id="crumb">
+      <button type="button" class="btn-secondary crumb-back" onclick="openCatalog()">← Каталог</button>
+      <span class="crumb-title" id="crumb-title"></span>
+    </div>
     <button class="icon-btn" id="quick-filter-btn" onclick="toggleQuickFilter()" title="Фильтры раздела" aria-label="Фильтры раздела">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><circle cx="15" cy="6" r="2.2" fill="var(--bg)"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="8" cy="12" r="2.2" fill="var(--bg)"/><line x1="3" y1="18" x2="21" y2="18"/><circle cx="16" cy="18" r="2.2" fill="var(--bg)"/></svg>
     </button>
@@ -438,6 +513,67 @@
   </form>
 </div>
 
+<!-- Окно «Каталог»: франшизы и подборки -->
+<div class="modal-backdrop" id="catalog-modal" onclick="if (event.target === this) closeModalById('catalog-modal')">
+  <div class="modal cat-modal">
+    <div class="cat-head">
+      <h2>Каталог</h2>
+      <div class="cat-head-actions">
+        <button type="button" class="btn-primary cat-add" onclick="openCatModal()">+ Добавить подборку / франшизу</button>
+        <button type="button" class="icon-btn" style="width:38px; height:38px;" onclick="closeModalById('catalog-modal')" title="Закрыть" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="cat-sec-top">
+      <div class="cat-section-title">Топ-франшизы</div>
+      <div class="cat-grid top" id="cat-grid-top"></div>
+    </div>
+    <div id="cat-sec-franchise">
+      <div class="cat-section-title">Другие франшизы</div>
+      <div class="cat-grid franchise" id="cat-grid-franchise"></div>
+    </div>
+    <div id="cat-sec-collection">
+      <div class="cat-section-title">Подборки «Про...»</div>
+      <div class="cat-grid collection" id="cat-grid-collection"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Окно создания / редактирования подборки или франшизы -->
+<div class="modal-backdrop" id="cat-modal">
+  <form class="modal" style="max-width:460px;" onsubmit="saveCategory(event)">
+    <h2 id="cat-modal-title">Новая подборка / франшиза</h2>
+    <input type="text" id="c-name" placeholder="Название (например, Марвел или Про Танки)" required />
+    <select id="c-kind">
+      <option value="top">Топ-франшиза (крупная иконка сверху)</option>
+      <option value="franchise">Франшиза (средняя иконка)</option>
+      <option value="collection">Подборка «Про...» (средняя иконка внизу)</option>
+    </select>
+    <div>
+      <div class="modal-sub" style="margin-bottom:8px;">Иконка</div>
+      <div class="chips" id="c-icon-tabs">
+        <button type="button" class="chip on" data-mode="svg" onclick="setIconMode('svg')">SVG-код</button>
+        <button type="button" class="chip" data-mode="url" onclick="setIconMode('url')">Ссылка / путь</button>
+        <button type="button" class="chip" data-mode="file" onclick="setIconMode('file')">Файл</button>
+      </div>
+    </div>
+    <textarea id="c-svg" rows="5" placeholder="Вставьте SVG-код. Он автоматически станет оранжевым." oninput="updateCatPreview()"></textarea>
+    <input type="text" id="c-url" placeholder="icons/tanks.png или https://... (PNG, SVG)" oninput="updateCatPreview()" style="display:none;" />
+    <input type="file" id="c-file" accept="image/png,image/svg+xml,image/jpeg,image/webp" onchange="onCatFile(this)" style="display:none;" />
+    <label class="checkbox-label" id="c-tint-wrap" style="display:none;">
+      <input type="checkbox" id="c-tint" checked onchange="updateCatPreview()" />
+      <span>Перекрасить чёрную иконку в оранжевый</span>
+    </label>
+    <div class="icon-preview"><div class="cat-icon" id="c-preview"></div></div>
+    <div class="modal-msg" id="c-msg"></div>
+    <div style="display:flex; gap:10px; justify-content:flex-end;">
+      <button type="button" class="btn-secondary" onclick="closeModalById('cat-modal')">Отмена</button>
+      <button type="submit" class="btn-primary" id="c-save" style="padding:10px 18px;">Сохранить</button>
+    </div>
+  </form>
+</div>
+
 <!-- Окно добавления / редактирования -->
 <div class="modal-backdrop" id="modal">
   <form class="modal" onsubmit="saveItem(event)">
@@ -464,6 +600,12 @@
     <input type="text" id="f-country" placeholder="Страна (напр. США, Россия, Япония)" />
     <input type="url" id="f-poster" placeholder="Ссылка на постер (необязательно)" />
     <input type="url" id="f-link" placeholder="Ссылка на фильм (необязательно)" />
+    <div id="f-cats-wrap" style="display:flex; flex-direction:column; gap:8px;">
+      <div class="modal-sub">Франшизы</div>
+      <div class="check-chips" id="f-franchises"></div>
+      <div class="modal-sub">Подборки</div>
+      <div class="check-chips" id="f-collections"></div>
+    </div>
     <label class="checkbox-label">
       <input type="checkbox" id="f-best" />
       <span>Добавить в подборку «Топ года»</span>
@@ -486,6 +628,9 @@
   const REPO_URL = ['https:/', 'api' + '.' + 'github' + '.' + 'com', 'repos', GH_USER, GH_REPO].join('/');
   const API_URL = REPO_URL + '/contents/' + GH_FILE;
 
+  const CAT_FILE = 'catalog.json';
+  const CAT_API_URL = REPO_URL + '/contents/' + CAT_FILE;
+
   const CURRENT_YEAR = new Date().getFullYear();
 
   let items = new Array();
@@ -496,8 +641,15 @@
   let panelOpen = false;
   let editId = null;
   let saving = false;
+  let categories = new Array();
+  let catSha = null;
+  let currentCat = null;
+  let catEditId = null;
+  let catIconMode = 'svg';
+  let catFile = null;
+  let savingCat = false;
 
-  const DEFAULT_SORT = { home: 'added-desc', best: 'rating-desc', catalog: 'rating-desc', movies: 'rating-desc', series: 'added-desc', anime: 'added-desc' };
+  const DEFAULT_SORT = { home: 'added-desc', best: 'rating-desc', catalog: 'rating-desc', category: 'rating-desc', movies: 'rating-desc', series: 'added-desc', anime: 'added-desc' };
 
   function makeFilters(sortMode) {
     return { genres: new Array(), yFrom: null, yTo: null, origin: 'all', sort: sortMode };
@@ -507,6 +659,7 @@
     home: makeFilters(DEFAULT_SORT.home),
     best: makeFilters(DEFAULT_SORT.best),
     catalog: makeFilters(DEFAULT_SORT.catalog),
+    category: makeFilters(DEFAULT_SORT.category),
     movies: makeFilters(DEFAULT_SORT.movies),
     series: makeFilters(DEFAULT_SORT.series),
     anime: makeFilters(DEFAULT_SORT.anime)
@@ -520,7 +673,8 @@
     function (i) { return i.title; },
     function (i) { return i.genres; },
     function (i) { return i.cast; },
-    function (i) { return i.director; }
+    function (i) { return i.director; },
+    function (i) { return categoryNamesOf(i); }
   );
 
   /* ---------- Определение страны ---------- */
@@ -662,6 +816,7 @@
       items = await r.json();
       updateFilters();
       render();
+      renderCatalogModal();
     } catch (e) {
       alert('Ошибка загрузки списка: ' + e.message);
     }
@@ -707,6 +862,7 @@
     items = newItems;
     updateFilters();
     render();
+    renderCatalogModal();
     return true;
   }
 
@@ -756,7 +912,7 @@
     if (viewFilters[v]) filters = viewFilters[v];
     closeMenu();
     closePanel();
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+    updateNavActive();
     syncPanelUI();
     window.scrollTo(0, 0);
     render();
@@ -799,16 +955,440 @@
     document.getElementById('catalog-overlay').classList.remove('open');
   }
 
-  function toggleCatalog() {
-    if (view !== 'catalog') {
-      setView('catalog');
-      openPanel();
-    } else if (panelOpen) {
-      closePanel();
-    } else {
-      openPanel();
+  /* ====================== КАТАЛОГ: франшизы и подборки ====================== */
+  function svgStub(inner) {
+    return '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
+  }
+
+  function mkCat(id, name, kind, iconType, icon) {
+    return { id: id, name: name, kind: kind, icon_type: iconType, icon: icon, tint: true };
+  }
+
+  /* Стартовый набор. Пока на сайте нет catalog.json, показывается он.
+     После первого сохранения в режиме админа весь список запишется в catalog.json. */
+  const DEFAULT_CATALOG = new Array(
+    mkCat('lotr', 'Властелин Колец', 'top', 'url', 'icons/lotr.png'),
+    mkCat('harry-potter', 'Гарри Поттер', 'top', 'url', 'icons/harry-potter.png'),
+    mkCat('marvel', 'Марвел', 'top', 'url', 'icons/marvel.png'),
+    mkCat('star-wars', 'Звёздные Войны', 'top', 'url', 'icons/star-wars.png'),
+    mkCat('fast', 'Форсаж', 'franchise', 'svg', svgStub('<circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="5"/><path d="M37 32H58M35.5 35.5L50.4 50.4M32 37V58M28.5 35.5L13.6 50.4M27 32H6M28.5 28.5L13.6 13.6M32 27V6M35.5 28.5L50.4 13.6"/>')),
+    mkCat('ufo', 'Про НЛО', 'collection', 'url', 'icons/ufo.png'),
+    mkCat('knights', 'Про Рыцарей', 'collection', 'url', 'icons/knights.png'),
+    mkCat('love', 'Про Любовь', 'collection', 'url', 'icons/love.png'),
+    mkCat('tanks', 'Про Танки', 'collection', 'url', 'icons/tanks.png'),
+    mkCat('space', 'Про Космос', 'collection', 'svg', svgStub('<circle cx="32" cy="32" r="12"/><ellipse cx="32" cy="32" rx="27" ry="8" transform="rotate(-25 32 32)"/><path d="M10 12v6M7 15h6M52 8v4M50 10h4M54 50v4M52 52h4"/>')),
+    mkCat('war', 'Про Войну', 'collection', 'svg', svgStub('<path d="M10 40C10 24 20 14 32 14C44 14 54 24 54 40Z"/><path d="M5 40H59"/><path d="M5 40C8 48 14 50 20 50H44C50 50 56 48 59 40"/><path d="M32 14V24"/>')),
+    mkCat('cowboys', 'Про Ковбоев', 'collection', 'svg', svgStub('<path d="M20 38C20 26 22 14 32 16C42 14 44 26 44 38"/><path d="M20 32H44"/><path d="M6 36C10 36 14 40 20 40H44C50 40 54 36 58 36C58 46 46 50 32 50C18 50 6 46 6 36Z"/>')),
+    mkCat('police', 'Про Полицейских', 'collection', 'svg', svgStub('<path d="M32 6L54 14V32C54 44 44 54 32 58C20 54 10 44 10 32V14Z"/><path d="M32.0 20.0L35.2 28.6L44.4 29.0L37.2 34.7L39.6 43.5L32.0 38.5L24.4 43.5L26.8 34.7L19.6 29.0L28.8 28.6Z"/>')),
+    mkCat('crime', 'Про Криминал', 'collection', 'svg', svgStub('<circle cx="21" cy="42" r="13"/><circle cx="43" cy="22" r="13"/><path d="M30 33L34 31"/><circle cx="21" cy="42" r="3"/><circle cx="43" cy="22" r="3"/>')),
+    mkCat('music', 'Про Музыку', 'collection', 'url', 'icons/music.png'),
+    mkCat('pirates', 'Про Пиратов', 'collection', 'url', 'icons/pirates.png'),
+    mkCat('ghosts', 'Про Призраков', 'collection', 'url', 'icons/ghosts.png'),
+    mkCat('sport', 'Про Спорт', 'collection', 'url', 'icons/sport.png')
+  );
+
+  function defaultCategories() {
+    return JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+  }
+
+  function listOf(v) { return Array.isArray(v) ? v : new Array(); }
+
+  function hasCat(i, id) {
+    return listOf(i.franchises).includes(id) || listOf(i.collections).includes(id);
+  }
+
+  function categoryNamesOf(i) {
+    const ids = listOf(i.franchises).concat(listOf(i.collections));
+    return categories.filter(c => ids.includes(c.id)).map(c => c.name);
+  }
+
+  function plural(n) {
+    const m10 = n % 10;
+    const m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return n + ' проект';
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return n + ' проекта';
+    return n + ' проектов';
+  }
+
+  function escapeHtml(t) {
+    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function fallbackSvg(name) {
+    const letter = escapeHtml(String(name || '?').trim().charAt(0).toUpperCase() || '?');
+    return '<svg viewBox="0 0 64 64" fill="none"><rect x="8" y="8" width="48" height="48" rx="12" stroke="currentColor" stroke-width="3"/><text x="32" y="43" text-anchor="middle" font-size="30" font-weight="700" fill="currentColor" stroke="none">' + letter + '</text></svg>';
+  }
+
+  /* Очистка SVG-кода: убираем скрипты, обработчики событий, внешние ссылки и стили */
+  function sanitizeSvg(code) {
+    try {
+      const t = document.createElement('template');
+      t.innerHTML = String(code || '').trim();
+      const svg = t.content.querySelector('svg');
+      if (!svg) return '';
+      svg.querySelectorAll('script, foreignObject, iframe, object, embed, style').forEach(n => n.remove());
+      const nodes = Array.from(svg.querySelectorAll('*'));
+      nodes.push(svg);
+      nodes.forEach(el => {
+        Array.from(el.attributes).forEach(a => {
+          const n = a.name.toLowerCase();
+          const v = String(a.value).trim().toLowerCase();
+          const external = (n === 'href' || n === 'xlink:href') && v.charAt(0) !== '#';
+          if (n.indexOf('on') === 0 || v.indexOf('javascript:') === 0 || external || n === 'style') el.removeAttribute(a.name);
+        });
+      });
+      const w = parseFloat(svg.getAttribute('width'));
+      const h = parseFloat(svg.getAttribute('height'));
+      if (!svg.getAttribute('viewBox') && w && h) svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      svg.removeAttribute('width');
+      svg.removeAttribute('height');
+      return svg.outerHTML;
+    } catch (e) {
+      return '';
     }
   }
+
+  function renderIconInto(el, cat) {
+    el.innerHTML = '';
+    if (cat.icon_type === 'svg' && cat.icon) {
+      el.innerHTML = sanitizeSvg(cat.icon) || fallbackSvg(cat.name);
+      return;
+    }
+    if (cat.icon_type === 'url' && cat.icon) {
+      const im = new Image();
+      im.alt = '';
+      if (cat.tint !== false) im.className = 'tinted';
+      im.onerror = () => { el.innerHTML = fallbackSvg(cat.name); };
+      im.src = cat.icon;
+      el.appendChild(im);
+      return;
+    }
+    el.innerHTML = fallbackSvg(cat.name);
+  }
+
+  /* ---------- Загрузка и сохранение catalog.json ---------- */
+  async function loadCatalog() {
+    let loaded = null;
+    try {
+      const r = await fetch(CAT_FILE + '?t=' + Date.now());
+      if (r.ok) {
+        const d = await r.json();
+        if (Array.isArray(d)) loaded = d;
+      }
+    } catch (e) {}
+    categories = loaded ? loaded : defaultCategories();
+    renderCatalogModal();
+    if (view === 'category') render();
+  }
+
+  async function refreshCatSha() {
+    if (!getToken()) return;
+    try {
+      const r = await fetch(CAT_API_URL + '?t=' + Date.now(), {
+        headers: { 'Authorization': 'token ' + getToken(), 'Accept': 'application/vnd.github.v3+json' }
+      });
+      if (r.ok) { const d = await r.json(); catSha = d.sha; }
+      else if (r.status === 404) { catSha = null; }
+    } catch (e) {}
+  }
+
+  async function saveCatalog(newCats) {
+    const token = getToken();
+    if (!token) {
+      alert('Сначала войдите как администратор: Настройки, затем Админ.');
+      return false;
+    }
+    await refreshCatSha();
+    const body = {
+      message: 'Update catalog',
+      content: toBase64(JSON.stringify(newCats, null, 2))
+    };
+    if (catSha) body.sha = catSha;
+    let r;
+    try {
+      r = await fetch(CAT_API_URL, {
+        method: 'PUT',
+        headers: {
+          'Authorization': 'token ' + token,
+          'Accept': 'application/vnd.github.v3+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+    } catch (err) {
+      alert('Нет связи с GitHub. Проверьте интернет.');
+      return false;
+    }
+    if (!r.ok) {
+      alert('Не удалось сохранить catalog.json (проверьте токен в Настройках): ' + await r.text());
+      return false;
+    }
+    const d = await r.json();
+    catSha = d.content.sha;
+    categories = newCats;
+    return true;
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => {
+        const s = String(fr.result);
+        resolve(s.slice(s.indexOf(',') + 1));
+      };
+      fr.onerror = () => reject(new Error('Не удалось прочитать файл'));
+      fr.readAsDataURL(file);
+    });
+  }
+
+  async function uploadIcon(file) {
+    if (file.size > 1024 * 1024) throw new Error('Файл больше 1 МБ');
+    const ext = (file.name.split('.').pop() || 'png').toLowerCase().replace(/[^a-z0-9]/g, '') || 'png';
+    const path = 'icons/icon-' + Date.now() + '.' + ext;
+    const content = await fileToBase64(file);
+    const r = await fetch(REPO_URL + '/contents/' + path, {
+      method: 'PUT',
+      headers: {
+        'Authorization': 'token ' + getToken(),
+        'Accept': 'application/vnd.github.v3+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ message: 'Add icon', content: content })
+    });
+    if (!r.ok) throw new Error('GitHub: HTTP ' + r.status);
+    return path;
+  }
+
+  /* ---------- Окно «Каталог» ---------- */
+  function catCounts() {
+    const counts = new Object();
+    items.forEach(i => {
+      listOf(i.franchises).concat(listOf(i.collections)).forEach(id => { counts[id] = (counts[id] || 0) + 1; });
+    });
+    return counts;
+  }
+
+  function makeTile(c, n) {
+    const t = document.createElement('div');
+    t.className = 'tile tile-' + c.kind;
+    t.onclick = () => openCategory(c.id);
+
+    const adm = document.createElement('div');
+    adm.className = 'tile-admin';
+    const eb = document.createElement('button');
+    eb.type = 'button'; eb.title = 'Редактировать'; eb.innerHTML = EDIT_ICON;
+    eb.onclick = (e) => { e.stopPropagation(); openCatModal(c.id); };
+    const db = document.createElement('button');
+    db.type = 'button'; db.className = 'del'; db.title = 'Удалить'; db.textContent = '×';
+    db.onclick = (e) => { e.stopPropagation(); deleteCategory(c.id); };
+    adm.appendChild(eb); adm.appendChild(db);
+
+    const ic = document.createElement('div');
+    ic.className = 'cat-icon';
+    renderIconInto(ic, c);
+
+    const nm = document.createElement('div');
+    nm.className = 'tile-name';
+    nm.textContent = c.name;
+    const ct = document.createElement('div');
+    ct.className = 'tile-count';
+    ct.textContent = plural(n);
+
+    t.appendChild(adm); t.appendChild(ic); t.appendChild(nm); t.appendChild(ct);
+    return t;
+  }
+
+  function renderCatalogModal() {
+    const counts = catCounts();
+    const kinds = new Array('top', 'franchise', 'collection');
+    kinds.forEach(kind => {
+      const box = document.getElementById('cat-grid-' + kind);
+      box.innerHTML = '';
+      const list = categories.filter(c => c.kind === kind);
+      list.forEach(c => box.appendChild(makeTile(c, counts[c.id] || 0)));
+      document.getElementById('cat-sec-' + kind).style.display = list.length ? '' : 'none';
+    });
+  }
+
+  function openCatalog() {
+    closePanel();
+    closeMenu();
+    if (searchOpen) closeSearch();
+    renderCatalogModal();
+    document.getElementById('catalog-modal').classList.add('open');
+  }
+
+  function updateNavActive() {
+    const key = view === 'category' ? 'catalog' : view;
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === key));
+  }
+
+  function openCategory(id) {
+    const c = categories.find(x => x.id === id);
+    if (!c) return;
+    currentCat = id;
+    view = 'category';
+    viewFilters.category = makeFilters(DEFAULT_SORT.category);
+    filters = viewFilters.category;
+    closeModalById('catalog-modal');
+    closeMenu();
+    closePanel();
+    if (searchOpen) closeSearch();
+    updateNavActive();
+    syncPanelUI();
+    window.scrollTo(0, 0);
+    render();
+  }
+
+  /* ---------- Создание и редактирование категорий (админ) ---------- */
+  function setIconMode(m) {
+    catIconMode = m;
+    document.querySelectorAll('#c-icon-tabs .chip').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+    document.getElementById('c-svg').style.display = m === 'svg' ? 'block' : 'none';
+    document.getElementById('c-url').style.display = m === 'url' ? 'block' : 'none';
+    document.getElementById('c-file').style.display = m === 'file' ? 'block' : 'none';
+    document.getElementById('c-tint-wrap').style.display = m === 'svg' ? 'none' : 'flex';
+    updateCatPreview();
+  }
+
+  function onCatFile(inp) {
+    catFile = inp.files && inp.files.length ? inp.files[0] : null;
+    updateCatPreview();
+  }
+
+  function updateCatPreview() {
+    const box = document.getElementById('c-preview');
+    const name = document.getElementById('c-name').value;
+    const tint = document.getElementById('c-tint').checked;
+    let tmp = { name: name, icon_type: 'none', icon: '', tint: tint };
+    if (catIconMode === 'svg') {
+      tmp.icon_type = 'svg'; tmp.icon = document.getElementById('c-svg').value;
+    } else if (catIconMode === 'url') {
+      tmp.icon_type = 'url'; tmp.icon = document.getElementById('c-url').value.trim();
+    } else if (catFile) {
+      tmp.icon_type = 'url'; tmp.icon = URL.createObjectURL(catFile);
+    } else {
+      const ex = categories.find(x => x.id === catEditId);
+      if (ex && ex.icon_type === 'url') { tmp.icon_type = 'url'; tmp.icon = ex.icon; }
+    }
+    renderIconInto(box, tmp);
+  }
+
+  function openCatModal(id) {
+    if (!isAdmin()) return;
+    catEditId = id || null;
+    catFile = null;
+    const ex = id ? categories.find(x => x.id === id) : null;
+    document.getElementById('cat-modal-title').textContent = ex ? 'Редактировать «' + ex.name + '»' : 'Новая подборка / франшиза';
+    document.getElementById('c-name').value = ex ? ex.name : '';
+    document.getElementById('c-kind').value = ex ? ex.kind : 'collection';
+    document.getElementById('c-svg').value = ex && ex.icon_type === 'svg' ? ex.icon : '';
+    document.getElementById('c-url').value = ex && ex.icon_type === 'url' ? ex.icon : '';
+    document.getElementById('c-file').value = '';
+    document.getElementById('c-tint').checked = ex ? ex.tint !== false : true;
+    const msg = document.getElementById('c-msg');
+    msg.textContent = '';
+    msg.className = 'modal-msg';
+    setIconMode(ex && ex.icon_type === 'url' ? 'url' : 'svg');
+    document.getElementById('cat-modal').classList.add('open');
+  }
+
+  async function saveCategory(e) {
+    e.preventDefault();
+    if (!isAdmin() || savingCat) return;
+    const msg = document.getElementById('c-msg');
+    const name = document.getElementById('c-name').value.trim();
+    const kind = document.getElementById('c-kind').value;
+    const ex = catEditId ? categories.find(x => x.id === catEditId) : null;
+    if (!name) { msg.className = 'modal-msg err'; msg.textContent = 'Введите название'; return; }
+
+    let iconType = 'svg';
+    let icon = '';
+    let tint = document.getElementById('c-tint').checked;
+
+    savingCat = true;
+    const btn = document.getElementById('c-save');
+    btn.disabled = true;
+    try {
+      if (catIconMode === 'svg') {
+        icon = sanitizeSvg(document.getElementById('c-svg').value);
+        if (!icon) throw new Error('Вставьте корректный SVG-код (начинается с <svg ...>)');
+        tint = true;
+      } else if (catIconMode === 'url') {
+        iconType = 'url';
+        icon = document.getElementById('c-url').value.trim();
+        if (!icon) throw new Error('Укажите ссылку или путь к иконке');
+      } else {
+        iconType = 'url';
+        if (catFile) {
+          msg.className = 'modal-msg'; msg.textContent = 'Загружаю иконку в репозиторий...';
+          icon = await uploadIcon(catFile);
+        } else if (ex && ex.icon_type === 'url' && ex.icon) {
+          icon = ex.icon;
+        } else {
+          throw new Error('Выберите файл иконки');
+        }
+      }
+
+      const cat = { id: ex ? ex.id : 'c' + Date.now().toString(36), name: name, kind: kind, icon_type: iconType, icon: icon, tint: tint };
+      const updated = ex
+        ? categories.map(c => c.id === ex.id ? cat : c)
+        : categories.concat(new Array(cat));
+      msg.className = 'modal-msg'; msg.textContent = 'Сохраняю catalog.json...';
+      const ok = await saveCatalog(updated);
+      if (ok) {
+        closeModalById('cat-modal');
+        renderCatalogModal();
+        if (view === 'category') render();
+      } else {
+        msg.className = 'modal-msg err'; msg.textContent = 'Не удалось сохранить';
+      }
+    } catch (err) {
+      msg.className = 'modal-msg err';
+      msg.textContent = err.message || 'Ошибка';
+    }
+    savingCat = false;
+    btn.disabled = false;
+  }
+
+  async function deleteCategory(id) {
+    if (!isAdmin()) return;
+    const c = categories.find(x => x.id === id);
+    if (!c) return;
+    if (!confirm('Удалить «' + c.name + '» из каталога? Фильмы и сериалы останутся, movies.json не меняется.')) return;
+    const ok = await saveCatalog(categories.filter(x => x.id !== id));
+    if (!ok) return;
+    if (view === 'category' && currentCat === id) setView('home');
+    renderCatalogModal();
+  }
+
+  /* ---------- Чекбоксы франшиз и подборок в форме фильма ---------- */
+  function fillCatChecks(selFr, selCol) {
+    const fr = document.getElementById('f-franchises');
+    const co = document.getElementById('f-collections');
+    fr.innerHTML = '';
+    co.innerHTML = '';
+    categories.forEach(c => {
+      const isCol = c.kind === 'collection';
+      const sel = isCol ? selCol : selFr;
+      const lab = document.createElement('label');
+      lab.className = 'check-chip';
+      const inp = document.createElement('input');
+      inp.type = 'checkbox';
+      inp.value = c.id;
+      inp.checked = sel.includes(c.id);
+      const sp = document.createElement('span');
+      sp.textContent = c.name;
+      lab.appendChild(inp);
+      lab.appendChild(sp);
+      (isCol ? co : fr).appendChild(lab);
+    });
+  }
+
+  function readChecks(boxId) {
+    return Array.from(document.querySelectorAll('#' + boxId + ' input:checked')).map(x => x.value);
+  }
+
 
   function setOrigin(o) {
     filters.origin = o;
@@ -967,6 +1547,7 @@
     if (v === 'movies') return items.filter(i => i.type === 'movie');
     if (v === 'series') return items.filter(i => i.type === 'series');
     if (v === 'anime') return items.filter(i => isAnime(i));
+    if (v === 'category') return items.filter(i => hasCat(i, currentCat));
     return Array.from(items);
   }
 
@@ -1009,7 +1590,14 @@
   function render() {
     const list = getVisibleItems();
     const q = searchQuery.trim();
-    
+    const crumb = document.getElementById('crumb');
+    if (view === 'category' && !q) {
+      const cc = categories.find(x => x.id === currentCat);
+      document.getElementById('crumb-title').textContent = cc ? cc.name : '';
+      crumb.style.display = 'flex';
+    } else {
+      crumb.style.display = 'none';
+    }
     document.getElementById('panel-count').textContent = 'Найдено: ' + list.length;
     document.getElementById('search-count').textContent = q ? ('Найдено: ' + list.length) : '';
 
@@ -1020,6 +1608,7 @@
       let text = 'Ничего не найдено. Измените фильтры.';
       if (q) text = 'По запросу «' + q + '» ничего не найдено.';
       else if (view === 'home') text = 'Новинок этого года пока нет.';
+      else if (view === 'category' && !baseScope('category').length) text = 'В этой подборке пока ничего нет.';
       else if (!items.length) text = 'Каталог пуст.';
       empty.textContent = text;
       empty.style.display = 'block';
@@ -1108,6 +1697,7 @@
     editId = null;
     document.getElementById('modal-title').textContent = 'Добавить в коллекцию';
     document.querySelector('#modal form').reset();
+    fillCatChecks(new Array(), new Array());
     toggleSeriesFields();
     document.getElementById('modal').classList.add('open');
   }
@@ -1130,6 +1720,7 @@
     document.getElementById('f-link').value = item.link || '';
     document.getElementById('f-best').checked = Boolean(item.is_best_of_year);
     document.getElementById('f-oscar').checked = Boolean(item.oscar_best_picture);
+    fillCatChecks(listOf(item.franchises), listOf(item.collections));
     toggleSeriesFields();
     document.getElementById('f-ongoing').checked = Boolean(item.year_ongoing);
     document.getElementById('f-year-end').value = item.year_end || '';
@@ -1188,6 +1779,10 @@
       best_year: bestYear,
       oscar_best_picture: document.getElementById('f-oscar').checked
     });
+    if (document.querySelectorAll('#f-cats-wrap input').length) {
+      itemData.franchises = readChecks('f-franchises');
+      itemData.collections = readChecks('f-collections');
+    }
     if (!existing) itemData.added_at = Date.now();
 
     const updated = existing
@@ -1228,8 +1823,9 @@
     if (e.key !== 'Escape') return;
     const open = document.querySelectorAll('.modal-backdrop.open');
     if (open.length) {
-      open.forEach(m => m.classList.remove('open'));
-      editId = null;
+      const top = open[open.length - 1];
+      top.classList.remove('open');
+      if (top.id === 'modal') editId = null;
       return;
     }
     if (searchOpen) { closeSearch(); return; }
@@ -1240,6 +1836,8 @@
   try { savedTheme = localStorage.getItem('cinema_theme') || 'dark'; } catch (e) {}
   applyTheme(savedTheme);
   syncPanelUI();
+  categories = defaultCategories();
+  loadCatalog();
   loadItems();
 </script>
 </body>
