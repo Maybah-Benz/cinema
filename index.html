@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Мой Кинокаталог</title>
   <script>try { if (localStorage.getItem('cinema_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
-  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1014'/%3E%3Cg transform='translate(5 17.2) scale(0.1317)'%3E%3Cpath d='M0 0H74V78L131 0H238L174 110L96 160L74 178V224H0Z' fill='%23ff7a1a'/%3E%3Cpath d='M96 160L174 110L239 224H144Z' fill='%23ff5500'/%3E%3Cpath d='M131 0H238L198 45L141 22Z' fill='%23ffffff'/%3E%3Cpath d='M239 0L304 110L239 224Z' fill='%23ff7a1a'/%3E%3Cpath d='M239 0L409 110H304Z' fill='%23ffffff'/%3E%3Cpath d='M304 110H409L239 224Z' fill='%23ff5500'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="favicon.png">
   <style>
     :root {
@@ -60,7 +60,7 @@
     }
     /* Место под логотип: сюда вставляется ваш SVG/HTML-код */
     .logo { display: flex; align-items: center; flex-shrink: 0; cursor: pointer; }
-    .logo-svg { height: 76px; width: auto; display: block; }
+    .logo-svg { height: 72px; width: auto; display: block; }
 
     .nav { display: flex; gap: 10px; align-items: center; justify-content: center; flex: 1; flex-wrap: nowrap; }
     .nav-btn {
@@ -154,7 +154,7 @@
 
     /* ---------- ОСНОВНОЕ ---------- */
     .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
-    .quick-bar { display: none; justify-content: flex-end; margin: -8px 0 8px; }
+    .quick-bar { display: flex; justify-content: flex-end; margin: -8px 0 8px; }
     .admin-only { display: none; }
     body.is-admin .icon-btn.admin-only { display: inline-flex; }
     .nav-add { display: none; }
@@ -207,11 +207,13 @@
     }
     .btn-edit {
       background: transparent; border: 1px solid var(--border); color: var(--muted);
-      padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.9rem;
-      display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+      width: 28px; height: 26px; padding: 0; border-radius: 6px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
       transition: 0.2s;
     }
-    .btn-edit:hover { background: var(--border); color: var(--text); }
+    .btn-edit svg { width: 14px; height: 14px; }
+    .btn-edit:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-del { height: 26px; padding: 0 10px; }
 
     /* ---------- МОДАЛЬНЫЕ ОКНА (с размытием фона) ---------- */
     .modal-backdrop {
@@ -256,7 +258,7 @@
     /* ---------- МОБИЛЬНАЯ ВЕРСИЯ ---------- */
     @media (max-width: 960px) {
       header { padding: 6px 16px; }
-      .logo-svg { height: 56px; }
+      .logo-svg { height: 52px; }
       .burger { display: inline-flex; }
       .nav {
         display: none; position: absolute; top: 100%; left: 0; right: 0;
@@ -296,25 +298,16 @@
 <header>
   <div class="header-inner">
 
-    <!-- ===== ЛОГОТИП (вставьте свой код вместо содержимого этого блока) ===== -->
+        <!-- ===== ЛОГОТИП (вставьте свой код вместо содержимого этого блока) ===== -->
     <div class="logo" onclick="setView('home')" title="На главную">
-      <svg class="logo-svg" viewBox="135 75 255 365" role="img" aria-label="K films">
-        <defs>
-          <linearGradient id="cinemaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ff7b00"/>
-            <stop offset="100%" stop-color="#e63e00"/>
-          </linearGradient>
-        </defs>
-        <path d="M145 85 H215 V190 L305 85 H375 L265 210 L380 335 H305 L215 230 V335 H145 Z" fill="url(#cinemaGrad)"/>
-        <g style="fill:var(--bg)">
-          <rect x="160" y="105" width="16" height="22" rx="4"/>
-          <rect x="160" y="145" width="16" height="22" rx="4"/>
-          <rect x="160" y="185" width="16" height="22" rx="4"/>
-          <rect x="160" y="225" width="16" height="22" rx="4"/>
-          <rect x="160" y="265" width="16" height="22" rx="4"/>
-          <rect x="160" y="305" width="16" height="20" rx="4"/>
-        </g>
-        <text x="262" y="425" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="12" style="fill:var(--logo-text)" text-anchor="middle">films</text>
+      <svg class="logo-svg" viewBox="-90 -6 590 408" role="img" aria-label="Kfilms">
+        <path d="M0 0H74V78L131 0H238L174 110L96 160L74 178V224H0Z" fill="#ff7a1a"/>
+        <path d="M96 160L174 110L239 224H144Z" fill="#ff5500"/>
+        <path d="M131 0H238L198 45L141 22Z" style="fill:var(--logo-text)"/>
+        <path d="M239 0L304 110L239 224Z" fill="#ff7a1a"/>
+        <path d="M239 0L409 110H304Z" style="fill:var(--logo-text)"/>
+        <path d="M304 110H409L239 224Z" fill="#ff5500"/>
+        <text x="-84" y="392" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="176" font-weight="800" textLength="577" lengthAdjust="spacingAndGlyphs" style="fill:var(--logo-text)">Kfilms</text>
       </svg>
     </div>
     <!-- ===== конец блока логотипа ===== -->
@@ -504,19 +497,21 @@
   let editId = null;
   let saving = false;
 
-    const DEFAULT_SORT = { catalog: 'rating-desc', movies: 'rating-desc', series: 'added-desc', anime: 'added-desc' };
+  const DEFAULT_SORT = { home: 'added-desc', best: 'rating-desc', catalog: 'rating-desc', movies: 'rating-desc', series: 'added-desc', anime: 'added-desc' };
 
   function makeFilters(sortMode) {
     return { genres: new Array(), yFrom: null, yTo: null, origin: 'all', sort: sortMode };
   }
 
   const viewFilters = {
+    home: makeFilters(DEFAULT_SORT.home),
+    best: makeFilters(DEFAULT_SORT.best),
     catalog: makeFilters(DEFAULT_SORT.catalog),
     movies: makeFilters(DEFAULT_SORT.movies),
     series: makeFilters(DEFAULT_SORT.series),
     anime: makeFilters(DEFAULT_SORT.anime)
   };
-  let filters = viewFilters.catalog;
+  let filters = viewFilters.home;
 
   /* ---------- Поля, по которым работает поиск ----------
      Чтобы добавить новое поле (например, актёров), допишите сюда ещё одну функцию.
@@ -774,6 +769,7 @@
   }
 
   function toggleQuickFilter() {
+    if (searchOpen) closeSearch();
     if (panelOpen) closePanel(); else openPanel();
   }
 
@@ -965,7 +961,9 @@
   }
 
   /* ---------- Отбор карточек ---------- */
-    function baseScope(v) {
+      function baseScope(v) {
+    if (v === 'home') return items.filter(i => Number(i.year) === CURRENT_YEAR);
+    if (v === 'best') return items.filter(i => isTopNow(i) && Number(i.rating) >= 8);
     if (v === 'movies') return items.filter(i => i.type === 'movie');
     if (v === 'series') return items.filter(i => i.type === 'series');
     if (v === 'anime') return items.filter(i => isAnime(i));
@@ -979,12 +977,6 @@
       const found = items.filter(i => words.every(w => matchesSearch(i, w)));
       return sortList(found, 'rating-desc');
     }
-    if (view === 'home') {
-      return sortList(items.filter(i => Number(i.year) === CURRENT_YEAR), 'added-desc');
-    }
-    if (view === 'best') {
-      return sortList(items.filter(i => isTopNow(i) && Number(i.rating) >= 8), 'rating-desc');
-    }
     const lo = filters.yFrom === null ? -Infinity : filters.yFrom;
     const hi = filters.yTo === null ? Infinity : filters.yTo;
     let list = baseScope(view).filter(i => Number(i.year) >= lo && Number(i.year) <= hi);
@@ -994,7 +986,12 @@
     }
     return sortList(list, filters.sort);
   }
-
+  const EDIT_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' +
+    '<circle cx="12" cy="12" r="2.4"/>' +
+    '<circle cx="12" cy="12" r="6.2"/>' +
+    '<path d="M12 3V5.8M12 18.2V21M3 12H5.8M18.2 12H21M5.64 5.64L7.62 7.62M16.38 16.38L18.36 18.36M18.36 5.64L16.38 7.62M7.62 16.38L5.64 18.36"/>' +
+    '</svg>';
   const OSCAR_SVG =
     '<svg viewBox="0 0 24 48" aria-hidden="true">' +
     '<circle cx="12" cy="5" r="3.6" fill="url(#oscarGold)"/>' +
@@ -1012,9 +1009,7 @@
   function render() {
     const list = getVisibleItems();
     const q = searchQuery.trim();
-    const showQuick = !q && (view === 'movies' || view === 'series' || view === 'anime');
-    document.getElementById('quick-bar').style.display = showQuick ? 'flex' : 'none';
-
+    
     document.getElementById('panel-count').textContent = 'Найдено: ' + list.length;
     document.getElementById('search-count').textContent = q ? ('Найдено: ' + list.length) : '';
 
@@ -1082,7 +1077,7 @@
       };
 
       const ac = document.createElement('div'); ac.className = 'card-actions';
-      const eb = document.createElement('button'); eb.className = 'btn-edit'; eb.innerHTML = '⚙'; eb.title = 'Редактировать'; eb.onclick = () => editItem(item.id);
+      const eb = document.createElement('button'); eb.className = 'btn-edit'; eb.innerHTML = EDIT_ICON; eb.title = 'Редактировать'; eb.onclick = () => editItem(item.id);
       const db = document.createElement('button'); db.className = 'btn-del'; db.textContent = 'Удалить'; db.onclick = () => deleteItem(item.id);
       ac.appendChild(eb); ac.appendChild(db); bd.appendChild(ac);
       c.appendChild(w); c.appendChild(bd); grid.appendChild(c);
@@ -1244,6 +1239,7 @@
   let savedTheme = 'dark';
   try { savedTheme = localStorage.getItem('cinema_theme') || 'dark'; } catch (e) {}
   applyTheme(savedTheme);
+  syncPanelUI();
   loadItems();
 </script>
 </body>
