@@ -437,7 +437,12 @@
     "rating": 8.5,
     "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1777765/33be4ad8-9a1c-41ef-a8c0-86811d4ec0f7/3840x",
     "link": "https://www.kinopoisk.ru/film/1043758/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "country": "Азиатский",
+    "best_year": null,
+    "oscar_best_picture": false
   },
   {
     "id": 1797694276510,
