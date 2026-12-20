@@ -487,30 +487,54 @@
       color: var(--text);
       white-space: pre-line;
     }
-    .book-awards {
+        .book-awards {
       background: rgba(245, 197, 24, 0.08);
       border: 1px solid rgba(245, 197, 24, 0.35);
-      border-radius: 10px;
-      padding: 12px 16px;
+      border-radius: 12px;
+      padding: 14px 16px;
       font-size: 0.92rem;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
     }
     .book-awards-lbl {
       color: var(--gold);
       font-weight: 800;
-    }
-    .book-awards-lbl::after {
-      content: ":";
+      font-size: 0.96rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
     }
     .book-awards-list {
-      color: var(--gold);
-      font-weight: 500;
+      width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      line-height: 1.4;
+      align-items: center;
+      gap: 8px;
+    }
+    .award-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--gold);
+      font-weight: 600;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .award-text {
+      flex: 0 1 auto;
+    }
+    .laurel-branch {
+      width: 18px;
+      height: 30px;
+      flex-shrink: 0;
+      color: var(--gold);
+      filter: drop-shadow(0 0 4px rgba(245, 197, 24, 0.25));
+    }
+    .laurel-branch.right {
+      transform: scaleX(-1);
     }
     .book-kp-btn {
       margin-top: auto;
@@ -1889,6 +1913,18 @@
       descEl.style.display = 'none';
     }
 
+        const LAUREL_SVG =
+      '<svg viewBox="0 0 24 40" fill="currentColor" aria-hidden="true">' +
+      '<path d="M18 37C10 31 6 21 8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<ellipse cx="6.5" cy="11" rx="2.3" ry="4.5" transform="rotate(-35 6.5 11)"/>' +
+      '<ellipse cx="5.2" cy="18.5" rx="2.4" ry="4.8" transform="rotate(-22 5.2 18.5)"/>' +
+      '<ellipse cx="6.8" cy="26" rx="2.4" ry="4.8" transform="rotate(-8 6.8 26)"/>' +
+      '<ellipse cx="11.2" cy="32.5" rx="2.3" ry="4.5" transform="rotate(15 11.2 32.5)"/>' +
+      '<ellipse cx="11" cy="7.5" rx="2" ry="4" transform="rotate(15 11 7.5)"/>' +
+      '<ellipse cx="10.8" cy="15.5" rx="2.1" ry="4.2" transform="rotate(28 10.8 15.5)"/>' +
+      '<ellipse cx="12.2" cy="23" rx="2.1" ry="4.2" transform="rotate(40 12.2 23)"/>' +
+      '</svg>';
+
     const awardsEl = document.getElementById('book-awards');
     const awardsList = new Array();
     if (item.oscar_best_picture) awardsList.push('Оскар — Лучший фильм года');
@@ -1906,13 +1942,25 @@
       const valBox = document.createElement('div');
       valBox.className = 'book-awards-list';
       awardsList.forEach(txt => {
-        const line = document.createElement('div');
-        line.textContent = txt;
-        valBox.appendChild(line);
+        const row = document.createElement('div');
+        row.className = 'award-item';
+        const leftWreath = document.createElement('span');
+        leftWreath.className = 'laurel-branch left';
+        leftWreath.innerHTML = LAUREL_SVG;
+        const textSpan = document.createElement('span');
+        textSpan.className = 'award-text';
+        textSpan.textContent = txt;
+        const rightWreath = document.createElement('span');
+        rightWreath.className = 'laurel-branch right';
+        rightWreath.innerHTML = LAUREL_SVG;
+        row.appendChild(leftWreath);
+        row.appendChild(textSpan);
+        row.appendChild(rightWreath);
+        valBox.appendChild(row);
       });
       awardsEl.appendChild(lbl);
       awardsEl.appendChild(valBox);
-      awardsEl.style.display = 'grid';
+      awardsEl.style.display = 'flex';
     } else {
       awardsEl.style.display = 'none';
     }
