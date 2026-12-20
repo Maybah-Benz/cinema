@@ -19,34 +19,142 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 60px; }
+    button { font-family: inherit; }
+
+    /* ---------- ШАПКА ---------- */
     header {
-      background: rgba(15, 16, 20, 0.9);
+      background: rgba(15, 16, 20, 0.92);
+      -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 10;
-      padding: 16px 24px;
-      display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 50;
+      padding: 8px 24px;
     }
-    .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; }
-    .logo span { color: var(--accent); }
-    .tabs { display: flex; gap: 8px; }
-    .tab-btn {
-      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
-      padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s;
+    .header-inner {
+      max-width: 1400px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .tab-btn.active, .tab-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .container { max-width: 1280px; margin: 0 auto; padding: 24px; }
-    .filters {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;
-      background: var(--surface); padding: 16px; border-radius: 12px; border: 1px solid var(--border);
-      margin-bottom: 24px;
+    /* Место под логотип: сюда вставляется ваш SVG/HTML-код */
+    .logo { display: flex; align-items: center; flex-shrink: 0; cursor: pointer; }
+    .logo-svg { height: 76px; width: auto; display: block; }
+
+    .nav { display: flex; gap: 10px; align-items: center; justify-content: center; flex: 1; flex-wrap: nowrap; }
+    .nav-btn {
+      background: var(--accent); color: #fff; border: none;
+      padding: 10px 22px; border-radius: 12px; cursor: pointer;
+      font-weight: 800; font-size: 0.98rem; letter-spacing: 0.5px; text-transform: uppercase;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+      transition: background 0.2s, transform 0.1s;
+      white-space: nowrap;
     }
+    .nav-btn:hover { background: var(--accent-hover); }
+    .nav-btn:active { transform: translateY(1px); }
+    .nav-btn.active { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-hover); }
+
+    .header-icons { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-btn {
+      background: transparent; border: none; cursor: pointer;
+      width: 44px; height: 44px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--accent); transition: background 0.2s, color 0.2s;
+    }
+    .icon-btn:hover { background: rgba(255, 85, 0, 0.12); color: var(--accent-hover); }
+    .icon-btn svg { width: 30px; height: 30px; }
+    .burger { display: none; }
+
+    /* ---------- ПАНЕЛЬ «КАТАЛОГ» ---------- */
+    .catalog-panel {
+      position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+      width: min(760px, 94vw); max-height: calc(100vh - 130px); overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; margin-top: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      display: none; flex-direction: column; gap: 20px;
+    }
+    .catalog-panel.open { display: flex; }
+    .panel-block h3 { font-size: 0.95rem; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--bg); color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; transition: 0.15s;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--text); }
+    .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .chips-empty { color: var(--muted); font-size: 0.85rem; }
+    .range-head { display: flex; justify-content: space-between; align-items: baseline; }
+    .range-head span { font-weight: 700; color: var(--text); }
+    .range-wrap { position: relative; height: 28px; margin: 8px 10px 0; }
+    .range-track { position: absolute; left: 0; right: 0; top: 12px; height: 4px; background: var(--border); border-radius: 2px; }
+    .range-fill { position: absolute; top: 0; height: 100%; background: var(--accent); border-radius: 2px; }
+    .range-wrap input[type=range] {
+      position: absolute; left: -10px; top: 0; width: calc(100% + 20px); height: 28px;
+      margin: 0; padding: 0; background: none; border: none; pointer-events: none;
+      -webkit-appearance: none; appearance: none;
+    }
+    .range-wrap input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none; pointer-events: auto; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--accent); border: 2px solid #fff; cursor: pointer;
+    }
+    .range-wrap input[type=range]::-moz-range-thumb {
+      pointer-events: auto; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--accent); border: 2px solid #fff; cursor: pointer;
+    }
+    .range-wrap input[type=range]::-moz-range-track { background: transparent; }
+    .panel-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .panel-footer .count { color: var(--muted); font-size: 0.9rem; }
+
+    /* ---------- ПОИСК ---------- */
+    .blur-overlay {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: rgba(15, 16, 20, 0.55);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .blur-overlay.open { opacity: 1; pointer-events: auto; }
+    .search-wrap {
+      position: relative; z-index: 45;
+      max-width: 1400px; margin: 0 auto; padding: 0 24px;
+      max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.25s, opacity 0.2s, padding 0.25s;
+    }
+    .search-wrap.open { max-height: 130px; opacity: 1; padding: 18px 24px 0; overflow: visible; }
+    .search-box {
+      max-width: 720px; margin: 0 auto;
+      display: flex; align-items: center; gap: 10px;
+      background: var(--surface); border: 1px solid var(--accent); border-radius: 12px; padding: 4px 8px 4px 14px;
+    }
+    .search-box svg { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
+    .search-box input { border: none; background: transparent; font-size: 1.05rem; padding: 12px 4px; }
+    .search-count { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+    .search-hint { max-width: 720px; margin: 6px auto 0; color: var(--muted); font-size: 0.8rem; text-align: center; }
+
+    /* ---------- ОСНОВНОЕ ---------- */
+    .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+    .section-bar { position: relative; display: flex; justify-content: center; align-items: center; min-height: 52px; margin: 6px 0 26px; }
+    .section-title {
+      background: var(--accent); color: #fff; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+      padding: 10px 26px; border-radius: 12px; font-size: 1.05rem; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+      max-width: calc(100% - 130px); text-align: center;
+    }
+    .fab {
+      position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+      width: 48px; height: 48px; border-radius: 12px; border: none; cursor: pointer;
+      background: var(--accent); color: #fff; font-size: 2rem; line-height: 1; font-weight: 300;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); transition: background 0.2s;
+      align-items: center; justify-content: center;
+    }
+    .fab:hover { background: var(--accent-hover); }
+    .admin-only { display: none; }
+    body.is-admin .fab.admin-only { display: inline-flex; }
+    body.is-admin .btn-block.admin-only { display: block; }
+
     input, select, textarea {
       background: var(--bg); color: var(--text); border: 1px solid var(--border);
       padding: 10px 12px; border-radius: 8px; font-size: 0.95rem; width: 100%;
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+    input:disabled { opacity: 0.45; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 20px; }
     .card {
       background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
       display: flex; flex-direction: column; transition: transform 0.2s; position: relative;
@@ -63,6 +171,12 @@
       color: var(--gold); font-weight: 800; padding: 4px 8px; border-radius: 6px; font-size: 0.9rem;
       border: 1px solid rgba(245, 197, 24, 0.3);
     }
+    .badge-oscar {
+      position: absolute; top: 46px; left: 10px; background: rgba(15, 16, 20, 0.88);
+      border: 1px solid rgba(245, 197, 24, 0.35); border-radius: 6px; padding: 4px 6px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .badge-oscar svg { width: 16px; height: 34px; display: block; }
     .badge-best {
       position: absolute; top: 10px; right: 10px; background: var(--accent);
       color: #fff; font-weight: 700; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem;
@@ -72,23 +186,26 @@
     .card-meta { font-size: 0.85rem; color: var(--muted); }
     .genres { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
     .genre-tag { background: var(--bg); color: var(--muted); font-size: 0.75rem; padding: 3px 8px; border-radius: 4px; }
-    .review { font-size: 0.85rem; color: #d1d5db; margin-top: 6px; line-height: 1.4; }
-    .card-actions { margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-actions { margin-top: auto; padding-top: 10px; display: none; justify-content: space-between; align-items: center; gap: 8px; }
+    body.is-admin .card-actions { display: flex; }
     .btn-del {
       background: transparent; border: 1px solid #4b2323; color: #f87171;
       padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8rem;
     }
-      .btn-edit {
+    .btn-edit {
       background: transparent; border: 1px solid var(--border); color: var(--muted);
       padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.9rem;
       display: inline-flex; align-items: center; justify-content: center; line-height: 1;
       transition: 0.2s;
     }
     .btn-edit:hover { background: var(--border); color: var(--text); }
-        .modal-backdrop {
+
+    /* ---------- МОДАЛЬНЫЕ ОКНА (с размытием фона) ---------- */
+    .modal-backdrop {
       position: fixed; top: 0; left: 0; right: 0; bottom: 0;
       width: 100vw; height: 100vh;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.55);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
       display: none;
       align-items: center; justify-content: center;
       padding: 16px; z-index: 999;
@@ -96,9 +213,14 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      width: 100%; max-width: 480px; padding: 24px; display: flex; flex-direction: column; gap: 14px;
+      width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto;
+      padding: 24px; display: flex; flex-direction: column; gap: 14px;
     }
     .modal h2 { font-size: 1.25rem; }
+    .modal-sub { color: var(--muted); font-size: 0.88rem; line-height: 1.4; }
+    .modal-msg { font-size: 0.88rem; min-height: 1.2em; color: var(--muted); }
+    .modal-msg.err { color: #f87171; }
+    .modal-msg.ok { color: #4ade80; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .checkbox-label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.95rem; }
     .checkbox-label input { width: auto; }
@@ -109,110 +231,369 @@
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-secondary {
       background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      padding: 10px 14px; border-radius: 8px; cursor: pointer;
+      padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 0.95rem;
     }
-    .best-header { margin-bottom: 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-danger { background: transparent; color: #f87171; border: 1px solid #4b2323; padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 0.95rem; }
+    .btn-danger:hover { background: rgba(248, 113, 113, 0.1); }
+    .admin-status { font-size: 0.88rem; color: var(--muted); }
+    .admin-status.on { color: #4ade80; }
     .empty { text-align: center; color: var(--muted); padding: 48px 16px; }
+
+    /* ---------- МОБИЛЬНАЯ ВЕРСИЯ ---------- */
+    @media (max-width: 960px) {
+      header { padding: 6px 16px; }
+      .logo-svg { height: 56px; }
+      .burger { display: inline-flex; }
+      .nav {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 8px;
+        background: var(--bg); border-bottom: 1px solid var(--border); padding: 14px 16px 18px;
+      }
+      .nav.open { display: flex; }
+      .nav-btn { width: 100%; padding: 12px; font-size: 1rem; }
+      .header-inner { justify-content: space-between; }
+      .header-icons { margin-left: auto; }
+      .container { padding: 16px; }
+      .search-wrap { padding: 0 16px; }
+      .search-wrap.open { padding: 14px 16px 0; }
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .card-body { padding: 10px; }
+      .card-title { font-size: 0.95rem; }
+      .section-title { font-size: 0.9rem; padding: 8px 16px; max-width: calc(100% - 110px); }
+      .fab { width: 42px; height: 42px; }
+      .row-2 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
 
+<!-- Градиент для значка «Оскар» (используется на карточках) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="oscarGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3b0"/>
+      <stop offset="0.5" stop-color="#f5c518"/>
+      <stop offset="1" stop-color="#a97800"/>
+    </linearGradient>
+  </defs>
+</svg>
+
 <header>
-  <div class="logo">КИНО<span>АРХИВ</span></div>
-  <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('catalog')">Весь каталог</button>
-    <button class="tab-btn" onclick="switchTab('best')">Лучшее за год</button>
-  </div>
-  <div style="display:flex; gap:8px;">
-    <button class="btn-secondary" onclick="setSecret()">🔑 Пароль</button>
-    <button class="btn-primary" style="padding:8px 16px;" onclick="openModal()">+ Добавить</button>
+  <div class="header-inner">
+
+    <!-- ===== ЛОГОТИП (вставьте свой код вместо содержимого этого блока) ===== -->
+    <div class="logo" onclick="setView('home')" title="На главную">
+      <svg class="logo-svg" viewBox="135 75 255 365" role="img" aria-label="K films">
+        <defs>
+          <linearGradient id="cinemaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff7b00"/>
+            <stop offset="100%" stop-color="#e63e00"/>
+          </linearGradient>
+        </defs>
+        <path d="M145 85 H215 V190 L305 85 H375 L265 210 L380 335 H305 L215 230 V335 H145 Z" fill="url(#cinemaGrad)"/>
+        <g style="fill:var(--bg)">
+          <rect x="160" y="105" width="16" height="22" rx="4"/>
+          <rect x="160" y="145" width="16" height="22" rx="4"/>
+          <rect x="160" y="185" width="16" height="22" rx="4"/>
+          <rect x="160" y="225" width="16" height="22" rx="4"/>
+          <rect x="160" y="265" width="16" height="22" rx="4"/>
+          <rect x="160" y="305" width="16" height="20" rx="4"/>
+        </g>
+        <text x="262" y="425" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="12" fill="#ffffff" text-anchor="middle">films</text>
+      </svg>
+    </div>
+    <!-- ===== конец блока логотипа ===== -->
+
+    <nav class="nav" id="nav">
+      <button class="nav-btn active" data-view="home" onclick="setView('home')">Главная</button>
+      <button class="nav-btn" data-view="movies" onclick="setView('movies')">Фильмы</button>
+      <button class="nav-btn" data-view="series" onclick="setView('series')">Сериалы</button>
+      <button class="nav-btn" data-view="anime" onclick="setView('anime')">Аниме</button>
+      <button class="nav-btn" data-view="best" onclick="setView('best')">Лучшее за год</button>
+      <button class="nav-btn" data-view="catalog" id="nav-catalog" onclick="toggleCatalog()">Каталог</button>
+    </nav>
+
+    <div class="header-icons">
+      <button class="icon-btn" onclick="toggleSearch()" title="Поиск" aria-label="Поиск">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>
+      </button>
+      <button class="icon-btn" onclick="openSettings()" title="Настройки" aria-label="Настройки">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><circle cx="15" cy="6" r="2.2" fill="var(--bg)"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="8" cy="12" r="2.2" fill="var(--bg)"/><line x1="3" y1="18" x2="21" y2="18"/><circle cx="16" cy="18" r="2.2" fill="var(--bg)"/></svg>
+      </button>
+      <button class="icon-btn burger" onclick="toggleMenu()" title="Меню" aria-label="Меню">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+
+    <!-- Панель фильтров «Каталог» -->
+    <div class="catalog-panel" id="catalog-panel">
+      <div class="panel-block">
+        <h3>Жанры</h3>
+        <div class="chips" id="genre-chips"></div>
+      </div>
+      <div class="panel-block">
+        <div class="range-head"><h3>Годы выхода</h3><span id="year-label"></span></div>
+        <div class="range-wrap">
+          <div class="range-track"><div class="range-fill" id="range-fill"></div></div>
+          <input type="range" id="year-from" oninput="onYearSlide('from')" />
+          <input type="range" id="year-to" oninput="onYearSlide('to')" />
+        </div>
+      </div>
+      <div class="panel-block">
+        <h3>Производство</h3>
+        <div class="chips" id="origin-chips">
+          <button type="button" class="chip on" data-origin="all" onclick="setOrigin('all')">Все</button>
+          <button type="button" class="chip" data-origin="foreign" onclick="setOrigin('foreign')">Зарубежные</button>
+          <button type="button" class="chip" data-origin="russian" onclick="setOrigin('russian')">Русские</button>
+          <button type="button" class="chip" data-origin="asian" onclick="setOrigin('asian')">Азиатские</button>
+        </div>
+      </div>
+      <div class="panel-block">
+        <h3>Сортировка</h3>
+        <select id="sort-by" onchange="onSortChange()">
+          <option value="rating-desc">По рейтингу (сначала высокие)</option>
+          <option value="rating-asc">По рейтингу (сначала низкие)</option>
+          <option value="year-desc">По году выхода (сначала новые)</option>
+          <option value="year-asc">По году выхода (сначала старые)</option>
+          <option value="added-desc">По дате добавления (сначала свежие)</option>
+        </select>
+      </div>
+      <div class="panel-footer">
+        <span class="count" id="panel-count"></span>
+        <div style="display:flex; gap:10px;">
+          <button type="button" class="btn-secondary" onclick="resetFilters()">Сбросить</button>
+          <button type="button" class="btn-primary" style="padding:10px 18px;" onclick="closePanel()">Показать</button>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
-<div class="container">
-  <div id="catalog-controls" class="filters">
-    <input type="text" id="search" placeholder="Поиск по названию..." oninput="render()" />
-    <select id="filter-type" onchange="render()">
-      <option value="all">Все форматы</option>
-      <option value="movie">Только фильмы</option>
-      <option value="series">Только сериалы</option>
-    </select>
-    <select id="filter-genre" onchange="render()">
-      <option value="all">Все жанры</option>
-    </select>
-    <select id="filter-year" onchange="render()">
-      <option value="all">Все годы</option>
-    </select>
-    <select id="sort-by" onchange="render()">
-      <option value="rating-desc">По рейтингу (сначала высокие)</option>
-      <option value="rating-asc">По рейтингу (сначала низкие)</option>
-      <option value="year-desc">По году (сначала новые)</option>
-      <option value="newest">Недавно добавленные</option>
-    </select>
+<!-- Поиск: разворачивается между шапкой и заголовком раздела -->
+<div class="search-wrap" id="search-wrap">
+  <div class="search-box">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>
+    <input type="text" id="search-input" placeholder="Поиск по названию или жанру..." autocomplete="off"
+           oninput="onSearchInput()" onfocus="onSearchFocus()" onkeydown="onSearchKey(event)" />
+    <span class="search-count" id="search-count"></span>
+    <button class="icon-btn" style="width:36px; height:36px;" onclick="closeSearch()" title="Закрыть поиск" aria-label="Закрыть поиск">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
   </div>
+  <div class="search-hint">Enter или клик по фону — показать результаты без размытия</div>
+</div>
+<div class="blur-overlay" id="blur-overlay" onclick="dismissSearchBlur()"></div>
 
-  <div id="best-controls" class="best-header" style="display:none;">
-    <h2>Лучшие фильмы и сериалы за</h2>
-    <select id="best-year-select" style="width:auto; font-weight:700;" onchange="render()"></select>
-    <span style="color:var(--muted); font-size:0.9rem;">(отмеченные галочкой «В подборку лучшего за год»)</span>
+<div class="container">
+  <div class="section-bar">
+    <div class="section-title" id="section-title">Новинки</div>
+    <button class="fab admin-only" onclick="openModal()" title="Добавить фильм или сериал" aria-label="Добавить">+</button>
   </div>
 
   <div id="grid" class="grid"></div>
-  <div id="empty" class="empty" style="display:none;">Ничего не найдено. Добавьте первый фильм или измените фильтры!</div>
+  <div id="empty" class="empty" style="display:none;"></div>
 </div>
 
+<!-- Окно настроек -->
+<div class="modal-backdrop" id="settings-modal" onclick="if (event.target === this) closeModalById('settings-modal')">
+  <div class="modal" style="max-width:380px;">
+    <h2>Настройки</h2>
+    <div class="admin-status" id="admin-status">Режим администратора выключен</div>
+    <button class="btn-primary" onclick="openAdminModal()">Админ</button>
+    <button class="btn-danger btn-block admin-only" onclick="logoutAdmin()">Выйти из режима админа</button>
+    <button class="btn-secondary" onclick="closeModalById('settings-modal')">Закрыть</button>
+  </div>
+</div>
+
+<!-- Окно ввода токена -->
+<div class="modal-backdrop" id="admin-modal" onclick="if (event.target === this) closeModalById('admin-modal')">
+  <form class="modal" style="max-width:420px;" onsubmit="saveAdminToken(event)">
+    <h2>Вход администратора</h2>
+    <p class="modal-sub">Вставьте личный GitHub-токен (classic, права repo). Он сохранится только в этом браузере.</p>
+    <input type="password" id="admin-token" placeholder="ghp_..." autocomplete="off" />
+    <div class="modal-msg" id="admin-msg"></div>
+    <div style="display:flex; gap:10px; justify-content:flex-end;">
+      <button type="button" class="btn-secondary" onclick="closeModalById('admin-modal')">Отмена</button>
+      <button type="submit" class="btn-primary" style="padding:10px 18px;">Сохранить</button>
+    </div>
+  </form>
+</div>
+
+<!-- Окно добавления / редактирования -->
 <div class="modal-backdrop" id="modal">
   <form class="modal" onsubmit="saveItem(event)">
     <h2 id="modal-title">Добавить в коллекцию</h2>
     <input type="text" id="f-title" placeholder="Название фильма или сериала" required />
     <div class="row-2">
-      <select id="f-type">
+      <select id="f-type" onchange="toggleSeriesFields()">
         <option value="movie">Фильм</option>
         <option value="series">Сериал</option>
       </select>
       <input type="number" id="f-year" placeholder="Год (напр. 2024)" min="1900" max="2035" required />
     </div>
+    <div class="row-2" id="series-years" style="display:none;">
+      <input type="number" id="f-year-end" placeholder="Год окончания" min="1900" max="2100" />
+      <label class="checkbox-label">
+        <input type="checkbox" id="f-ongoing" onchange="onOngoingChange()" />
+        <span>Идёт до сих пор (2020–...)</span>
+      </label>
+    </div>
     <div class="row-2">
       <input type="text" id="f-genres" placeholder="Жанры через запятую" required />
       <input type="number" id="f-rating" placeholder="Оценка (1 - 10)" step="0.1" min="1" max="10" required />
     </div>
+    <input type="text" id="f-country" placeholder="Страна (напр. США, Россия, Япония)" />
     <input type="url" id="f-poster" placeholder="Ссылка на постер (необязательно)" />
-        <input type="url" id="f-link" placeholder="Ссылка на фильм (необязательно)" />
+    <input type="url" id="f-link" placeholder="Ссылка на фильм (необязательно)" />
     <label class="checkbox-label">
       <input type="checkbox" id="f-best" />
-      <span>Добавить в подборку «Лучшее за этот год»</span>
+      <span>Добавить в подборку «Топ года»</span>
+    </label>
+    <label class="checkbox-label">
+      <input type="checkbox" id="f-oscar" />
+      <span>Оскар — Фильм года</span>
     </label>
     <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
       <button type="button" class="btn-secondary" onclick="closeModal()">Отмена</button>
-      <button type="submit" class="btn-primary">Сохранить в облако</button>
+      <button type="submit" class="btn-primary" id="save-btn">Сохранить в облако</button>
     </div>
   </form>
 </div>
 
 <script>
-     const GH_USER = 'Maybah-Benz';
+  const GH_USER = 'Maybah-Benz';
   const GH_REPO = 'cinema';
   const GH_FILE = 'movies.json';
-    const API_URL = ['https:/', 'api' + '.' + 'github' + '.' + 'com', 'repos', GH_USER, GH_REPO, 'contents', GH_FILE].join('/');
+  const REPO_URL = ['https:/', 'api' + '.' + 'github' + '.' + 'com', 'repos', GH_USER, GH_REPO].join('/');
+  const API_URL = REPO_URL + '/contents/' + GH_FILE;
+
+  const CURRENT_YEAR = new Date().getFullYear();
 
   let items = new Array();
   let fileSha = null;
-  let tab = 'catalog';
+  let view = 'home';
+  let searchOpen = false;
+  let searchQuery = '';
+  let panelOpen = false;
+  let editId = null;
+  let saving = false;
 
+  const filters = {
+    genres: new Array(),
+    yFrom: null,
+    yTo: null,
+    origin: 'all',
+    sort: 'rating-desc'
+  };
+
+  const VIEW_TITLES = {
+    home: 'Новинки',
+    movies: 'Фильмы',
+    series: 'Сериалы',
+    anime: 'Аниме',
+    best: 'Лучшее за год',
+    catalog: 'Каталог'
+  };
+
+  /* ---------- Поля, по которым работает поиск ----------
+     Чтобы добавить новое поле (например, актёров), допишите сюда ещё одну функцию.
+     Сейчас cast и director в данных ещё нет, поэтому они просто ничего не находят. */
+  const SEARCH_FIELDS = new Array(
+    function (i) { return i.title; },
+    function (i) { return i.genres; },
+    function (i) { return i.cast; },
+    function (i) { return i.director; }
+  );
+
+  /* ---------- Определение страны ---------- */
+  const RUSSIAN_WORDS = new Array('росси', 'ссср', 'советск', 'russia', 'ussr');
+  const ASIAN_WORDS = new Array(
+    'япон', 'коре', 'китай', 'тайван', 'гонконг', 'инди', 'таиланд', 'тайланд',
+    'вьетнам', 'филиппин', 'индонез', 'малайз', 'сингапур', 'монгол'
+  );
+
+  function originOf(item) {
+    const c = String(item.country || '').toLowerCase();
+    if (RUSSIAN_WORDS.some(w => c.includes(w))) return 'russian';
+    if (ASIAN_WORDS.some(w => c.includes(w))) return 'asian';
+    return 'foreign';
+  }
+
+  /* ---------- Токен и режим админа ---------- */
   function getToken() {
     return localStorage.getItem('cinema_gh_token') || '';
   }
 
-  function setSecret() {
-    const cur = getToken();
-    const v = prompt('Вставьте ваш GitHub токен (ghp_...) для добавления и удаления фильмов:', cur);
-    if (v !== null) {
-      localStorage.setItem('cinema_gh_token', v.trim());
-      alert('Токен сохранён в браузере!');
-      loadItems();
+  function isAdmin() {
+    return Boolean(getToken());
+  }
+
+  function applyAdminMode() {
+    const on = isAdmin();
+    document.body.classList.toggle('is-admin', on);
+    const st = document.getElementById('admin-status');
+    st.textContent = on ? 'Режим администратора активен' : 'Режим администратора выключен';
+    st.classList.toggle('on', on);
+  }
+
+  function openSettings() {
+    closePanel();
+    closeMenu();
+    applyAdminMode();
+    document.getElementById('settings-modal').classList.add('open');
+  }
+
+  function openAdminModal() {
+    closeModalById('settings-modal');
+    document.getElementById('admin-token').value = '';
+    const msg = document.getElementById('admin-msg');
+    msg.textContent = '';
+    msg.className = 'modal-msg';
+    document.getElementById('admin-modal').classList.add('open');
+    setTimeout(() => document.getElementById('admin-token').focus(), 50);
+  }
+
+  async function saveAdminToken(e) {
+    e.preventDefault();
+    const v = document.getElementById('admin-token').value.trim();
+    const msg = document.getElementById('admin-msg');
+    if (!v) { msg.className = 'modal-msg err'; msg.textContent = 'Вставьте токен'; return; }
+    msg.className = 'modal-msg'; msg.textContent = 'Проверяю токен...';
+    try {
+      const r = await fetch(REPO_URL, {
+        headers: { 'Authorization': 'token ' + v, 'Accept': 'application/vnd.github.v3+json' }
+      });
+      if (r.status === 401) { msg.className = 'modal-msg err'; msg.textContent = 'Токен недействителен или отозван'; return; }
+      if (!r.ok) { msg.className = 'modal-msg err'; msg.textContent = 'GitHub вернул ошибку: HTTP ' + r.status; return; }
+      const d = await r.json();
+      if (!(d.permissions && d.permissions.push)) {
+        msg.className = 'modal-msg err';
+        msg.textContent = 'У токена нет прав записи в репозиторий (нужны права repo)';
+        return;
+      }
+      localStorage.setItem('cinema_gh_token', v);
+      applyAdminMode();
+      msg.className = 'modal-msg ok'; msg.textContent = 'Токен принят';
+      await refreshSha();
+      setTimeout(() => closeModalById('admin-modal'), 500);
+    } catch (err) {
+      msg.className = 'modal-msg err';
+      msg.textContent = 'Не удалось связаться с GitHub. Проверьте интернет.';
     }
   }
 
+  function logoutAdmin() {
+    localStorage.removeItem('cinema_gh_token');
+    fileSha = null;
+    applyAdminMode();
+    closeModalById('settings-modal');
+    closeModal();
+  }
+
+  /* ---------- Base64 ---------- */
   function toBase64(str) {
     const bytes = new TextEncoder().encode(str);
     let bin = '';
@@ -227,12 +608,26 @@
     return new TextDecoder().decode(bytes);
   }
 
-    async function loadItems() {
+  /* ---------- Загрузка и сохранение ---------- */
+  async function refreshSha() {
+    if (!getToken()) return;
+    try {
+      const r = await fetch(API_URL + '?t=' + Date.now(), {
+        headers: { 'Authorization': 'token ' + getToken(), 'Accept': 'application/vnd.github.v3+json' }
+      });
+      if (r.ok) { const d = await r.json(); fileSha = d.sha; }
+      else if (r.status === 404) { fileSha = null; }
+    } catch (e) {}
+  }
+
+  async function loadItems() {
+    applyAdminMode();
     render();
     try {
       const r = await fetch('movies.json?t=' + Date.now());
       if (r.status === 404) {
         items = new Array();
+        updateFilters();
         render();
         return;
       }
@@ -243,21 +638,16 @@
     } catch (e) {
       alert('Ошибка загрузки списка: ' + e.message);
     }
-
-    if (getToken()) {
-      fetch(API_URL + '?t=' + Date.now(), {
-        headers: { 'Authorization': 'token ' + getToken(), 'Accept': 'application/vnd.github.v3+json' }
-      }).then(r => r.ok ? r.json() : null).then(d => { if (d) fileSha = d.sha; }).catch(() => {});
-    }
+    refreshSha();
   }
 
   async function syncToGitHub(newItems) {
     const token = getToken();
     if (!token) {
-      alert('Сначала введите ваш GitHub токен через кнопку «🔑 Пароль»!');
-      setSecret();
+      alert('Сначала войдите как администратор: Настройки, затем Админ.');
       return false;
     }
+    await refreshSha();
 
     const body = {
       message: 'Update cinema list',
@@ -265,18 +655,24 @@
     };
     if (fileSha) body.sha = fileSha;
 
-    const r = await fetch(API_URL, {
-      method: 'PUT',
-      headers: {
-        'Authorization': 'token ' + token,
-        'Accept': 'application/vnd.github.v3+json',
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(body)
-    });
+    let r;
+    try {
+      r = await fetch(API_URL, {
+        method: 'PUT',
+        headers: {
+          'Authorization': 'token ' + token,
+          'Accept': 'application/vnd.github.v3+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+    } catch (err) {
+      alert('Нет связи с GitHub. Проверьте интернет.');
+      return false;
+    }
 
     if (!r.ok) {
-      alert('Не удалось сохранить в GitHub (проверьте токен 🔑): ' + await r.text());
+      alert('Не удалось сохранить в GitHub (проверьте токен в Настройках): ' + await r.text());
       return false;
     }
     const resData = await r.json();
@@ -287,73 +683,336 @@
     return true;
   }
 
-  function updateFilters() {
-    const gSet = new Set();
-    const ySet = new Set();
-    items.forEach(x => {
-      ySet.add(x.year);
-      if (x.genres) x.genres.forEach(g => gSet.add(g));
-    });
-    const fg = document.getElementById('filter-genre');
-    fg.innerHTML = '<option value="all">Все жанры</option>';
-    Array.from(gSet).sort().forEach(g => {
-      const o = document.createElement('option'); o.value = g; o.textContent = g; fg.appendChild(o);
-    });
-    const fy = document.getElementById('filter-year');
-    fy.innerHTML = '<option value="all">Все годы</option>';
-    const years = Array.from(ySet).sort((a, b) => b - a);
-    years.forEach(y => {
-      const o = document.createElement('option'); o.value = y; o.textContent = y; fy.appendChild(o);
-    });
-    const by = document.getElementById('best-year-select');
-    by.innerHTML = '';
-    (years.length ? years : new Array(new Date().getFullYear())).forEach(y => {
-      const o = document.createElement('option'); o.value = y; o.textContent = y; by.appendChild(o);
-    });
+  /* ---------- Вспомогательные ---------- */
+  function sameId(a, b) { return String(a) === String(b); }
+
+  function addedOf(i) { return Number(i.added_at || i.id) || 0; }
+
+  function isAnime(i) {
+    return Array.isArray(i.genres) && i.genres.some(g => String(g).toLowerCase().includes('аниме'));
   }
 
-  function switchTab(t) {
-    tab = t;
-    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', (t === 'catalog' && i === 0) || (t === 'best' && i === 1)));
-    document.getElementById('catalog-controls').style.display = t === 'catalog' ? 'grid' : 'none';
-    document.getElementById('best-controls').style.display = t === 'best' ? 'flex' : 'none';
+  function bestYearOf(i) { return Number(i.best_year || i.year); }
+
+  function isTopNow(i) { return Boolean(i.is_best_of_year) && bestYearOf(i) === CURRENT_YEAR; }
+
+  function yearLabel(i) {
+    const y = String(i.year);
+    if (i.type !== 'series') return y;
+    if (i.year_ongoing) return y + '–...';
+    if (i.year_end && Number(i.year_end) !== Number(i.year)) return y + '–' + i.year_end;
+    return y;
+  }
+
+  function flatText(v) {
+    if (!v) return '';
+    if (Array.isArray(v)) return v.join(' ');
+    return String(v);
+  }
+
+  function matchesSearch(item, word) {
+    return SEARCH_FIELDS.some(fn => flatText(fn(item)).toLowerCase().includes(word));
+  }
+
+  function sortList(list, mode) {
+    if (mode === 'rating-desc') list.sort((a, b) => b.rating - a.rating);
+    else if (mode === 'rating-asc') list.sort((a, b) => a.rating - b.rating);
+    else if (mode === 'year-desc') list.sort((a, b) => b.year - a.year);
+    else if (mode === 'year-asc') list.sort((a, b) => a.year - b.year);
+    else if (mode === 'added-desc') list.sort((a, b) => addedOf(b) - addedOf(a));
+    return list;
+  }
+
+  /* ---------- Навигация ---------- */
+  function setView(v) {
+    view = v;
+    closeMenu();
+    closePanel();
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+    window.scrollTo(0, 0);
     render();
   }
 
-  function render() {
-    let list = Array.from(items);
-    if (tab === 'best') {
-      const y = Number(document.getElementById('best-year-select').value);
-      list = list.filter(i => i.year === y && i.is_best_of_year).sort((a, b) => b.rating - a.rating);
+  function toggleMenu() {
+    document.getElementById('nav').classList.toggle('open');
+  }
+
+  function closeMenu() {
+    document.getElementById('nav').classList.remove('open');
+  }
+
+  /* ---------- Панель «Каталог» ---------- */
+  function openPanel() {
+    panelOpen = true;
+    document.getElementById('catalog-panel').classList.add('open');
+  }
+
+  function closePanel() {
+    panelOpen = false;
+    document.getElementById('catalog-panel').classList.remove('open');
+  }
+
+  function toggleCatalog() {
+    if (view !== 'catalog') {
+      setView('catalog');
+      openPanel();
+    } else if (panelOpen) {
+      closePanel();
     } else {
-      const q = document.getElementById('search').value.toLowerCase().trim();
-      const tp = document.getElementById('filter-type').value;
-      const gn = document.getElementById('filter-genre').value;
-      const yr = document.getElementById('filter-year').value;
-      const sr = document.getElementById('sort-by').value;
-      if (q) list = list.filter(i => i.title.toLowerCase().includes(q));
-      if (tp !== 'all') list = list.filter(i => i.type === tp);
-      if (gn !== 'all') list = list.filter(i => i.genres && i.genres.includes(gn));
-      if (yr !== 'all') list = list.filter(i => i.year === Number(yr));
-      if (sr === 'rating-desc') list.sort((a, b) => b.rating - a.rating);
-      if (sr === 'rating-asc') list.sort((a, b) => a.rating - b.rating);
-      if (sr === 'year-desc') list.sort((a, b) => b.year - a.year);
+      openPanel();
     }
+  }
+
+  function setOrigin(o) {
+    filters.origin = o;
+    document.querySelectorAll('#origin-chips .chip').forEach(c => c.classList.toggle('on', c.dataset.origin === o));
+    render();
+  }
+
+  function onSortChange() {
+    filters.sort = document.getElementById('sort-by').value;
+    render();
+  }
+
+  function resetFilters() {
+    filters.genres = new Array();
+    filters.yFrom = null;
+    filters.yTo = null;
+    filters.origin = 'all';
+    filters.sort = 'rating-desc';
+    document.getElementById('sort-by').value = 'rating-desc';
+    document.querySelectorAll('#origin-chips .chip').forEach(c => c.classList.toggle('on', c.dataset.origin === 'all'));
+    updateFilters();
+    render();
+  }
+
+  function yearBounds() {
+    let mn = CURRENT_YEAR;
+    let mx = CURRENT_YEAR;
+    items.forEach(i => {
+      const y = Number(i.year);
+      if (y) { if (y < mn) mn = y; if (y > mx) mx = y; }
+    });
+    if (mn === mx) mn = mx - 1;
+    return { min: mn, max: mx };
+  }
+
+  function setupYearSlider() {
+    const b = yearBounds();
+    const a = document.getElementById('year-from');
+    const c = document.getElementById('year-to');
+    a.min = b.min; a.max = b.max;
+    c.min = b.min; c.max = b.max;
+    const from = filters.yFrom === null ? b.min : Math.max(b.min, Math.min(filters.yFrom, b.max));
+    const to = filters.yTo === null ? b.max : Math.max(b.min, Math.min(filters.yTo, b.max));
+    a.value = from;
+    c.value = to;
+    updateRangeUI();
+  }
+
+  function updateRangeUI() {
+    const a = document.getElementById('year-from');
+    const c = document.getElementById('year-to');
+    const mn = Number(a.min);
+    const mx = Number(a.max);
+    const from = Number(a.value);
+    const to = Number(c.value);
+    const span = Math.max(1, mx - mn);
+    const fill = document.getElementById('range-fill');
+    fill.style.left = ((from - mn) / span * 100) + '%';
+    fill.style.width = ((to - from) / span * 100) + '%';
+    a.style.zIndex = from > (mn + mx) / 2 ? 5 : 3;
+    c.style.zIndex = 4;
+    document.getElementById('year-label').textContent = from + ' — ' + to;
+  }
+
+  function onYearSlide(which) {
+    const a = document.getElementById('year-from');
+    const c = document.getElementById('year-to');
+    let from = Number(a.value);
+    let to = Number(c.value);
+    if (from > to) {
+      if (which === 'from') { from = to; a.value = from; }
+      else { to = from; c.value = to; }
+    }
+    filters.yFrom = from;
+    filters.yTo = to;
+    updateRangeUI();
+    render();
+  }
+
+  function updateFilters() {
+    const gSet = new Set();
+    items.forEach(x => {
+      if (Array.isArray(x.genres)) x.genres.forEach(g => gSet.add(g));
+    });
+    filters.genres = filters.genres.filter(g => gSet.has(g));
+    const box = document.getElementById('genre-chips');
+    box.innerHTML = '';
+    const names = Array.from(gSet).sort();
+    if (!names.length) {
+      const em = document.createElement('span');
+      em.className = 'chips-empty';
+      em.textContent = 'Жанры появятся после добавления фильмов';
+      box.appendChild(em);
+    }
+    names.forEach(g => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (filters.genres.includes(g) ? ' on' : '');
+      b.textContent = g;
+      b.onclick = () => {
+        const idx = filters.genres.indexOf(g);
+        if (idx >= 0) filters.genres.splice(idx, 1); else filters.genres.push(g);
+        b.classList.toggle('on');
+        render();
+      };
+      box.appendChild(b);
+    });
+    setupYearSlider();
+  }
+
+  /* ---------- Поиск ---------- */
+  function openSearch() {
+    searchOpen = true;
+    closePanel();
+    closeMenu();
+    window.scrollTo(0, 0);
+    document.getElementById('search-wrap').classList.add('open');
+    document.getElementById('blur-overlay').classList.add('open');
+    setTimeout(() => document.getElementById('search-input').focus(), 60);
+  }
+
+  function closeSearch() {
+    searchOpen = false;
+    searchQuery = '';
+    document.getElementById('search-input').value = '';
+    document.getElementById('search-input').blur();
+    document.getElementById('search-wrap').classList.remove('open');
+    document.getElementById('blur-overlay').classList.remove('open');
+    render();
+  }
+
+  function toggleSearch() {
+    if (searchOpen) closeSearch(); else openSearch();
+  }
+
+  function dismissSearchBlur() {
+    document.getElementById('blur-overlay').classList.remove('open');
+    document.getElementById('search-input').blur();
+  }
+
+  function onSearchFocus() {
+    if (searchOpen) document.getElementById('blur-overlay').classList.add('open');
+  }
+
+  function onSearchInput() {
+    searchQuery = document.getElementById('search-input').value;
+    render();
+  }
+
+  function onSearchKey(e) {
+    if (e.key === 'Enter') { e.preventDefault(); dismissSearchBlur(); }
+  }
+
+  /* ---------- Отбор карточек ---------- */
+  function getVisibleItems() {
+    let list = Array.from(items);
+    const q = searchQuery.trim().toLowerCase();
+    if (q) {
+      const words = q.split(/\s+/);
+      list = list.filter(i => words.every(w => matchesSearch(i, w)));
+      return sortList(list, 'rating-desc');
+    }
+    if (view === 'home') {
+      list = list.filter(i => Number(i.year) === CURRENT_YEAR);
+      return sortList(list, 'added-desc');
+    }
+    if (view === 'movies') {
+      list = list.filter(i => i.type === 'movie');
+      return sortList(list, 'added-desc');
+    }
+    if (view === 'series') {
+      list = list.filter(i => i.type === 'series');
+      return sortList(list, 'added-desc');
+    }
+    if (view === 'anime') {
+      list = list.filter(i => isAnime(i));
+      return sortList(list, 'added-desc');
+    }
+    if (view === 'best') {
+      list = list.filter(i => Number(i.rating) >= 8);
+      return sortList(list, 'rating-desc');
+    }
+    const lo = filters.yFrom === null ? -Infinity : filters.yFrom;
+    const hi = filters.yTo === null ? Infinity : filters.yTo;
+    list = list.filter(i => Number(i.year) >= lo && Number(i.year) <= hi);
+    if (filters.origin !== 'all') list = list.filter(i => originOf(i) === filters.origin);
+    if (filters.genres.length) {
+      list = list.filter(i => Array.isArray(i.genres) && filters.genres.every(g => i.genres.includes(g)));
+    }
+    return sortList(list, filters.sort);
+  }
+
+  const OSCAR_SVG =
+    '<svg viewBox="0 0 24 48" aria-hidden="true">' +
+    '<circle cx="12" cy="5" r="3.6" fill="url(#oscarGold)"/>' +
+    '<path d="M7.5 10.5 H16.5 L15.3 19 L14.4 28 H9.6 L8.7 19 Z" fill="url(#oscarGold)"/>' +
+    '<path d="M9.4 28 H14.6 L15.6 35 H8.4 Z" fill="url(#oscarGold)"/>' +
+    '<rect x="6.5" y="35" width="11" height="3" rx="1" fill="url(#oscarGold)"/>' +
+    '<rect x="4.5" y="38.5" width="15" height="5.5" rx="1.5" fill="url(#oscarGold)"/>' +
+    '</svg>';
+
+  /* Сюда в следующем шаге подключим собственное окно карточки фильма */
+  function openItem(item) {
+    if (item.link) window.open(item.link, '_blank', 'noopener,noreferrer');
+  }
+
+  function render() {
+    const list = getVisibleItems();
+    const q = searchQuery.trim();
+
+    document.getElementById('section-title').textContent = q ? 'Результаты поиска' : VIEW_TITLES[view];
+    document.getElementById('panel-count').textContent = 'Найдено: ' + list.length;
+    document.getElementById('search-count').textContent = q ? ('Найдено: ' + list.length) : '';
+
     const grid = document.getElementById('grid');
     const empty = document.getElementById('empty');
     grid.innerHTML = '';
-    if (!list.length) { empty.style.display = 'block'; return; }
+    if (!list.length) {
+      let text = 'Ничего не найдено. Измените фильтры.';
+      if (q) text = 'По запросу «' + q + '» ничего не найдено.';
+      else if (view === 'home') text = 'Новинок этого года пока нет.';
+      else if (!items.length) text = 'Каталог пуст.';
+      empty.textContent = text;
+      empty.style.display = 'block';
+      return;
+    }
     empty.style.display = 'none';
+
     list.forEach(item => {
       const c = document.createElement('div'); c.className = 'card';
       const w = document.createElement('div'); w.className = 'poster-wrap';
-       const score = Math.max(1, Math.min(10, Number(item.rating)));
- const hue = Math.round(((score - 1) / 9) * 120);
- const rt = document.createElement('div'); rt.className = 'badge-rating';
- rt.style.color = 'hsl(' + hue + ', 90%, 60%)';
- rt.style.borderColor = 'hsla(' + hue + ', 90%, 55%, 0.45)';
- rt.textContent = '★ ' + score.toFixed(1); w.appendChild(rt);
-      if (item.is_best_of_year) { const bs = document.createElement('div'); bs.className = 'badge-best'; bs.textContent = 'Топ года'; w.appendChild(bs); }
+
+      const score = Math.max(1, Math.min(10, Number(item.rating)));
+      const hue = Math.round(((score - 1) / 9) * 120);
+      const rt = document.createElement('div'); rt.className = 'badge-rating';
+      rt.style.color = 'hsl(' + hue + ', 90%, 60%)';
+      rt.style.borderColor = 'hsla(' + hue + ', 90%, 55%, 0.45)';
+      rt.textContent = '★ ' + score.toFixed(1);
+      w.appendChild(rt);
+
+      if (item.oscar_best_picture) {
+        const os = document.createElement('div'); os.className = 'badge-oscar';
+        os.title = 'Оскар — Фильм года';
+        os.innerHTML = OSCAR_SVG;
+        w.appendChild(os);
+      }
+
+      if (isTopNow(item)) {
+        const bs = document.createElement('div'); bs.className = 'badge-best'; bs.textContent = 'Топ года'; w.appendChild(bs);
+      }
+
       if (item.poster) {
         const im = document.createElement('img'); im.src = item.poster; im.alt = item.title;
         im.onerror = () => { const fb = document.createElement('div'); fb.className = 'no-poster'; fb.textContent = item.title; im.replaceWith(fb); };
@@ -361,20 +1020,24 @@
       } else {
         const np = document.createElement('div'); np.className = 'no-poster'; np.textContent = item.title; w.appendChild(np);
       }
+
       const bd = document.createElement('div'); bd.className = 'card-body';
       const tt = document.createElement('div'); tt.className = 'card-title'; tt.textContent = item.title; bd.appendChild(tt);
-      const mt = document.createElement('div'); mt.className = 'card-meta'; mt.textContent = (item.type === 'movie' ? 'Фильм' : 'Сериал') + ' • ' + item.year; bd.appendChild(mt);
+      const mt = document.createElement('div'); mt.className = 'card-meta';
+      mt.textContent = (item.type === 'movie' ? 'Фильм' : 'Сериал') + ' • ' + yearLabel(item);
+      bd.appendChild(mt);
       const gd = document.createElement('div'); gd.className = 'genres';
       if (item.genres) item.genres.forEach(g => { const tg = document.createElement('span'); tg.className = 'genre-tag'; tg.textContent = g; gd.appendChild(tg); });
       bd.appendChild(gd);
-         if (item.link) {
-     c.style.cursor = 'pointer';
-     c.title = 'Открыть страницу фильма';
-     c.onclick = (e) => {
-       if (e.target.closest('button')) return;
-       window.open(item.link, '_blank', 'noopener,noreferrer');
-     };
-   }
+
+      if (item.link) {
+        c.style.cursor = 'pointer';
+        c.title = 'Открыть страницу фильма';
+      }
+      c.onclick = (e) => {
+        if (e.target.closest('button')) return;
+        openItem(item);
+      };
 
       const ac = document.createElement('div'); ac.className = 'card-actions';
       const eb = document.createElement('button'); eb.className = 'btn-edit'; eb.innerHTML = '⚙'; eb.title = 'Редактировать'; eb.onclick = () => editItem(item.id);
@@ -384,19 +1047,37 @@
     });
   }
 
-   let editId = null;
+  /* ---------- Форма добавления / редактирования ---------- */
+  function toggleSeriesFields() {
+    const isSeries = document.getElementById('f-type').value === 'series';
+    document.getElementById('series-years').style.display = isSeries ? 'grid' : 'none';
+    document.getElementById('f-year').placeholder = isSeries ? 'Год начала' : 'Год (напр. 2024)';
+    if (!isSeries) {
+      document.getElementById('f-year-end').value = '';
+      document.getElementById('f-ongoing').checked = false;
+    }
+    onOngoingChange();
+  }
+
+  function onOngoingChange() {
+    const on = document.getElementById('f-ongoing').checked;
+    const ye = document.getElementById('f-year-end');
+    ye.disabled = on;
+    if (on) ye.value = '';
+  }
 
   function openModal() {
-    if (!getToken()) setSecret();
+    if (!isAdmin()) return;
     editId = null;
     document.getElementById('modal-title').textContent = 'Добавить в коллекцию';
     document.querySelector('#modal form').reset();
+    toggleSeriesFields();
     document.getElementById('modal').classList.add('open');
   }
 
-   function editItem(id) {
-    if (!getToken()) setSecret();
-    const item = items.find(i => String(i.id) === String(id));
+  function editItem(id) {
+    if (!isAdmin()) return;
+    const item = items.find(i => sameId(i.id, id));
     if (!item) return;
     editId = item.id;
     const form = document.querySelector('#modal form');
@@ -407,9 +1088,15 @@
     document.getElementById('f-year').value = item.year || '';
     document.getElementById('f-genres').value = Array.isArray(item.genres) ? item.genres.join(', ') : '';
     document.getElementById('f-rating').value = item.rating || '';
+    document.getElementById('f-country').value = item.country || '';
     document.getElementById('f-poster').value = item.poster || '';
     document.getElementById('f-link').value = item.link || '';
     document.getElementById('f-best').checked = Boolean(item.is_best_of_year);
+    document.getElementById('f-oscar').checked = Boolean(item.oscar_best_picture);
+    toggleSeriesFields();
+    document.getElementById('f-ongoing').checked = Boolean(item.year_ongoing);
+    document.getElementById('f-year-end').value = item.year_end || '';
+    onOngoingChange();
     document.getElementById('modal').classList.add('open');
   }
 
@@ -418,37 +1105,100 @@
     document.getElementById('modal').classList.remove('open');
   }
 
+  function closeModalById(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
   async function saveItem(e) {
     e.preventDefault();
-    const itemData = {
-      id: editId || Date.now(),
+    if (!isAdmin() || saving) return;
+
+    const existing = editId ? items.find(i => sameId(i.id, editId)) : null;
+    const type = document.getElementById('f-type').value;
+    const year = Number(document.getElementById('f-year').value);
+    const ongoing = type === 'series' && document.getElementById('f-ongoing').checked;
+    let yearEnd = null;
+    if (type === 'series' && !ongoing) {
+      const v = document.getElementById('f-year-end').value.trim();
+      if (v) yearEnd = Number(v);
+    }
+    if (yearEnd !== null && yearEnd < year) {
+      alert('Год окончания не может быть раньше года начала.');
+      return;
+    }
+
+    const best = document.getElementById('f-best').checked;
+    let bestYear = null;
+    if (best) {
+      if (existing && existing.is_best_of_year) bestYear = Number(existing.best_year || existing.year);
+      else bestYear = CURRENT_YEAR;
+    }
+
+    const base = existing ? existing : new Object();
+    const itemData = Object.assign(new Object(), base, {
+      id: existing ? existing.id : Date.now(),
       title: document.getElementById('f-title').value.trim(),
-      type: document.getElementById('f-type').value,
-      year: Number(document.getElementById('f-year').value),
+      type: type,
+      year: year,
+      year_end: yearEnd,
+      year_ongoing: ongoing,
       genres: document.getElementById('f-genres').value.split(',').map(s => s.trim().toLowerCase()).filter(Boolean),
       rating: Number(document.getElementById('f-rating').value),
+      country: document.getElementById('f-country').value.trim() || null,
       poster: document.getElementById('f-poster').value.trim() || null,
       link: document.getElementById('f-link').value.trim() || null,
-      is_best_of_year: document.getElementById('f-best').checked
-    };
-    const updated = editId
-      ? items.map(i => i.id === editId ? itemData : i)
+      is_best_of_year: best,
+      best_year: bestYear,
+      oscar_best_picture: document.getElementById('f-oscar').checked
+    });
+    if (!existing) itemData.added_at = Date.now();
+
+    const updated = existing
+      ? items.map(i => sameId(i.id, existing.id) ? itemData : i)
       : new Array(itemData).concat(items);
+
+    saving = true;
+    const btn = document.getElementById('save-btn');
+    btn.disabled = true;
     const ok = await syncToGitHub(updated);
+    saving = false;
+    btn.disabled = false;
     if (ok) {
       e.target.reset();
       closeModal();
     }
   }
- 
+
   async function deleteItem(id) {
+    if (!isAdmin()) return;
     if (!confirm('Удалить запись?')) return;
-    const updated = items.filter(i => i.id !== id);
+    const updated = items.filter(i => !sameId(i.id, id));
     await syncToGitHub(updated);
   }
 
-  loadItems();
+  /* ---------- Глобальные события ---------- */
+  document.addEventListener('click', function (e) {
+    if (!panelOpen) return;
+    const path = e.composedPath ? e.composedPath() : new Array();
+    const panel = document.getElementById('catalog-panel');
+    const btn = document.getElementById('nav-catalog');
+    if (path.includes(panel) || path.includes(btn)) return;
+    closePanel();
+  });
 
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    const open = document.querySelectorAll('.modal-backdrop.open');
+    if (open.length) {
+      open.forEach(m => m.classList.remove('open'));
+      editId = null;
+      return;
+    }
+    if (searchOpen) { closeSearch(); return; }
+    if (panelOpen) closePanel();
+  });
+
+  loadItems();
 </script>
 </body>
 </html>
