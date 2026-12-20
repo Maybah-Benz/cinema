@@ -135,6 +135,7 @@
       opacity: 0; pointer-events: none; transition: opacity 0.2s;
     }
     .blur-overlay.open { opacity: 1; pointer-events: auto; }
+        @media (min-width: 961px) { #menu-overlay { display: none; } }
     .search-wrap {
       position: relative; z-index: 45;
       max-width: 1400px; margin: 0 auto; padding: 0 24px;
@@ -401,7 +402,7 @@
 </div>
 <div class="blur-overlay" id="blur-overlay" onclick="dismissSearchBlur()"></div>
 <div class="blur-overlay" id="catalog-overlay" onclick="closePanel()"></div>
-
+<div class="blur-overlay" id="menu-overlay" onclick="closeMenu()"></div>
 <div class="container">
   <div id="grid" class="grid"></div>
   <div id="empty" class="empty" style="display:none;"></div>
