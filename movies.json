@@ -291,7 +291,22 @@
     "rating": 7.8,
     "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/4486362/811bbc51-d387-48e8-a3bc-cd6b6410af51/1080x",
     "link": "https://www.kinopoisk.ru/film/6553387/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "Канада, Австралия, США, Исландия",
+    "director": "Бальтасар Кормакур",
+    "cast": "Шарлиз Терон, Тэрон Эджертон, Эрик Бана, Мэтт Уилан.",
+    "budget": null,
+    "box_office": null,
+    "awards": null,
+    "description": "Экстремалка Саша переживает смерть близкого и отправляется в одиночное путешествие по Австралии, намереваясь покорить бурную реку. Однако неожиданным образом главной угрозой жизни женщины оказывается не природа, а человек. Оказавшись в глуши, Саша становится целью отморозка, который любит охотиться на людей.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": []
   },
   {
     "id": 1797713084820,
