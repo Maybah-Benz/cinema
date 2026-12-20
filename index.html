@@ -258,7 +258,7 @@
 
     /* ---------- ОКНО «КАТАЛОГ» (франшизы и подборки) ---------- */
     .cat-modal { max-width: 1040px; padding: 24px; gap: 22px; }
-    .cat-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .cat-head { display: flex; justify-content: flex-end; align-items: center; gap: 12px; flex-wrap: wrap; }
     .cat-head h2 { font-size: 1.4rem; text-transform: uppercase; letter-spacing: 0.5px; }
     .cat-head-actions { display: flex; align-items: center; gap: 8px; }
     .cat-add { display: none; padding: 9px 14px; font-size: 0.9rem; border-radius: 10px; }
@@ -462,7 +462,6 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
     </button>
   </div>
-  <div class="search-hint">Enter или клик по фону — показать результаты без размытия</div>
 </div>
 <div class="blur-overlay" id="blur-overlay" onclick="dismissSearchBlur()"></div>
 <div class="blur-overlay" id="catalog-overlay" onclick="closePanel()"></div>
@@ -471,7 +470,6 @@
     <div class="quick-bar" id="quick-bar">
     <div class="crumb" id="crumb">
       <button type="button" class="btn-secondary crumb-back" onclick="openCatalog()">← Каталог</button>
-      <span class="crumb-title" id="crumb-title"></span>
     </div>
     <button class="icon-btn" id="quick-filter-btn" onclick="toggleQuickFilter()" title="Фильтры раздела" aria-label="Фильтры раздела">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><circle cx="15" cy="6" r="2.2" fill="var(--bg)"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="8" cy="12" r="2.2" fill="var(--bg)"/><line x1="3" y1="18" x2="21" y2="18"/><circle cx="16" cy="18" r="2.2" fill="var(--bg)"/></svg>
@@ -517,8 +515,7 @@
 <div class="modal-backdrop" id="catalog-modal" onclick="if (event.target === this) closeModalById('catalog-modal')">
   <div class="modal cat-modal">
     <div class="cat-head">
-      <h2>Каталог</h2>
-      <div class="cat-head-actions">
+        <div class="cat-head-actions">
         <button type="button" class="btn-primary cat-add" onclick="openCatModal()">+ Добавить подборку / франшизу</button>
         <button type="button" class="icon-btn" style="width:38px; height:38px;" onclick="closeModalById('catalog-modal')" title="Закрыть" aria-label="Закрыть">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
@@ -1589,8 +1586,6 @@
     const q = searchQuery.trim();
     const crumb = document.getElementById('crumb');
     if (view === 'category' && !q) {
-      const cc = categories.find(x => x.id === currentCat);
-      document.getElementById('crumb-title').textContent = cc ? cc.name : '';
       crumb.style.display = 'flex';
     } else {
       crumb.style.display = 'none';
