@@ -107,8 +107,8 @@
     "id": "crime",
     "name": "Про Криминал",
     "kind": "collection",
-    "icon_type": "svg",
-    "icon": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"21\" cy=\"42\" r=\"13\"/><circle cx=\"43\" cy=\"22\" r=\"13\"/><path d=\"M30 33L34 31\"/><circle cx=\"21\" cy=\"42\" r=\"3\"/><circle cx=\"43\" cy=\"22\" r=\"3\"/></svg>",
+    "icon_type": "url",
+    "icon": "icons/icon-1797810152251.png",
     "tint": true
   },
   {
