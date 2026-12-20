@@ -1,5 +1,20 @@
 [
   {
+    "id": 1797758034368,
+    "title": "Тихое Место 2",
+    "type": "movie",
+    "year": 2020,
+    "genres": [
+      "ужасы",
+      "фантастика",
+      "драма"
+    ],
+    "rating": 7.8,
+    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/4774061/ef8bfc55-0bd8-4492-8c98-cd4b6ff55b9c/1080x",
+    "link": "https://www.kinopoisk.ru/film/1129900/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false
+  },
+  {
     "id": 1797757911753,
     "title": "Тихое Место",
     "type": "movie",
