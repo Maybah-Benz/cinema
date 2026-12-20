@@ -91,8 +91,8 @@
     "id": "cowboys",
     "name": "Про Ковбоев",
     "kind": "collection",
-    "icon_type": "svg",
-    "icon": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 38C20 26 22 14 32 16C42 14 44 26 44 38\"/><path d=\"M20 32H44\"/><path d=\"M6 36C10 36 14 40 20 40H44C50 40 54 36 58 36C58 46 46 50 32 50C18 50 6 46 6 36Z\"/></svg>",
+    "icon_type": "url",
+    "icon": "icons/icon-1797810362712.png",
     "tint": true
   },
   {
