@@ -754,12 +754,17 @@
     render();
   }
 
-  function toggleMenu() {
-    document.getElementById('nav').classList.toggle('open');
+   function toggleMenu() {
+    const nav = document.getElementById('nav');
+    const willOpen = !nav.classList.contains('open');
+    if (willOpen) closePanel();
+    nav.classList.toggle('open', willOpen);
+    document.getElementById('menu-overlay').classList.toggle('open', willOpen);
   }
 
   function closeMenu() {
     document.getElementById('nav').classList.remove('open');
+    document.getElementById('menu-overlay').classList.remove('open');
   }
 
   /* ---------- Панель «Каталог» ---------- */
