@@ -154,6 +154,7 @@
 
     /* ---------- ОСНОВНОЕ ---------- */
     .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+    .quick-bar { display: none; justify-content: flex-end; margin: -8px 0 8px; }
     .admin-only { display: none; }
     body.is-admin .icon-btn.admin-only { display: inline-flex; }
     .nav-add { display: none; }
@@ -336,8 +337,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>
       </button>
       <button class="icon-btn" onclick="openSettings()" title="Настройки" aria-label="Настройки">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><circle cx="15" cy="6" r="2.2" fill="var(--bg)"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="8" cy="12" r="2.2" fill="var(--bg)"/><line x1="3" y1="18" x2="21" y2="18"/><circle cx="16" cy="18" r="2.2" fill="var(--bg)"/></svg>
-      </button>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>      </button>
       <button class="icon-btn burger" onclick="toggleMenu()" title="Меню" aria-label="Меню">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
@@ -404,6 +404,11 @@
 <div class="blur-overlay" id="catalog-overlay" onclick="closePanel()"></div>
 <div class="blur-overlay" id="menu-overlay" onclick="closeMenu()"></div>
 <div class="container">
+    <div class="quick-bar" id="quick-bar">
+    <button class="icon-btn" id="quick-filter-btn" onclick="toggleQuickFilter()" title="Фильтры раздела" aria-label="Фильтры раздела">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><circle cx="15" cy="6" r="2.2" fill="var(--bg)"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="8" cy="12" r="2.2" fill="var(--bg)"/><line x1="3" y1="18" x2="21" y2="18"/><circle cx="16" cy="18" r="2.2" fill="var(--bg)"/></svg>
+    </button>
+  </div>
   <div id="grid" class="grid"></div>
   <div id="empty" class="empty" style="display:none;"></div>
 </div>
@@ -499,13 +504,19 @@
   let editId = null;
   let saving = false;
 
-  const filters = {
-    genres: new Array(),
-    yFrom: null,
-    yTo: null,
-    origin: 'all',
-    sort: 'rating-desc'
+    const DEFAULT_SORT = { catalog: 'rating-desc', movies: 'rating-desc', series: 'added-desc', anime: 'added-desc' };
+
+  function makeFilters(sortMode) {
+    return { genres: new Array(), yFrom: null, yTo: null, origin: 'all', sort: sortMode };
+  }
+
+  const viewFilters = {
+    catalog: makeFilters(DEFAULT_SORT.catalog),
+    movies: makeFilters(DEFAULT_SORT.movies),
+    series: makeFilters(DEFAULT_SORT.series),
+    anime: makeFilters(DEFAULT_SORT.anime)
   };
+  let filters = viewFilters.catalog;
 
   /* ---------- Поля, по которым работает поиск ----------
      Чтобы добавить новое поле (например, актёров), допишите сюда ещё одну функцию.
@@ -745,13 +756,25 @@
   }
 
   /* ---------- Навигация ---------- */
-  function setView(v) {
+    function setView(v) {
     view = v;
+    if (viewFilters[v]) filters = viewFilters[v];
     closeMenu();
     closePanel();
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+    syncPanelUI();
     window.scrollTo(0, 0);
     render();
+  }
+
+  function syncPanelUI() {
+    document.getElementById('sort-by').value = filters.sort;
+    document.querySelectorAll('#origin-chips .chip').forEach(c => c.classList.toggle('on', c.dataset.origin === filters.origin));
+    updateFilters();
+  }
+
+  function toggleQuickFilter() {
+    if (panelOpen) closePanel(); else openPanel();
   }
 
    function toggleMenu() {
@@ -802,22 +825,20 @@
     render();
   }
 
-  function resetFilters() {
+    function resetFilters() {
     filters.genres = new Array();
     filters.yFrom = null;
     filters.yTo = null;
     filters.origin = 'all';
-    filters.sort = 'rating-desc';
-    document.getElementById('sort-by').value = 'rating-desc';
-    document.querySelectorAll('#origin-chips .chip').forEach(c => c.classList.toggle('on', c.dataset.origin === 'all'));
-    updateFilters();
+    filters.sort = DEFAULT_SORT[view] || 'rating-desc';
+    syncPanelUI();
     render();
   }
 
   function yearBounds() {
     let mn = CURRENT_YEAR;
     let mx = CURRENT_YEAR;
-    items.forEach(i => {
+    baseScope(view).forEach(i => {
       const y = Number(i.year);
       if (y) { if (y < mn) mn = y; if (y > mx) mx = y; }
     });
@@ -871,7 +892,7 @@
 
   function updateFilters() {
     const gSet = new Set();
-    items.forEach(x => {
+    baseScope(view).forEach(x => {
       if (Array.isArray(x.genres)) x.genres.forEach(g => gSet.add(g));
     });
     filters.genres = filters.genres.filter(g => gSet.has(g));
@@ -944,37 +965,29 @@
   }
 
   /* ---------- Отбор карточек ---------- */
+    function baseScope(v) {
+    if (v === 'movies') return items.filter(i => i.type === 'movie');
+    if (v === 'series') return items.filter(i => i.type === 'series');
+    if (v === 'anime') return items.filter(i => isAnime(i));
+    return Array.from(items);
+  }
+
   function getVisibleItems() {
-    let list = Array.from(items);
     const q = searchQuery.trim().toLowerCase();
     if (q) {
       const words = q.split(/\s+/);
-      list = list.filter(i => words.every(w => matchesSearch(i, w)));
-      return sortList(list, 'rating-desc');
+      const found = items.filter(i => words.every(w => matchesSearch(i, w)));
+      return sortList(found, 'rating-desc');
     }
     if (view === 'home') {
-      list = list.filter(i => Number(i.year) === CURRENT_YEAR);
-      return sortList(list, 'added-desc');
-    }
-    if (view === 'movies') {
-      list = list.filter(i => i.type === 'movie');
-      return sortList(list, 'rating-desc');
-    }
-    if (view === 'series') {
-      list = list.filter(i => i.type === 'series');
-      return sortList(list, 'added-desc');
-    }
-    if (view === 'anime') {
-      list = list.filter(i => isAnime(i));
-      return sortList(list, 'added-desc');
+      return sortList(items.filter(i => Number(i.year) === CURRENT_YEAR), 'added-desc');
     }
     if (view === 'best') {
-      list = list.filter(i => isTopNow(i) && Number(i.rating) >= 8);
-      return sortList(list, 'rating-desc');
+      return sortList(items.filter(i => isTopNow(i) && Number(i.rating) >= 8), 'rating-desc');
     }
     const lo = filters.yFrom === null ? -Infinity : filters.yFrom;
     const hi = filters.yTo === null ? Infinity : filters.yTo;
-    list = list.filter(i => Number(i.year) >= lo && Number(i.year) <= hi);
+    let list = baseScope(view).filter(i => Number(i.year) >= lo && Number(i.year) <= hi);
     if (filters.origin !== 'all') list = list.filter(i => originOf(i) === filters.origin);
     if (filters.genres.length) {
       list = list.filter(i => Array.isArray(i.genres) && filters.genres.every(g => i.genres.includes(g)));
@@ -999,6 +1012,8 @@
   function render() {
     const list = getVisibleItems();
     const q = searchQuery.trim();
+    const showQuick = !q && (view === 'movies' || view === 'series' || view === 'anime');
+    document.getElementById('quick-bar').style.display = showQuick ? 'flex' : 'none';
 
     document.getElementById('panel-count').textContent = 'Найдено: ' + list.length;
     document.getElementById('search-count').textContent = q ? ('Найдено: ' + list.length) : '';
@@ -1209,7 +1224,8 @@
     const path = e.composedPath ? e.composedPath() : new Array();
     const panel = document.getElementById('catalog-panel');
     const btn = document.getElementById('nav-catalog');
-    if (path.includes(panel) || path.includes(btn)) return;
+    const qbtn = document.getElementById('quick-filter-btn');
+    if (path.includes(panel) || path.includes(btn) || path.includes(qbtn)) return;
     closePanel();
   });
 
