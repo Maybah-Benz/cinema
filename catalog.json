@@ -326,5 +326,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1797890308327.png",
     "tint": true
+  },
+  {
+    "id": "cmxxxj0n9",
+    "name": "Про Отношения",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797897123505.png",
+    "tint": true
   }
 ]
