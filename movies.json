@@ -906,16 +906,33 @@
   },
   {
     "id": 1797693186992,
-    "title": "Зловещие Мертвецы: Черная книга",
+    "title": "Зловещие мертвецы: Черная книга",
     "type": "movie",
     "year": 2013,
     "genres": [
       "ужасы"
     ],
     "rating": 8,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1773646/3d7f7720-1b6c-410d-883a-5ae3dc194600/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/yTsMIHkblkk5MbC5dL9QRPHQ5hM.jpg",
     "link": "https://www.kinopoisk.ru/film/428707/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США",
+    "director": "Феде Альварес",
+    "cast": "Джейн Леви, Шайло Фернандес, Лу Тейлор Пуччи, Джессика Лукас, Элизабет Блэкмор, Феникс Коннолли, Джим МакЛарти, Сиан Дэвис",
+    "budget": "$17 млн",
+    "box_office": "$99 млн",
+    "awards": null,
+    "description": "Мия отправляется вместе с братом Дэвидом и его друзьями в уединённый домик в лесу, чтобы избавиться от наркотической зависимости и начать новую жизнь. В подвале они находят загадочную книгу, покрытую человеческой кожей, и по незнанию пробуждают древнее демоническое зло. Вскоре Мия начинает вести себя всё более странно, а остальные понимают, что в доме происходит нечто сверхъестественное. Отрезанные от внешнего мира, они пытаются выжить и найти способ остановить демона, пока тот не завладел Мией окончательно.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwirx37"
+    ]
   },
   {
     "id": 1797693095025,
