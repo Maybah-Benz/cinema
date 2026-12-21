@@ -191,18 +191,32 @@
   },
   {
     "id": 1797715715330,
-    "title": "Герой Наших Снов",
+    "title": "Герой наших снов",
     "type": "movie",
     "year": 2023,
     "genres": [
-      "драма",
       "комедия",
-      "фантастика"
+      "фэнтези"
     ],
     "rating": 7.3,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/9784475/f33bc7ee-27af-46c7-b823-088e10741ebc/1080x",
+    "poster": "https://image.tmdb.org/t/p/w500/7Nwir15KlhlRXI2nta0cEAbfze3.jpg",
     "link": "https://www.kinopoisk.ru/film/5119522/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США",
+    "director": "Кристоффер Боргли",
+    "cast": "Николас Кейдж, Джулианна Николсон, Майкл Сера, Тим Медоуз, Dylan Gelula, Lily Bird, Джессика Клемент, Дилан Бейкер",
+    "budget": "$10 млн",
+    "box_office": "$14,1 млн",
+    "awards": null,
+    "description": "Ничем не примечательный лысеющий профессор среднего возраста Пол Мэтьюс ведёт обычную профессорскую жизнь, преподаёт в университете и много лет вынашивает идею книги о коллективном разуме муравьёв. Внезапно мужчина становится дико популярным — люди всего мира начинают видеть его во сне. Теперь о Поле трезвонят все СМИ, его хочет рекрутировать агентство талантов, а сам профессор решает использовать эту волну хайпа, чтобы найти издателя для своей книги.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": []
   },
   {
     "id": 1797715575427,
