@@ -934,12 +934,30 @@
     "year": 2022,
     "genres": [
       "ужасы",
+      "детектив",
       "триллер"
     ],
     "rating": 6.7,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/4486454/bbfabe51-fe82-4f91-b9a5-09709b41b67f/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/isePSMeCSShJrTcfDgRN7CM37BO.jpg",
     "link": "https://www.kinopoisk.ru/film/4749790/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США",
+    "director": "Зак Креггер",
+    "cast": "Джорджина Кэмпбелл, Джастин Лонг, Билл Скарсгард, Ричард Брейк, Matthew Patrick Davis, Джеймс Батлер, Kurt Braunohler, Sophie Sörensen",
+    "budget": "$4,5 млн",
+    "box_office": "$45,4 млн",
+    "awards": null,
+    "description": "Прибыв в Детройт на собеседование по работе, девушка обнаруживает, что в забронированном ею доме уже живёт парень. Согласившись всё же остаться на ночевку, она вскоре обнаруживает в подвале секретную дверь, а за ней — тайны, которые лучше не знать.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwm5zh6"
+    ]
   },
   {
     "id": 1797694384999,
