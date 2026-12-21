@@ -1468,14 +1468,32 @@
     "type": "movie",
     "year": 2025,
     "genres": [
+      "ужасы",
       "фантастика",
-      "триллер",
-      "чёрная комедия"
+      "триллер"
     ],
     "rating": 7,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1898899/34a5e863-718b-4c09-8779-88b9d1441cee/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/wxFGXmNmFf9Y38XQVsMIrqIom8f.jpg",
     "link": "https://www.kinopoisk.ru/film/6275518/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США",
+    "director": "Дрю Ханкок",
+    "cast": "Софи Тэтчер, Джек Куэйд, Лукас Гейдж, Меган Сури, Харви Гильен, Руперт Френд, Жабуки Янг-Уайт, Matthew J. McCarthy",
+    "budget": "$10 млн",
+    "box_office": "$36,9 млн",
+    "awards": null,
+    "description": "Джош приобретает себе секс-андроида Айрис. Она должна во всём слушаться своего хозяина и выполнять любые его прихоти, однако со временем начинает замечать странности в окружении и своём поведении. Вскоре Айрис узнаёт, что Джош взломал её и изменил программу, чтобы создать идеальную женщину.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwlklf5",
+      "cmxwmu8g6"
+    ]
   },
   {
     "id": 1797677064053,
