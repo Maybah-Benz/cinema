@@ -302,5 +302,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1797876973676.png",
     "tint": true
+  },
+  {
+    "id": "cmxxmryqf",
+    "name": "Про Психопатов",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797879065349.png",
+    "tint": true
   }
 ]
