@@ -370,18 +370,36 @@
   },
   {
     "id": 1797714629231,
-    "title": "Петля Времени",
+    "title": "Петля времени",
     "type": "movie",
     "year": 2012,
     "genres": [
-      "фантастика",
       "боевик",
-      "триллер"
+      "триллер",
+      "фантастика"
     ],
     "rating": 6.8,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1898899/51f711c3-0bef-47f7-9346-8b50b5415aa6/1080x",
+    "poster": "https://image.tmdb.org/t/p/w500/moFUn35rGpj99XasdywgzjgL6Uw.jpg",
     "link": "https://www.kinopoisk.ru/film/463354/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США",
+    "director": "Райан Джонсон",
+    "cast": "Джозеф Гордон-Левитт, Брюс Уиллис, Эмили Блант, Пол Дано, Ноа Сеган, Пайпер Перабо, Джефф Дэниелс, Пирс Ганьон",
+    "budget": "$30 млн",
+    "box_office": "$47 млн",
+    "awards": null,
+    "description": "В недалеком будущем, где стали возможны путешествия во времени, некая корпорация убирает нежелательных людей, отправляя их в прошлое в пластиковых пакетах. Задача принимающей стороны — всадить жертве пулю в голову, стерев тем самым несчастного из истории. Все идет гладко до тех пор, пока главный герой не распаковывает очередной пакет, обнаруживая в нем… самого себя из будущего.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "crime",
+      "cmxwlcbh5"
+    ]
   },
   {
     "id": 1797714439390,
