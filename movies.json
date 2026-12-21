@@ -1240,16 +1240,33 @@
   },
   {
     "id": 1797693495719,
-    "title": "Искатели Могил 2",
+    "title": "Искатели могил 2",
     "type": "movie",
     "year": 2012,
     "genres": [
       "ужасы"
     ],
     "rating": 5.8,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1777765/d5677471-04a6-4f9c-832e-b6da4d6b212e/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/xTyeXYP1AadlbEDE588trSPCwb1.jpg",
     "link": "https://www.kinopoisk.ru/film/690133/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "Канада, США",
+    "director": "John Poliquin",
+    "cast": "Ричард Хэрмон, Stephanie Bennett, Sean Rogerson, Дилан Плэйфейр, Leanne Lapp, Howie Lai, Шон Тайсон, Бенджамин Уилкинсон",
+    "budget": null,
+    "box_office": null,
+    "awards": null,
+    "description": "В руки к режиссёру-юнцу Алексу попадает фильм ужасов «Искатели могил». Кино не производит на него впечатления, но отношение Алекса меняется, когда ему анонимно присылают странный видеоролик, смахивающий на вырезанную сценку из «Искателей». Заинтересовавшись посланием, Алекс пытается найти создателей хитового ужастика.  Тщетность этих попыток наталкивает парня на мысль, что снятое в «Искателях» произошло на самом деле, и авторы фильма мертвы. Продолжая расследование и получая новые доказательства своей теории, Алекс решается на последний шаг: он предлагает своим друзьям забраться в ту самую заброшенную психушку, где снимались «Искатели могил».",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "ghosts"
+    ]
   },
   {
     "id": 1797693409775,
