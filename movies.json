@@ -1,5 +1,37 @@
 [
   {
+    "id": 1797836495630,
+    "title": "Наруто",
+    "type": "series",
+    "year": 2002,
+    "year_end": 2007,
+    "year_ongoing": false,
+    "seasons": "4 сезона",
+    "episodes": "220 серий",
+    "genres": [
+      "аниме",
+      "мультфильм",
+      "боевик и приключения",
+      "фэнтези"
+    ],
+    "rating": 8,
+    "country": "Япония",
+    "director": "Хаято Датэ",
+    "cast": "Дзюнко Такэучи, Нориаки Сугияма, Тиэ Накамура, Кадзухико Иноуэ, Хидэкацу Шибата, Коичи Точика, Масаси Эбара, Йоичи Масукава",
+    "budget": null,
+    "box_office": null,
+    "awards": null,
+    "description": "В сериале «Наруто» рассказ ведётся о начинающих ниндзя, только-только окончивших академию и получивших «удостоверения» в виде повязок. Сразу же после окончания герои попадают во множество переделок и опасных ситуаций, находят друзей, встречают врагов.",
+    "poster": "https://image.tmdb.org/t/p/w500/ply5yM9ylDMy8t13pkqKmJlLsJP.jpg",
+    "link": "https://www.kinopoisk.ru/series/283290/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [],
+    "added_at": 1797836495631
+  },
+  {
     "id": 1797835047779,
     "title": "Уэнздей",
     "type": "series",
