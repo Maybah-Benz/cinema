@@ -403,13 +403,31 @@
     "year": 2014,
     "genres": [
       "военный",
-      "боевик",
-      "драма"
+      "драма",
+      "боевик"
     ],
     "rating": 7.6,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1599028/2fb8405b-9b8f-4d45-9a1a-0a6d35324c25/1080x",
+    "poster": "https://image.tmdb.org/t/p/w500/r5OOBgK3eDTjmNDzRN6flNenTCE.jpg",
     "link": "https://www.kinopoisk.ru/film/740644/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США",
+    "director": "Дэвид Эйер",
+    "cast": "Брэд Питт, Шайа ЛаБаф, Логан Лерман, Майкл Пенья, Джон Бернтал, Джим Пэррэк, Брэд Уильям Хэнке, Кевин Вэнс",
+    "budget": "$68 млн",
+    "box_office": "$212 млн",
+    "awards": null,
+    "description": "Стоит апрель 1945 года, и победа над немцами уже близка: союзники уверенно продвигаются вглубь вражеской территории, и оказываемое им сопротивление становится слабее день ото дня. Это, однако, совсем не значит, что на пути к победе союзные войска не потеряют еще множество людей, и многие солдаты сознают, что смерть ждет на расстоянии вытянутой руки. Среди закаленных в бою пессимистов, каждый день ведущих ожесточенные бои во имя победы, экипаж танка, на чьем дуле намалевано слово «Ярость».",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "tanks",
+      "war"
+    ]
   },
   {
     "id": 1797714065734,
