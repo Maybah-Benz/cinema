@@ -79,16 +79,34 @@
     "id": 1797758034368,
     "title": "Тихое Место 2",
     "type": "movie",
-    "year": 2020,
+    "year": 2021,
     "genres": [
-      "ужасы",
       "фантастика",
-      "драма"
+      "триллер",
+      "ужасы"
     ],
     "rating": 7.8,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/4774061/ef8bfc55-0bd8-4492-8c98-cd4b6ff55b9c/1080x",
+    "poster": "https://image.tmdb.org/t/p/w500/9mLRf87tqKKpOjEx8M1yl1jZa1k.jpg",
     "link": "https://www.kinopoisk.ru/film/1129900/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США",
+    "director": "Джон Красински",
+    "cast": "Эмили Блант, Джон Красински, Миллисент Симмондс, Ноа Джуп, Киллиан Мёрфи, Джимон Хонсу, Окьерете Онаодован, Скут МакНэйри",
+    "budget": "$55 млн",
+    "box_office": "$297 млн",
+    "awards": null,
+    "description": "474 дня прошло после нападения на Землю охотящихся на звук существ, семья Эбботт продолжает бороться за жизнь в полной тишине. Столкнувшись со смертельной угрозой в собственном доме, они вынуждены отправиться во внешний мир, где находят убежище и старого знакомого семьи. Поймав радиосигнал, Реган вычисляет место предполагаемой колонии выживших и решает во что бы то ни стало её разыскать.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwidq8r",
+      "cmxwlpx54"
+    ]
   },
   {
     "id": 1797757911753,
