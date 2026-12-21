@@ -1,5 +1,40 @@
 [
   {
+    "id": 1797831191321,
+    "title": "Тихое место: День первый",
+    "type": "movie",
+    "year": 2024,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "ужасы",
+      "фантастика",
+      "триллер"
+    ],
+    "rating": 6.2,
+    "country": "США",
+    "director": "Майкл Сарноски",
+    "cast": "Лупита Нионго, Джозеф Куинн, Алекс Вольф, Джимон Хонсу, Элиан Умухире, Такунда Хумало, Элфи Тодд, Эви-Берри Уорралл",
+    "budget": "$67 млн",
+    "box_office": "$262 млн",
+    "awards": null,
+    "description": "Приквел, подробно рассказывающий о происхождении существ из «Тихое место».",
+    "poster": "https://image.tmdb.org/t/p/w500/AU7RSlfndHCkm1YTstrD991Mpg.jpg",
+    "link": "https://www.kinopoisk.ru/film/1451347/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwidq8r",
+      "cmxwlpx54",
+      "cmxwm5zh6"
+    ],
+    "added_at": 1797831191322
+  },
+  {
     "id": 1797814205061,
     "title": "Крик 2",
     "type": "movie",
