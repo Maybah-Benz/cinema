@@ -562,13 +562,30 @@
     "year": 2018,
     "genres": [
       "ужасы",
-      "драма",
-      "детектив"
+      "детектив",
+      "триллер"
     ],
     "rating": 7.3,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1600647/6d99364e-0f1b-4c5e-b0b6-cb72195031d2/1080x",
+    "poster": "https://image.tmdb.org/t/p/w500/jccWP5cOTvveMippGXen81qaSf1.jpg",
     "link": "https://www.kinopoisk.ru/film/1112132/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США",
+    "director": "Ари Астер",
+    "cast": "Тони Коллетт, Алекс Вольф, Гэбриэл Бирн, Милли Шапиро, Энн Дауд, Мэллори Бектел, Brock McKinney, Jake Brown",
+    "budget": "$10 млн",
+    "box_office": "$87,8 млн",
+    "awards": null,
+    "description": "После смерти матери в ранее спокойном доме Энни начинает твориться нечто необъяснимое. Теперь под угрозой жизнь её близких, и с каждым днём открываются новые ужасающие секреты семьи.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwirx37"
+    ]
   },
   {
     "id": 1797713259557,
