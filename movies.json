@@ -407,12 +407,28 @@
     "type": "movie",
     "year": 2017,
     "genres": [
+      "ужасы",
       "триллер"
     ],
     "rating": 8,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1946459/99d2a8c8-d894-48ce-821d-f442c3afa476/1080x",
+    "poster": "https://image.tmdb.org/t/p/w500/xrVZF8DJNTPiILFygj8sg4tmauV.jpg",
     "link": "https://www.kinopoisk.ru/film/930534/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США",
+    "director": "М. Найт Шьямалан",
+    "cast": "Джеймс МакЭвой, Аня Тейлор-Джой, Хейли Лу Ричардсон, Джессика Сула, Бетти Бакли, Иззи Коффи, Брэд Уильям Хэнке, Себастьян Арселус",
+    "budget": "$9 млн",
+    "box_office": "$278 млн",
+    "awards": null,
+    "description": "Кевин, человек, в котором живет не менее двадцати трех личностей, вынужден похитить трех девочек подросткового возраста. Тем временем, пока они находятся в заточении, самая главная личность Кевина — Чудовище — материализуется.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": []
   },
   {
     "id": 1797713453430,
