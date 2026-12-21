@@ -1265,16 +1265,33 @@
   },
   {
     "id": 1797677583720,
-    "title": "Закулисье Реальности",
+    "title": "Закулисье реальности",
     "type": "movie",
     "year": 2026,
     "genres": [
-      "ужасы"
+      "ужасы",
+      "детектив",
+      "фантастика"
     ],
     "rating": 7.5,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10853012/1b107a37-1e3b-4fb1-8b0f-0725d69f45cc/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/oBY8IQb9NpzbkCo0xzpz7Q1DCu.jpg",
     "link": "https://www.kinopoisk.ru/film/5452841/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": true
+    "is_best_of_year": true,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США, Канада",
+    "director": "Кейн Парсонс",
+    "cast": "Чиветел Эджиофор, Ренате Реинсве, Финн Беннетт, Лукита Максуэлл, Марк Дюпласс, Эван Джогиа, Роберт Боброцкий, Эмбер Эмброуз",
+    "budget": "$10 млн",
+    "box_office": "$400 млн",
+    "awards": null,
+    "description": "Когда неудачливый продавец мебели Кларк обнаруживает скрытый портал в другое измерение в подвале своего магазина, он оказывается в бесконечном лабиринте извилистых жёлтых коридоров. В этом мире время и пространство не подчиняются логике, а нечто жуткое может скрываться за каждым углом.",
+    "best_year": 2026,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": []
   },
   {
     "id": 1797677487051,
