@@ -190,5 +190,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1797815779051.png",
     "tint": true
+  },
+  {
+    "id": "cmxwlcbh5",
+    "name": "Путешествия во Времени",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797816189504.png",
+    "tint": true
   }
 ]
