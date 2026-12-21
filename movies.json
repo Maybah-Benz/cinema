@@ -1,5 +1,39 @@
 [
   {
+    "id": 1797836910994,
+    "title": "Тетрадь смерти",
+    "type": "series",
+    "year": 2006,
+    "year_end": 2007,
+    "year_ongoing": false,
+    "seasons": "1 сезон",
+    "episodes": "37 серий",
+    "genres": [
+      "аниме",
+      "мультфильм",
+      "детектив",
+      "фэнтези"
+    ],
+    "rating": 9,
+    "country": "Япония",
+    "director": "Тэцуро Араки",
+    "cast": "Мамору Мияно, Каппэй Ямагути, Шидо Накамура, Ая Хирано, Норико Хидака, Нодзому Сасаки, Кимико Сайто, Наоя Утида",
+    "budget": null,
+    "box_office": null,
+    "awards": null,
+    "description": "Старшекласснику Лайту Ягами в руки попадает тетрадь синигами Рюка. Каждый человек, чьё имя записать в эту тетрадку, умрёт, поэтому Лайт решает бороться со злом на земле.",
+    "poster": "https://image.tmdb.org/t/p/w500/yzTD7P7dmZRxAQjoNxC1GxOLRiH.jpg",
+    "link": null,
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwm5zh6"
+    ],
+    "added_at": 1797836910995
+  },
+  {
     "id": 1797836679305,
     "title": "Наруто: Ураганные хроники",
     "type": "series",
