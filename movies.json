@@ -1021,12 +1021,29 @@
     "year": 2025,
     "genres": [
       "ужасы",
-      "драма"
+      "детектив"
     ],
     "rating": 7,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/4716873/91b71c6a-dc55-4574-9226-894943d77a5c/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/afORML1iggGkWf8M0Jsf2PPpIHv.jpg",
     "link": "https://www.kinopoisk.ru/film/7519616/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "Япония",
+    "director": "Гэнки Кавамура",
+    "cast": "Кадзунари Ниномия, Ямато Кочи, Нару Асанума, Котонэ Ханасэ, Нана Комацу, 大塚ヒロタ, 中島多羅, 曽田怜央",
+    "budget": "$1,4 млн",
+    "box_office": "$43,9 млн",
+    "awards": null,
+    "description": "Мужчина оказывается заперт в бесконечных коридорах метро, которые начинают сводить его с ума. Единственная возможность выбраться — не упустить ни одной аномалии и найти выход №8.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwmmlpw"
+    ]
   },
   {
     "id": 1797693638993,
