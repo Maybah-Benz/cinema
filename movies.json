@@ -483,7 +483,7 @@
   },
   {
     "id": 1797714065734,
-    "title": "Великий Уравнитель 3",
+    "title": "Великий уравнитель 3",
     "type": "movie",
     "year": 2023,
     "genres": [
@@ -492,9 +492,26 @@
       "криминал"
     ],
     "rating": 6.7,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10592371/b0b34c94-0ef1-47f5-bd6d-b9630013f021/1080x",
+    "poster": "https://image.tmdb.org/t/p/w500/bHXyEj9jUcY6JLGEJTRYsUrl6H1.jpg",
     "link": "https://www.kinopoisk.ru/film/4869021/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "Италия, США",
+    "director": "Антуан Фукуа",
+    "cast": "Дензел Вашингтон, Дакота Фаннинг, Эудженио Мастрандреа, Дэвид Денман, Гайя Скоделларо, Ремо Джироне, Андреа Скардуцио, Андреа Додеро",
+    "budget": "$70 млн",
+    "box_office": "$191 млн",
+    "awards": null,
+    "description": "Покончив с работой тайного агента Роберт Макколл продолжает отстаивать правду в повседневной жизни и защищать тех, кто в этом нуждается. Находясь в Южной Италии он узнает, что его друзья оказались под влиянием местных криминальных авторитетов. Когда события обостряются, Макколл решает встать на защиту справедливости, вступив в борьбу с мафией.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "crime"
+    ]
   },
   {
     "id": 1797713936363,
