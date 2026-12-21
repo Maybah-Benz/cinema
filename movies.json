@@ -192,12 +192,27 @@
     "genres": [
       "ужасы",
       "драма",
-      "триллер"
+      "детектив"
     ],
     "rating": 7.8,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/6201401/6702b172-f680-4f90-9e36-a230aba89735/1080x",
+    "poster": "https://image.tmdb.org/t/p/w500/nCZDd6sJ7OdonxiDUNgncrKusQn.jpg",
     "link": "https://www.kinopoisk.ru/film/1178137/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "Швеция, США",
+    "director": "Ари Астер",
+    "cast": "Флоренс Пью, Джек Рейнор, Уильям Джексон Харпер, Уилл Поултер, Vilhelm Blomgren, Isabelle Grill, Gunnel Fred, Эллора Торчия",
+    "budget": "$9 млн",
+    "box_office": "$48,5 млн",
+    "awards": null,
+    "description": "После внезапной смерти родителей и сестры девушка Дэни впадает в жёсткую депрессию. Её бойфренд Кристиан, студент-антрополог, которого давно тяготят эти непростые отношения, вынужденно приглашает её в поездку в Швецию на праздник летнего солнцестояния, куда он планировал отправиться вместе с тремя друзьями-одногруппниками для работы над диссертацией. В отрезанном от цивилизованного мира поселении в этот день проводятся уникальные обряды с многовековой традицией. Однако вскоре после прибытия компания выясняет, что местные обряды далеко не безобидны.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": []
   },
   {
     "id": 1797715374457,
