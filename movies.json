@@ -915,9 +915,24 @@
       "детектив"
     ],
     "rating": 8.8,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10592371/79c5b49d-0a06-4f3e-a842-593bc3ac83b7/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/iIUK6jA6ZmJ4mxZsolYFsWONd2A.jpg",
     "link": "https://www.kinopoisk.ru/film/6782779/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США",
+    "director": "Зак Креггер",
+    "cast": "Джулия Гарнер, Джош Бролин, Олден Эренрайк, Остин Абрамс, Бенедикт Вонг, Эми Мэдиган, Кэри Кристофер, Тоби Хасс",
+    "budget": "$38 млн",
+    "box_office": "$270 млн",
+    "awards": "Лучшая женская роль второго плана Эми Мэдиган",
+    "description": "Однажды ночью в небольшом городке 17 младшеклассников одновременно убежали из дома и бесследно исчезли. Все они учились в одном классе, и кроме них не пропал только один мальчик. Уже месяц полиция не может найти никаких зацепок, а безутешные родители считают, что с этим как-то связана новая классная руководительница.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": []
   },
   {
     "id": 1797677197809,
