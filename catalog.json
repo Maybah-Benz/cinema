@@ -270,5 +270,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1797818349165.png",
     "tint": true
+  },
+  {
+    "id": "cmxwmq5nu",
+    "name": "Про Сны и Сознание",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797818514588.png",
+    "tint": true
   }
 ]
