@@ -1,5 +1,41 @@
 [
   {
+    "id": 1797896101683,
+    "title": "Семь",
+    "type": "movie",
+    "year": 1995,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "криминал",
+      "детектив",
+      "триллер"
+    ],
+    "rating": 8.5,
+    "country": "США",
+    "director": "Дэвид Финчер",
+    "cast": "Морган Фримен, Брэд Питт, Гвинет Пэлтроу, Джон Кассини, Peter Crombie, Рег Ю. Кэти, Р. Ли Эрми, Даниэль Сакапа",
+    "budget": "$33 млн",
+    "box_office": "$327 млн",
+    "awards": null,
+    "description": "Детектив Уильям Сомерсет — ветеран уголовного розыска, мечтающий уйти на пенсию и уехать подальше от города и его грешных обитателей. За семь дней до пенсии на Сомерсета сваливаются две неприятности: молодой напарник Миллс и особо изощренное убийство. Острый ум опытного следователя сразу определяет, что за этим преступлением, скорее всего, последуют другие.",
+    "poster": "posters/poster-1797896101683-mxxwx2ys.jpg",
+    "link": "https://www.kinopoisk.ru/film/377/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "police",
+      "crime",
+      "cmxwlklf5",
+      "cmxxmryqf"
+    ],
+    "added_at": 1797896104375
+  },
+  {
     "id": 1797872284886,
     "title": "Проект «Конец света»",
     "type": "movie",
