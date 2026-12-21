@@ -2667,6 +2667,7 @@ await syncToGitHub(updated);
     btn.disabled = true;
     let done = 0;
     let failed = 0;
+    let lastErr = '';
     const updated = items.map(i => Object.assign(new Object(), i));
 
     for (let idx = 0; idx < updated.length; idx++) {
@@ -2676,8 +2677,10 @@ await syncToGitHub(updated);
       try {
         it.poster = await uploadPosterFromUrl(it.poster, it.id);
         done++;
+        await new Promise(res => setTimeout(res, 250));
       } catch (e) {
         failed++;
+        if (!lastErr) lastErr = it.title + ' — ' + e.message;
       }
     }
 
@@ -2685,13 +2688,14 @@ await syncToGitHub(updated);
       backupMsg('Обновляю movies.json...');
       const ok = await syncToGitHub(updated);
       if (ok) {
-        backupMsg('Готово! Сохранено в репозиторий: ' + done + (failed ? ', не удалось: ' + failed : '') + '.', 'ok');
+        backupMsg('Готово! Сохранено: ' + done + (failed ? ', не удалось: ' + failed + ' (' + lastErr + ')' : '') + '.', 'ok');
       } else {
         backupMsg('Постеры загружены, но не удалось обновить movies.json.', 'err');
       }
     } else {
-      backupMsg('Не удалось скачать ни одного постера. Проверьте VPN и попробуйте снова.', 'err');
+      backupMsg('Не удалось скачать (' + lastErr + ').', 'err');
     }
+
     btn.disabled = false;
   }
 
