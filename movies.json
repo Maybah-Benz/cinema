@@ -634,16 +634,33 @@
     "id": 1797693827434,
     "title": "Стрингер",
     "type": "movie",
-    "year": 2013,
+    "year": 2014,
     "genres": [
-      "триллер",
+      "криминал",
       "драма",
-      "криминал"
+      "триллер"
     ],
     "rating": 8.7,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/4483445/1b07df6c-e301-41fa-ab45-badc7b1f17ff/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/be40RjPLLLkcn3AAkfYrJRv30gL.jpg",
     "link": "https://www.kinopoisk.ru/film/760815/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США",
+    "director": "Дэн Гилрой",
+    "cast": "Джейк Джилленхол, Рене Руссо, Риз Ахмед, Билл Пэкстон, Кевин Рам, Майкл Хайатт, Price Carson, Энн Кьюсак",
+    "budget": "$8,5 млн",
+    "box_office": "$47,4 млн",
+    "awards": null,
+    "description": "Луи Блум пытается найти работу. После того как он видит, как любительская съемочная группа снимает автомобильную аварию, он меняет ворованный велосипед на камеру и снимает последствия угона автомобиля, чтобы продать местной телевизионной компании. Директор новостей Нина покупает запись и убеждает его продолжить работу. Вскоре становится ясно, что ради по-настоящему стоящего материала Луи не остановится ни перед чем...",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "crime"
+    ]
   },
   {
     "id": 1797693739015,
