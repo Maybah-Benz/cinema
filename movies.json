@@ -1083,13 +1083,32 @@
     "year": 2007,
     "genres": [
       "ужасы",
-      "фантастика",
-      "драма"
+      "триллер",
+      "фантастика"
     ],
     "rating": 6.2,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1773646/831b2e69-70ad-4e00-aaba-67374a0c7f0d/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/clMpTboCJ2DXq76SOp97YZA5Q4y.jpg",
     "link": "https://www.kinopoisk.ru/film/197615/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "Великобритания, Испания, США",
+    "director": "Хуан Карлос Фреснадильо",
+    "cast": "Имоджен Путс, Макинтош Маглтон, Роуз Бирн, Джереми Реннер, Роберт Карлайл, Гарольд Перрино, Кэтрин МакКормак, Идрис Эльба",
+    "budget": "$15 млн",
+    "box_office": "$72,3 млн",
+    "awards": null,
+    "description": "Действие фильма происходит спустя шесть месяцев после того, как вирус ярости опустошил Лондон. Армия США восстановила порядок и заселяет город, который находился под карантином...",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwidq8r",
+      "cmxwikgi0",
+      "cmxwlpx54"
+    ]
   },
   {
     "id": 1797693961468,
