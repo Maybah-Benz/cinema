@@ -1253,16 +1253,34 @@
   },
   {
     "id": 1797693409775,
-    "title": "Искатели Могил",
+    "title": "Искатели могил",
     "type": "movie",
-    "year": 2010,
+    "year": 2011,
     "genres": [
+      "триллер",
       "ужасы"
     ],
     "rating": 6.2,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1946459/f89db530-4d07-4a36-b122-c603bd033089/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/JkHmUlrFo23SRs7nVeKR5rpbpJ.jpg",
     "link": "https://www.kinopoisk.ru/film/557958/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "Канада",
+    "director": "Stuart Ortiz, Colin Minihan",
+    "cast": "Sean Rogerson, Ashleigh Gryzko, Merwin Mondesir, Маккензи Грэй, Хуан Ридингер, Артур Корбер, Luis Javier, Shawn Macdonald",
+    "budget": "$1 млн",
+    "box_office": null,
+    "awards": null,
+    "description": "Участники телевизионного шоу охотников за привидениями «Искатели» во главе с Лэнсом Прэстоном соглашаются провести ночь в психиатрической лечебнице, о которой давно ходят жуткие легенды. Запертые на ночь в большом здании больницы «искатели» быстро обнаружили, что теперь бороться с призраками придется всерьез, а не понарошку, так что дожить до утра у них нет никаких шансов…",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "ghosts"
+    ]
   },
   {
     "id": 1797693324356,
