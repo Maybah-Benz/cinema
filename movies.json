@@ -110,18 +110,36 @@
   },
   {
     "id": 1797757911753,
-    "title": "Тихое Место",
+    "title": "Тихое место",
     "type": "movie",
     "year": 2018,
     "genres": [
       "ужасы",
-      "фантастика",
-      "драма"
+      "драма",
+      "фантастика"
     ],
     "rating": 7.6,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1629390/c3c595e0-dcb6-4f04-8379-c192f6357634/1080x",
+    "poster": "https://image.tmdb.org/t/p/w500/b6MMVZWO7LPITq9XS5a4R22CZjG.jpg",
     "link": "https://www.kinopoisk.ru/film/1044906/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США",
+    "director": "Джон Красински",
+    "cast": "Эмили Блант, Джон Красински, Миллисент Симмондс, Ноа Джуп, Кейд Вудворд, Леон Рассом, Рода Пелл",
+    "budget": "$17 млн",
+    "box_office": "$341 млн",
+    "awards": null,
+    "description": "В мире, который захватили ужасные монстры, реагирующие на любой звук, семья с двумя детьми живёт на отдалённой ферме. Семейство разучило целый комплекс специальных жестов, которые помогают им общаться, не издавая ни единого звука. Кроме того, каждый из членов семьи должен очень тихо передвигаться, чтобы чудовища их не услышали. Однако дом, где живут дети, не может быть самым тихим местом на земле.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwidq8r",
+      "cmxwlpx54"
+    ]
   },
   {
     "id": 1797757758515,
