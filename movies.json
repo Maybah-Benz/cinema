@@ -505,13 +505,29 @@
     "type": "movie",
     "year": 2020,
     "genres": [
-      "фантастика",
-      "боевик"
+      "боевик",
+      "триллер",
+      "фантастика"
     ],
     "rating": 8.3,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1773646/e4c2d455-8fbf-4567-9105-6b2e94b5e1a1/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/m96dj44zZJ8TxpaMZDJv63TldZh.jpg",
     "link": "https://www.kinopoisk.ru/film/1236063/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "Великобритания, США",
+    "director": "Кристофер Нолан",
+    "cast": "Джон Дэвид Вашингтон, Роберт Паттинсон, Элизабет Дебики, Кеннет Брана, Димпл Кападия, Майкл Кейн, Мартин Донован, Фиона Дуриф",
+    "budget": "$205 млн",
+    "box_office": "$365 млн",
+    "awards": "Лучшие визуальные эффекты",
+    "description": "После теракта в киевском оперном театре агент ЦРУ объединяется с британской разведкой, чтобы противостоять русскому олигарху, который сколотил состояние на торговле оружием. Для этого агенты используют инверсию времени - технологию будущего, позволяющую времени идти вспять.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": []
   },
   {
     "id": 1797694864309,
