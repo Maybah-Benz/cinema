@@ -506,7 +506,7 @@
       color: var(--text);
       white-space: pre-line;
     }
-        .book-awards {
+    .book-awards {
       background: rgba(245, 197, 24, 0.08);
       border: 1px solid rgba(245, 197, 24, 0.35);
       border-radius: 12px;
@@ -517,6 +517,18 @@
       align-items: center;
       text-align: center;
       gap: 10px;
+    }
+    .book-awards-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .book-awards-group + .book-awards-group {
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(245, 197, 24, 0.25);
     }
     .book-awards-lbl {
       color: var(--gold);
@@ -929,7 +941,7 @@
       <input type="text" id="f-budget" placeholder="Бюджет (напр. $165 млн)" />
       <input type="text" id="f-box-office" placeholder="Сборы (напр. $701 млн)" />
     </div>
-    <input type="text" id="f-awards" placeholder="Награды (необязательно)" />
+    <input type="text" id="f-awards" placeholder="Награды: Премия: Награда 1, Награда 2; Другая премия: Награда" />
     <textarea id="f-description" rows="3" placeholder="Описание фильма или сериала"></textarea>
     <input type="url" id="f-poster" placeholder="Ссылка на постер (необязательно)" />
     <input type="url" id="f-link" placeholder="Ссылка на Кинопоиск (необязательно)" />
@@ -1981,40 +1993,77 @@
       '</svg>';
 
     const awardsEl = document.getElementById('book-awards');
-    const awardsList = new Array();
-    if (item.oscar_best_picture) awardsList.push('Оскар — Лучший фильм года');
+    const awardGroups = new Array();
+    const getOrCreateGroup = (title) => {
+      const key = title.trim().toLowerCase();
+      let found = awardGroups.find(g => g.title.toLowerCase() === key);
+      if (!found) {
+        found = { title: title.trim(), items: new Array() };
+        awardGroups.push(found);
+      }
+      return found;
+    };
+
+    if (item.oscar_best_picture) {
+      getOrCreateGroup('Оскар').items.push('Лучший фильм года');
+    }
     if (item.awards) {
-      String(item.awards).split(/[,;\n]+/).forEach(a => {
-        const clean = a.trim();
-        if (clean) awardsList.push(clean);
+      const rawAwards = String(item.awards).trim();
+      const blocks = rawAwards.includes(':') ? rawAwards.split(/[;\n]+/) : new Array(rawAwards);
+      blocks.forEach(block => {
+        const cleanBlock = block.trim();
+        if (!cleanBlock) return;
+        const colonIdx = cleanBlock.indexOf(':');
+        if (colonIdx > 0) {
+          const groupTitle = cleanBlock.slice(0, colonIdx).trim();
+          const rest = cleanBlock.slice(colonIdx + 1);
+          const grp = getOrCreateGroup(groupTitle || 'Награды');
+          rest.split(',').forEach(a => {
+            const cleanItem = a.trim();
+            if (cleanItem && !grp.items.includes(cleanItem)) grp.items.push(cleanItem);
+          });
+        } else {
+          const grp = getOrCreateGroup('Награды');
+          cleanBlock.split(',').forEach(a => {
+            const cleanItem = a.trim();
+            if (cleanItem && !grp.items.includes(cleanItem)) grp.items.push(cleanItem);
+          });
+        }
       });
     }
+
     awardsEl.innerHTML = '';
-    if (awardsList.length) {
-      const lbl = document.createElement('div');
-      lbl.className = 'book-awards-lbl';
-      lbl.textContent = 'Награды';
-      const valBox = document.createElement('div');
-      valBox.className = 'book-awards-list';
-      awardsList.forEach(txt => {
-        const row = document.createElement('div');
-        row.className = 'award-item';
-        const leftWreath = document.createElement('span');
-        leftWreath.className = 'laurel-branch left';
-        leftWreath.innerHTML = LAUREL_SVG;
-        const textSpan = document.createElement('span');
-        textSpan.className = 'award-text';
-        textSpan.textContent = txt;
-        const rightWreath = document.createElement('span');
-        rightWreath.className = 'laurel-branch right';
-        rightWreath.innerHTML = LAUREL_SVG;
-        row.appendChild(leftWreath);
-        row.appendChild(textSpan);
-        row.appendChild(rightWreath);
-        valBox.appendChild(row);
+    const nonEmptyGroups = awardGroups.filter(g => g.items.length > 0);
+    if (nonEmptyGroups.length) {
+      nonEmptyGroups.forEach(grp => {
+        const grpBox = document.createElement('div');
+        grpBox.className = 'book-awards-group';
+        const lbl = document.createElement('div');
+        lbl.className = 'book-awards-lbl';
+        lbl.textContent = grp.title;
+        const valBox = document.createElement('div');
+        valBox.className = 'book-awards-list';
+        grp.items.forEach(txt => {
+          const row = document.createElement('div');
+          row.className = 'award-item';
+          const leftWreath = document.createElement('span');
+          leftWreath.className = 'laurel-branch left';
+          leftWreath.innerHTML = LAUREL_SVG;
+          const textSpan = document.createElement('span');
+          textSpan.className = 'award-text';
+          textSpan.textContent = txt;
+          const rightWreath = document.createElement('span');
+          rightWreath.className = 'laurel-branch right';
+          rightWreath.innerHTML = LAUREL_SVG;
+          row.appendChild(leftWreath);
+          row.appendChild(textSpan);
+          row.appendChild(rightWreath);
+          valBox.appendChild(row);
+        });
+        grpBox.appendChild(lbl);
+        grpBox.appendChild(valBox);
+        awardsEl.appendChild(grpBox);
       });
-      awardsEl.appendChild(lbl);
-      awardsEl.appendChild(valBox);
       awardsEl.style.display = 'flex';
     } else {
       awardsEl.style.display = 'none';
