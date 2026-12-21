@@ -1309,9 +1309,26 @@
       "приключения"
     ],
     "rating": 6.5,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10768063/61b2d97a-382c-4766-83f0-90e420de2035/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/884NNRoCyADkpk7pzxpCaSZCzor.jpg",
     "link": "https://www.kinopoisk.ru/film/1320476/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США, Великобритания",
+    "director": "Пон Джун Хо",
+    "cast": "Роберт Паттинсон, Наоми Экки, Стивен Ён, Марк Руффало, Тони Коллетт, Анамария Вартоломеи, Дэниэл Хеншэлл, Пэтси Ферран",
+    "budget": "$118 млн",
+    "box_office": "$134 млн",
+    "awards": null,
+    "description": "2050-ые. Спасаясь от кровожадного кредитора, который расчленяет своих должников, Микки Барнс вместе с приятелем записывается в колонисты планеты Нифльхейм. Вот только друг становится пилотом, а сам Микки вынужден стать расходным сотрудником — выполнять смертельные задания, умирать и снова оживать в свеженапечатанном теле, в которое загружается его сознание. Упавшего в пещеру Микки 17 спасают обитающие на Нифльхейме ползуны, а вернувшись на базу, парень встречает свою 18-ую версию.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "space"
+    ]
   },
   {
     "id": 1797692217355,
