@@ -187,14 +187,33 @@
     "type": "movie",
     "year": 2007,
     "genres": [
+      "криминал",
       "триллер",
-      "драма",
-      "криминал"
+      "вестерн"
     ],
     "rating": 8.1,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1946459/d028a6b2-e9e9-4089-b1c8-63eec3eb751f/1080x",
+    "poster": "https://image.tmdb.org/t/p/w500/yxQJriDjr16vj38nhhVqsdsk47L.jpg",
     "link": "https://www.kinopoisk.ru/film/195434/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США",
+    "director": "Джоэл Коэн, Итан Коэн",
+    "cast": "Хавьер Бардем, Томми Ли Джонс, Джош Бролин, Вуди Харрельсон, Келли Макдональд, Гаррет Диллахант, Тесс Харпер, Барри Корбин",
+    "budget": "$25 млн",
+    "box_office": "$172 млн",
+    "awards": "Лучшая мужская роль второго плана Хавьер Бардем, Лучший режиссер Итан Коэн и Джоэл Коэн, Лучший адаптированный сценарий",
+    "description": "Посреди техасской пустыни Ллевелин Мосс обнаруживает место кровавой бойни, партию героина и чемодан с двумя миллионами долларов. Решив забрать деньги, он запускает цепь опасных событий, в которую оказываются втянуты безжалостный убийца Антон Чигур и местный шериф Эд Том Белл.",
+    "best_year": null,
+    "oscar_best_picture": true,
+    "franchises": [
+      "cmxwgzhfy"
+    ],
+    "collections": [
+      "crime"
+    ]
   },
   {
     "id": 1797715154759,
