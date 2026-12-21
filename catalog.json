@@ -318,5 +318,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1797879997385.png",
     "tint": true
+  },
+  {
+    "id": "cmxxtgxqe",
+    "name": "Про Классовое не Равенство",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797890308327.png",
+    "tint": true
   }
 ]
