@@ -278,5 +278,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1797818514588.png",
     "tint": true
+  },
+  {
+    "id": "cmxwmu8g6",
+    "name": "Про Андроидов",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797818705039.png",
+    "tint": true
   }
 ]
