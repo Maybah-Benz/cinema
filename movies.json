@@ -780,9 +780,26 @@
       "ужасы"
     ],
     "rating": 8.5,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/4486362/b4a01028-1718-40eb-b24b-652c4b3cf2bf/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/nbQgIssZPp1WsX1BF1OK7rBKe98.jpg",
     "link": "https://www.kinopoisk.ru/film/5463793/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": true
+    "is_best_of_year": true,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США",
+    "director": "Себастьян Ваничек",
+    "cast": "Сухейла Якуб, Тэнди Райт, Хантер Духан, Люсиан Бьюкенен, Эролл Шанд, Мод Дэвей, Джордж Пуллар, Greta van den Brink",
+    "budget": "$20 млн",
+    "box_office": "$71,5 млн",
+    "awards": null,
+    "description": "После внезапной смерти Уилла, его жена Элис приезжает в уединённый семейный дом, чтобы пережить трагедию вместе с его семьёй. Однако вскоре выясняется, что смерть Уилла была не случайностью — перед гибелью он столкнулся с Джессикой, одержимой девушкой, которая передала ему демоническую силу. Уже после смерти Уилл возвращается и заражает собственного отца, превращая семейное прощание в кровавый кошмар. Пока одержимые один за другим охотятся на оставшихся членов семьи, Элис пытается защитить себя и понять, как остановить эту демоническую силу.",
+    "best_year": 2026,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwirx37"
+    ]
   },
   {
     "id": 1797692962350,
