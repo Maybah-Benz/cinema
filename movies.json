@@ -1055,9 +1055,24 @@
       "драма"
     ],
     "rating": 7,
-    "poster": "https://news.store.rambler.ru/img/1e85718c6d8c33bf0d2371cadf3bc75f?img-format=avif&img-1-resize=width:1280",
+    "poster": "https://image.tmdb.org/t/p/w500/x6FzW7HwefCDD8ZpgUXQ7Tcx9zn.jpg",
     "link": "https://www.kinopoisk.ru/film/5450043/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "Великобритания, США",
+    "director": "Тайка Вайтити",
+    "cast": "Дженна Ортега, Эми Адамс, Миа Тариа, Аран Мерфи, Стив Бушеми, Наташа Лионн, Рэйчел Хаус, Jesse Griffin",
+    "budget": "$20 млн",
+    "box_office": "$1,7 млн",
+    "awards": null,
+    "description": "Родители Джози покупают для своей единственной дочери искусственную подругу — робота-компаньонку Клару. Клара живёт и познаёт мир вместе с девочкой, но их дружба не может длиться вечно.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": []
   },
   {
     "id": 1797693495719,
