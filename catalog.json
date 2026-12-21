@@ -310,5 +310,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1797879065349.png",
     "tint": true
+  },
+  {
+    "id": "cmxxnby08",
+    "name": "Сатира",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797879997385.png",
+    "tint": true
   }
 ]
