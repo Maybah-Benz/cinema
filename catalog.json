@@ -214,5 +214,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1797816824137.png",
     "tint": true
+  },
+  {
+    "id": "cmxwlw6cj",
+    "name": "Мифы и Легенды",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797817116342.png",
+    "tint": true
   }
 ]
