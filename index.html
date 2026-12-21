@@ -326,6 +326,25 @@
       .tile-collection .cat-icon { height: 54px; }
     }
 
+
+    /* ---------- TMDB, резервная копия ---------- */
+    .title-row { display: flex; gap: 8px; align-items: stretch; }
+    .title-row input { flex: 1; min-width: 0; }
+    .tmdb-btn { white-space: nowrap; padding: 8px 12px; font-size: 0.85rem; align-items: center; justify-content: center; border-color: var(--accent); color: var(--accent); }
+    .tmdb-btn:hover { background: rgba(255, 85, 0, 0.12); }
+    .tmdb-over { font-size: 0.82rem; color: var(--muted); }
+    .tmdb-results { border: 1px solid var(--accent); border-radius: 10px; background: var(--bg); max-height: 270px; overflow-y: auto; }
+    .tmdb-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; cursor: pointer; border-bottom: 1px solid var(--border); }
+    .tmdb-item:last-child { border-bottom: none; }
+    .tmdb-item:hover { background: rgba(255, 85, 0, 0.12); }
+    .tmdb-thumb { width: 34px; height: 50px; object-fit: cover; border-radius: 4px; background: var(--poster-bg); flex-shrink: 0; }
+    .tmdb-info { min-width: 0; }
+    .tmdb-name { font-weight: 700; font-size: 0.92rem; }
+    .tmdb-sub { font-size: 0.78rem; color: var(--muted); }
+    .tmdb-settings { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--border); padding-top: 16px; }
+    .backup-block { display: none; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); padding-top: 14px; }
+    body.is-admin .backup-block { display: flex; }
+
     /* ---------- МОБИЛЬНАЯ ВЕРСИЯ ---------- */
     @media (max-width: 960px) {
       header { padding: 6px 16px; }
@@ -750,22 +769,42 @@
     <div class="admin-status" id="admin-status">Режим администратора выключен</div>
     <button class="btn-primary" onclick="openAdminModal()">Админ</button>
     <button class="btn-danger btn-block admin-only" onclick="logoutAdmin()">Выйти из режима админа</button>
+    <div class="backup-block" id="backup-block">
+      <div class="modal-sub">Резервная копия</div>
+      <button type="button" class="btn-secondary" onclick="downloadBackup()">Скачать копию (JSON)</button>
+      <button type="button" class="btn-secondary" onclick="document.getElementById('backup-file').click()">Восстановить из файла</button>
+      <input type="file" id="backup-file" accept="application/json,.json" style="display:none;" onchange="onBackupFile(this)" />
+      <div class="modal-msg" id="backup-msg"></div>
+    </div>
     <button class="btn-secondary" onclick="closeModalById('settings-modal')">Закрыть</button>
   </div>
 </div>
 
-<!-- Окно ввода токена -->
+<!-- Окно админа: GitHub-токен и настройки TMDB -->
 <div class="modal-backdrop" id="admin-modal" onclick="if (event.target === this) closeModalById('admin-modal')">
-  <form class="modal" style="max-width:420px;" onsubmit="saveAdminToken(event)">
+  <div class="modal" style="max-width:460px;">
     <h2>Вход администратора</h2>
-    <p class="modal-sub">Вставьте личный GitHub-токен (classic, права repo). Он сохранится только в этом браузере.</p>
-    <input type="password" id="admin-token" placeholder="ghp_..." autocomplete="off" />
-    <div class="modal-msg" id="admin-msg"></div>
-    <div style="display:flex; gap:10px; justify-content:flex-end;">
-      <button type="button" class="btn-secondary" onclick="closeModalById('admin-modal')">Отмена</button>
-      <button type="submit" class="btn-primary" style="padding:10px 18px;">Сохранить</button>
+    <form onsubmit="saveAdminToken(event)" style="display:flex; flex-direction:column; gap:14px;">
+      <p class="modal-sub">Вставьте личный GitHub-токен (classic, права repo). Он сохранится только в этом браузере.</p>
+      <input type="password" id="admin-token" placeholder="ghp_..." autocomplete="off" />
+      <div class="modal-msg" id="admin-msg"></div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button type="button" class="btn-secondary" onclick="closeModalById('admin-modal')">Отмена</button>
+        <button type="submit" class="btn-primary" style="padding:10px 18px;">Сохранить токен</button>
+      </div>
+    </form>
+    <div class="tmdb-settings">
+      <div class="modal-sub"><b>TMDB: автозаполнение карточек</b><br>Ключ хранится только в этом браузере. Адреса нужны, только если TMDB недоступен напрямую и у вас есть прокси.</div>
+      <input type="password" id="tmdb-key" placeholder="TMDB API Key или Read Access Token" autocomplete="off" />
+      <input type="text" id="tmdb-url" placeholder="URL API (необязательно, прокси)" autocomplete="off" />
+      <input type="text" id="tmdb-img" placeholder="URL картинок (необязательно, прокси)" autocomplete="off" />
+      <div class="modal-msg" id="tmdb-set-msg"></div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button type="button" class="btn-secondary" onclick="clearTmdbSettings()">Очистить</button>
+        <button type="button" class="btn-primary" style="padding:10px 18px;" onclick="saveTmdbSettings()">Сохранить TMDB</button>
+      </div>
     </div>
-  </form>
+  </div>
 </div>
 
 <!-- Окно «Каталог»: франшизы и подборки -->
@@ -848,7 +887,16 @@
 <div class="modal-backdrop" id="modal">
   <form class="modal" onsubmit="saveItem(event)">
     <h2 id="modal-title">Добавить в коллекцию</h2>
-    <input type="text" id="f-title" placeholder="Название фильма или сериала" required />
+    <div class="title-row">
+      <input type="text" id="f-title" placeholder="Название фильма или сериала" required />
+      <button type="button" class="btn-secondary tmdb-btn" id="tmdb-btn" onclick="tmdbSearch(event)" style="display:none;">Заполнить из TMDB</button>
+    </div>
+    <label class="checkbox-label tmdb-over" id="tmdb-over-wrap" style="display:none;">
+      <input type="checkbox" id="tmdb-over" />
+      <span>Перезаписать уже заполненные поля (или нажмите кнопку с Shift)</span>
+    </label>
+    <div class="modal-msg" id="tmdb-msg" style="display:none;"></div>
+    <div class="tmdb-results" id="tmdb-results" style="display:none;"></div>
     <div class="row-2">
       <select id="f-type" onchange="toggleSeriesFields()">
         <option value="movie">Фильм</option>
@@ -1016,6 +1064,12 @@
     const msg = document.getElementById('admin-msg');
     msg.textContent = '';
     msg.className = 'modal-msg';
+    document.getElementById('tmdb-key').value = lsGet('cinema_tmdb_key');
+    document.getElementById('tmdb-url').value = lsGet('cinema_tmdb_url');
+    document.getElementById('tmdb-img').value = lsGet('cinema_tmdb_img');
+    const tm = document.getElementById('tmdb-set-msg');
+    tm.textContent = '';
+    tm.className = 'modal-msg';
     document.getElementById('admin-modal').classList.add('open');
     setTimeout(() => document.getElementById('admin-token').focus(), 50);
   }
@@ -1886,8 +1940,8 @@
     let kicker = isSeries ? 'О сериале' : 'О фильме';
     if (isSeries) {
       const parts = new Array();
-      if (item.seasons) parts.push(String(item.seasons).trim());
-      if (item.episodes) parts.push(String(item.episodes).trim());
+      if (seasonsText(item)) parts.push(seasonsText(item));
+      if (episodesText(item)) parts.push(episodesText(item));
       if (parts.length) kicker += ' · ' + parts.join(', ');
     }
     document.getElementById('book-kicker').textContent = kicker;
@@ -2050,7 +2104,8 @@
       const bd = document.createElement('div'); bd.className = 'card-body';
       const tt = document.createElement('div'); tt.className = 'card-title'; tt.textContent = item.title; bd.appendChild(tt);
       const mt = document.createElement('div'); mt.className = 'card-meta';
-      mt.textContent = (item.type === 'movie' ? 'Фильм' : 'Сериал') + ' • ' + yearLabel(item);
+      const sTxt = item.type === 'series' ? seasonsText(item) : '';
+      mt.textContent = (item.type === 'movie' ? 'Фильм' : 'Сериал') + ' • ' + yearLabel(item) + (sTxt ? ' • ' + sTxt : '');
       bd.appendChild(mt);
 
       const gd = document.createElement('div'); gd.className = 'genres';
@@ -2107,6 +2162,7 @@
     document.querySelector('#modal form').reset();
     fillCatChecks(new Array(), new Array());
     toggleSeriesFields();
+    updateTmdbUi();
     document.getElementById('modal').classList.add('open');
   }
 
@@ -2141,6 +2197,7 @@ document.getElementById('f-episodes').value = item.episodes || '';
 document.getElementById('f-ongoing').checked = Boolean(item.year_ongoing);
 document.getElementById('f-year-end').value = item.year_end || '';
 onOngoingChange();
+updateTmdbUi();
 document.getElementById('modal').classList.add('open');
 }
 function closeModal() {
@@ -2222,6 +2279,406 @@ if (!confirm('Удалить запись?')) return;
 const updated = items.filter(i => !sameId(i.id, id));
 await syncToGitHub(updated);
 }
+
+  /* ====================== СКЛОНЕНИЕ, СЕЗОНЫ, ДЕНЬГИ ====================== */
+  function pluralForm(n, one, few, many) {
+    const m10 = n % 10;
+    const m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return one;
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+    return many;
+  }
+
+  function seasonsText(item) {
+    const s = String(item.seasons || '').trim();
+    if (!s) return '';
+    if (/^\d+$/.test(s)) return s + ' ' + pluralForm(Number(s), 'сезон', 'сезона', 'сезонов');
+    return s;
+  }
+
+  function episodesText(item) {
+    const s = String(item.episodes || '').trim();
+    if (!s) return '';
+    if (/^\d+$/.test(s)) return s + ' ' + pluralForm(Number(s), 'серия', 'серии', 'серий');
+    return s;
+  }
+
+  function trimNum(v, digits) {
+    return String(Number(v.toFixed(digits))).replace('.', ',');
+  }
+
+  function formatMoney(n) {
+    n = Number(n);
+    if (!n || n <= 0) return '';
+    if (n >= 1e9) return '$' + trimNum(n / 1e9, 2) + ' млрд';
+    if (n >= 1e6) return '$' + trimNum(n / 1e6, n >= 1e8 ? 0 : 1) + ' млн';
+    return '$' + trimNum(n / 1e3, 0) + ' тыс.';
+  }
+
+  /* ====================== TMDB: автозаполнение ====================== */
+  const TMDB_API_DEFAULT = ['https:/', 'api' + '.' + 'themoviedb' + '.' + 'org', '3'].join('/');
+  const TMDB_IMG_DEFAULT = ['https:/', 'image' + '.' + 'tmdb' + '.' + 'org', 't', 'p', 'w500'].join('/');
+  const COUNTRY_RU = { US: 'США', GB: 'Великобритания', KR: 'Южная Корея', CZ: 'Чехия', SU: 'СССР', AE: 'ОАЭ', RU: 'Россия' };
+  let tmdbBusy = false;
+
+  function lsGet(k) {
+    try { return localStorage.getItem(k) || ''; } catch (e) { return ''; }
+  }
+
+  function tmdbKey() { return lsGet('cinema_tmdb_key').trim(); }
+
+  function tmdbBase() {
+    let u = lsGet('cinema_tmdb_url').trim().replace(/\/+$/, '');
+    if (!u) return TMDB_API_DEFAULT;
+    if (!/\/3$/.test(u)) u += '/3';
+    return u;
+  }
+
+  function tmdbImgBase() {
+    const u = lsGet('cinema_tmdb_img').trim().replace(/\/+$/, '');
+    return u || TMDB_IMG_DEFAULT;
+  }
+
+  function tmdbThumbBase() { return tmdbImgBase().replace(/\/w\d+$/, '/w92'); }
+
+  function tmdbIsBearer(k) { return k.length > 40 || k.indexOf('eyJ') === 0; }
+
+  async function tmdbGet(path, params) {
+    const key = tmdbKey();
+    if (!key) throw new Error('Не задан ключ TMDB (Настройки, Админ)');
+    const q = new URLSearchParams();
+    const p = params || new Object();
+    Object.keys(p).forEach(k => q.set(k, p[k]));
+    const headers = new Object();
+    if (tmdbIsBearer(key)) headers['Authorization'] = 'Bearer ' + key;
+    else q.set('api_key', key);
+    let r;
+    try {
+      r = await fetch(tmdbBase() + path + '?' + q.toString(), { headers: headers });
+    } catch (e) {
+      throw new Error('Не удалось связаться с TMDB. Если он недоступен, укажите прокси в настройках.');
+    }
+    if (r.status === 401) throw new Error('TMDB отклонил ключ (401). Проверьте ключ в настройках.');
+    if (!r.ok) throw new Error('TMDB вернул ошибку: HTTP ' + r.status);
+    return r.json();
+  }
+
+  async function saveTmdbSettings() {
+    const key = document.getElementById('tmdb-key').value.trim();
+    const msg = document.getElementById('tmdb-set-msg');
+    if (!key) {
+      msg.className = 'modal-msg err';
+      msg.textContent = 'Вставьте ключ TMDB или нажмите «Очистить»';
+      return;
+    }
+    try {
+      localStorage.setItem('cinema_tmdb_key', key);
+      localStorage.setItem('cinema_tmdb_url', document.getElementById('tmdb-url').value.trim());
+      localStorage.setItem('cinema_tmdb_img', document.getElementById('tmdb-img').value.trim());
+    } catch (e) {}
+    msg.className = 'modal-msg';
+    msg.textContent = 'Сохранено. Проверяю ключ...';
+    try {
+      await tmdbGet('/configuration', new Object());
+      msg.className = 'modal-msg ok';
+      msg.textContent = 'Ключ работает, TMDB подключён.';
+    } catch (err) {
+      msg.className = 'modal-msg err';
+      msg.textContent = 'Сохранено, но проверка не прошла: ' + err.message;
+    }
+  }
+
+  function clearTmdbSettings() {
+    try {
+      localStorage.removeItem('cinema_tmdb_key');
+      localStorage.removeItem('cinema_tmdb_url');
+      localStorage.removeItem('cinema_tmdb_img');
+    } catch (e) {}
+    document.getElementById('tmdb-key').value = '';
+    document.getElementById('tmdb-url').value = '';
+    document.getElementById('tmdb-img').value = '';
+    const msg = document.getElementById('tmdb-set-msg');
+    msg.className = 'modal-msg';
+    msg.textContent = 'Настройки TMDB удалены';
+  }
+
+  function tmdbMsg(text, cls) {
+    const m = document.getElementById('tmdb-msg');
+    m.textContent = text || '';
+    m.className = 'modal-msg' + (cls ? ' ' + cls : '');
+    m.style.display = text ? 'block' : 'none';
+  }
+
+  function hideTmdbResults() {
+    const b = document.getElementById('tmdb-results');
+    b.innerHTML = '';
+    b.style.display = 'none';
+  }
+
+  function updateTmdbUi() {
+    const has = Boolean(tmdbKey());
+    document.getElementById('tmdb-btn').style.display = has ? 'inline-flex' : 'none';
+    document.getElementById('tmdb-over-wrap').style.display = has ? 'flex' : 'none';
+    document.getElementById('tmdb-over').checked = false;
+    hideTmdbResults();
+    tmdbMsg('');
+  }
+
+  async function tmdbSearch(ev) {
+    if (tmdbBusy) return;
+    const title = document.getElementById('f-title').value.trim();
+    if (!title) { tmdbMsg('Введите название для поиска', 'err'); return; }
+    const kind = document.getElementById('f-type').value === 'series' ? 'tv' : 'movie';
+    const year = document.getElementById('f-year').value.trim();
+    const ow = document.getElementById('tmdb-over').checked || Boolean(ev && ev.shiftKey);
+    hideTmdbResults();
+    tmdbMsg('Ищу в TMDB...');
+    tmdbBusy = true;
+    try {
+      const params = { query: title, language: 'ru-RU', include_adult: 'false' };
+      if (year) {
+        if (kind === 'tv') params.first_air_date_year = year; else params.year = year;
+      }
+      let data = await tmdbGet('/search/' + kind, params);
+      let list = listOf(data.results);
+      if (!list.length && year) {
+        delete params.year;
+        delete params.first_air_date_year;
+        data = await tmdbGet('/search/' + kind, params);
+        list = listOf(data.results);
+      }
+      list = list.slice(0, 8);
+      if (!list.length) {
+        tmdbMsg('Ничего не найдено. Проверьте название и тип (фильм или сериал).', 'err');
+      } else if (list.length === 1) {
+        tmdbMsg('');
+        tmdbBusy = false;
+        await tmdbPick(kind, list[0].id, ow);
+      } else {
+        tmdbMsg('Выберите нужный вариант:');
+        showTmdbResults(kind, list, ow);
+      }
+    } catch (err) {
+      tmdbMsg(err.message, 'err');
+    }
+    tmdbBusy = false;
+  }
+
+  function showTmdbResults(kind, list, ow) {
+    const box = document.getElementById('tmdb-results');
+    box.innerHTML = '';
+    list.forEach(r => {
+      const row = document.createElement('div');
+      row.className = 'tmdb-item';
+      const im = document.createElement('img');
+      im.className = 'tmdb-thumb';
+      im.alt = '';
+      im.onerror = () => { im.style.visibility = 'hidden'; };
+      if (r.poster_path) im.src = tmdbThumbBase() + r.poster_path;
+      const info = document.createElement('div');
+      info.className = 'tmdb-info';
+      const nm = document.createElement('div');
+      nm.className = 'tmdb-name';
+      nm.textContent = (kind === 'tv' ? r.name : r.title) || '';
+      const date = kind === 'tv' ? r.first_air_date : r.release_date;
+      const orig = kind === 'tv' ? r.original_name : r.original_title;
+      const sub = document.createElement('div');
+      sub.className = 'tmdb-sub';
+      sub.textContent = (date ? String(date).slice(0, 4) : 'без даты') + (orig && orig !== nm.textContent ? ' · ' + orig : '');
+      info.appendChild(nm);
+      info.appendChild(sub);
+      row.appendChild(im);
+      row.appendChild(info);
+      row.onclick = () => { hideTmdbResults(); tmdbMsg(''); tmdbPick(kind, r.id, ow); };
+      box.appendChild(row);
+    });
+    box.style.display = 'block';
+  }
+
+  async function tmdbPick(kind, id, ow) {
+    if (tmdbBusy) return;
+    tmdbBusy = true;
+    tmdbMsg('Загружаю данные...');
+    try {
+      const params = { language: 'ru-RU', append_to_response: kind === 'tv' ? 'aggregate_credits' : 'credits' };
+      const d = await tmdbGet('/' + kind + '/' + id, params);
+      applyTmdbData(kind, d, ow);
+      tmdbMsg('Поля заполнены. Проверьте данные и поставьте свою оценку.', 'ok');
+    } catch (err) {
+      tmdbMsg(err.message, 'err');
+    }
+    tmdbBusy = false;
+  }
+
+  function setField(id, value, ow) {
+    if (value === null || value === undefined || value === '') return;
+    const el = document.getElementById(id);
+    if (ow || !String(el.value).trim()) el.value = value;
+  }
+
+  function yearOf(date) {
+    return date ? (Number(String(date).slice(0, 4)) || '') : '';
+  }
+
+  function tmdbCountries(d) {
+    const prod = listOf(d.production_countries);
+    let codes = prod.map(c => c.iso_3166_1);
+    if (!codes.length) codes = listOf(d.origin_country);
+    let dn = null;
+    try { dn = new Intl.DisplayNames(new Array('ru'), { type: 'region' }); } catch (e) { dn = null; }
+    const names = new Array();
+    codes.forEach(code => {
+      let n = COUNTRY_RU[code] || '';
+      if (!n && dn) {
+        try { n = dn.of(code); } catch (e) { n = ''; }
+      }
+      if (!n || n === code) {
+        const f = prod.find(c => c.iso_3166_1 === code);
+        n = f ? f.name : code;
+      }
+      names.push(n);
+    });
+    return names.join(', ');
+  }
+
+  function applyTmdbData(kind, d, ow) {
+    const isTv = kind === 'tv';
+    /* Название и год подставляются всегда: вы выбрали конкретный результат */
+    const title = isTv ? d.name : d.title;
+    if (title) document.getElementById('f-title').value = title;
+    const y = yearOf(isTv ? d.first_air_date : d.release_date);
+    if (y) document.getElementById('f-year').value = y;
+
+    if (isTv) {
+      const st = String(d.status || '');
+      const running = st === 'Returning Series' || st === 'In Production' || st === 'Planned' || st === 'Pilot';
+      const yearsEmpty = !document.getElementById('f-year-end').value.trim() && !document.getElementById('f-ongoing').checked;
+      if (ow || yearsEmpty) {
+        const ye = document.getElementById('f-year-end');
+        if (running) {
+          document.getElementById('f-ongoing').checked = true;
+          ye.value = '';
+        } else {
+          document.getElementById('f-ongoing').checked = false;
+          const ly = yearOf(d.last_air_date);
+          ye.value = (ly && ly !== y) ? ly : '';
+        }
+        onOngoingChange();
+      }
+      const real = listOf(d.seasons).filter(x => Number(x.season_number) > 0).length;
+      const sn = real || Number(d.number_of_seasons) || 0;
+      if (sn) setField('f-seasons', sn + ' ' + pluralForm(sn, 'сезон', 'сезона', 'сезонов'), ow);
+      const en = Number(d.number_of_episodes) || 0;
+      if (en) setField('f-episodes', en + ' ' + pluralForm(en, 'серия', 'серии', 'серий'), ow);
+    }
+
+    const genres = listOf(d.genres).map(g => String(g.name).toLowerCase());
+    if (genres.length) setField('f-genres', genres.join(', '), ow);
+    setField('f-country', tmdbCountries(d), ow);
+
+    let director = '';
+    if (isTv) {
+      director = listOf(d.created_by).map(p => p.name).join(', ');
+    } else {
+      const crew = d.credits ? listOf(d.credits.crew) : new Array();
+      director = crew.filter(p => p.job === 'Director').map(p => p.name).join(', ');
+    }
+    setField('f-director', director, ow);
+
+    const cc = isTv ? d.aggregate_credits : d.credits;
+    const cast = cc ? listOf(cc.cast).slice(0, 8).map(p => p.name).join(', ') : '';
+    setField('f-cast', cast, ow);
+
+    if (!isTv) {
+      setField('f-budget', formatMoney(d.budget), ow);
+      setField('f-box-office', formatMoney(d.revenue), ow);
+    }
+    setField('f-description', d.overview ? String(d.overview).trim() : '', ow);
+    if (d.poster_path) setField('f-poster', tmdbImgBase() + d.poster_path, ow);
+  }
+
+  /* ====================== РЕЗЕРВНАЯ КОПИЯ ====================== */
+  function backupMsg(text, cls) {
+    const m = document.getElementById('backup-msg');
+    m.textContent = text || '';
+    m.className = 'modal-msg' + (cls ? ' ' + cls : '');
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function backupName() {
+    const d = new Date();
+    return 'kfilms-backup-' + d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + '.json';
+  }
+
+  function downloadBackup() {
+    if (!isAdmin()) return;
+    const data = { app: 'kfilms-backup', version: 1, created: new Date().toISOString(), movies: items, catalog: categories };
+    const blob = new Blob(new Array(JSON.stringify(data, null, 2)), { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const name = backupName();
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    backupMsg('Копия сохранена: ' + name, 'ok');
+  }
+
+  function validateBackup(d) {
+    if (!d || typeof d !== 'object' || Array.isArray(d)) return 'это не файл копии Kfilms';
+    if (!Array.isArray(d.movies)) return 'нет списка movies';
+    if (!Array.isArray(d.catalog)) return 'нет списка catalog';
+    for (let n = 0; n < d.movies.length; n++) {
+      const m = d.movies[n];
+      if (!m || typeof m !== 'object' || !m.title || m.id === undefined || m.id === null) return 'запись фильма №' + (n + 1) + ' повреждена';
+      if (m.type !== 'movie' && m.type !== 'series') return 'у записи №' + (n + 1) + ' неизвестный тип';
+    }
+    const kinds = new Array('top', 'franchise', 'collection');
+    for (let n = 0; n < d.catalog.length; n++) {
+      const c = d.catalog[n];
+      if (!c || typeof c !== 'object' || !c.id || !c.name || !kinds.includes(c.kind)) return 'запись каталога №' + (n + 1) + ' повреждена';
+    }
+    return '';
+  }
+
+  async function onBackupFile(inp) {
+    const file = inp.files && inp.files.length ? inp.files[0] : null;
+    inp.value = '';
+    if (!file || !isAdmin()) return;
+    let data;
+    try {
+      data = JSON.parse(await file.text());
+    } catch (e) {
+      backupMsg('Файл повреждён: не удалось прочитать JSON', 'err');
+      return;
+    }
+    const bad = validateBackup(data);
+    if (bad) { backupMsg('Неверный файл копии: ' + bad, 'err'); return; }
+    let when = '';
+    if (data.created) {
+      const dt = new Date(data.created);
+      if (!isNaN(dt.getTime())) when = '\nДата копии: ' + dt.toLocaleString('ru-RU');
+    }
+    const text = 'Восстановить базу из файла «' + file.name + '»?\n\nФильмов и сериалов: ' + data.movies.length +
+      '\nФраншиз и подборок: ' + data.catalog.length + when +
+      '\n\nТекущие movies.json и catalog.json будут перезаписаны.';
+    if (!confirm(text)) return;
+    if (confirm('Сначала скачать текущую копию на устройство?\n\nОК — скачать, Отмена — пропустить.')) downloadBackup();
+
+    backupMsg('Восстанавливаю фильмы...');
+    const ok1 = await syncToGitHub(data.movies);
+    if (!ok1) { backupMsg('Не удалось записать movies.json. Каталог не тронут.', 'err'); return; }
+    backupMsg('Восстанавливаю каталог...');
+    const ok2 = await saveCatalog(data.catalog);
+    if (!ok2) { backupMsg('movies.json восстановлен, а catalog.json записать не удалось. Повторите восстановление.', 'err'); return; }
+    if (view === 'category' && !categories.some(c => c.id === currentCat)) setView('home');
+    renderCatalogModal();
+    render();
+    backupMsg('Готово: восстановлено проектов ' + data.movies.length + ', подборок и франшиз ' + data.catalog.length + '.', 'ok');
+  }
 
   /* ---------- Глобальные события ---------- */
   document.addEventListener('click', function (e) {
