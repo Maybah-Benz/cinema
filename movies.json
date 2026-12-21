@@ -522,18 +522,36 @@
   },
   {
     "id": 1797695201897,
-    "title": "Тренировочный День",
+    "title": "Тренировочный день",
     "type": "movie",
     "year": 2001,
     "genres": [
-      "триллер",
-      "драма",
-      "криминал"
+      "боевик",
+      "криминал",
+      "драма"
     ],
     "rating": 8.1,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1773646/c387ad06-8998-4d37-bc3a-f99d778c2d5c/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/6rt6zNBUHrNjh2pdoZlh3oWuYCC.jpg",
     "link": "https://www.kinopoisk.ru/film/863/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США",
+    "director": "Антуан Фукуа",
+    "cast": "Дензел Вашингтон, Итан Хоук, Скотт Гленн, Том Беренджер, Харрис Юлин, Рэймонд Дж. Бэрри, Клифф Кёртис, Dr. Dre",
+    "budget": "$45 млн",
+    "box_office": "$105 млн",
+    "awards": "Лучшая мужская роль Дензел Вашингтон",
+    "description": "Джейк Хойт устраивается на работу в отдел по борьбе с наркотиками полиции Лос-Анджелеса. Его напарником становится опытный полицейский Алонзо Харисс, который в борьбе с преступностью далеко не всегда использует законные методы. И почти сразу Джейк оказывается вовлечённым в стремительный водоворот событий.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "police",
+      "crime"
+    ]
   },
   {
     "id": 1797695038687,
