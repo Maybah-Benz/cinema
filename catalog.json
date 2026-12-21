@@ -230,5 +230,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1797817147476.png",
     "tint": true
+  },
+  {
+    "id": "cmxwm3cpi",
+    "name": "Про Секты и Культы",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797817451067.png",
+    "tint": true
   }
 ]
