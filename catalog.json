@@ -182,5 +182,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1797811877982.png",
     "tint": true
+  },
+  {
+    "id": "cmxwl3imj",
+    "name": "На Реальных Событиях",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797815779051.png",
+    "tint": true
   }
 ]
