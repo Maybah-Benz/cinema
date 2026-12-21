@@ -439,14 +439,31 @@
     "type": "movie",
     "year": 2019,
     "genres": [
-      "фантастика",
       "триллер",
-      "драма"
+      "драма",
+      "фантастика"
     ],
     "rating": 6.3,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1946459/feda0050-cb65-4cda-bce9-791162f1d4d7/1080x",
+    "poster": "https://image.tmdb.org/t/p/w500/vICN2wjUMQrrpChnPCzJ1W2LPa1.jpg",
     "link": "https://www.kinopoisk.ru/film/1044601/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США",
+    "director": "М. Найт Шьямалан",
+    "cast": "Джеймс МакЭвой, Брюс Уиллис, Сэмюэл Л. Джексон, Сара Полсон, Аня Тейлор-Джой, Спенсер Трит Кларк, Чарлэйн Вудард, Люк Кёрби",
+    "budget": "$20 млн",
+    "box_office": "$247 млн",
+    "awards": null,
+    "description": "Похититель с множественным расстройством личности и террорист-инвалид «Мистер Стекло» выходят на своих давних противников — травмированную девочку-подростка Кейси и стареющего супергероя Дэвида Данна.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwmc8f8"
+    ]
   },
   {
     "id": 1797714160352,
