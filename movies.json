@@ -182,13 +182,30 @@
     "year": 2019,
     "genres": [
       "фантастика",
-      "драма",
-      "триллер"
+      "детектив",
+      "ужасы"
     ],
     "rating": 6.8,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/4774061/d1962c71-ff65-42d6-8bea-6f57c4928aad/1080x",
+    "poster": "https://image.tmdb.org/t/p/w500/7LkTLCMn975TNJFnG4MMFJ6ystf.jpg",
     "link": "https://www.kinopoisk.ru/film/1118663/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "Бельгия, Дания, Ирландия, США",
+    "director": "Lorcan Finnegan",
+    "cast": "Имоджен Путс, Джесси Айзенберг, Senan Jennings, Éanna Hardwicke, Джонатан Арис, Côme Thiry, Молли Маккэнн, Danielle Ryan",
+    "budget": "$4 млн",
+    "box_office": "$488 тыс.",
+    "awards": "Поддержка дистрибуции от Gan Foundation",
+    "description": "История о молодой паре, подыскивающей себе новое жилье. Некий агент по недвижимости заманивает их в пространство, оказывающееся лабиринтом, который не сулит героям ничего хорошего.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwmmlpw"
+    ]
   },
   {
     "id": 1797715715330,
