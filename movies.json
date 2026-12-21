@@ -767,16 +767,34 @@
   },
   {
     "id": 1797693324356,
-    "title": "Восстание Зловещих Мертвецов",
+    "title": "Восстание зловещих мертвецов",
     "type": "movie",
     "year": 2023,
     "genres": [
-      "ужасы"
+      "ужасы",
+      "триллер"
     ],
     "rating": 8.2,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/4483445/dc018659-fcf0-4d7b-9a41-958eca4a7f97/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/vc68Uaj9yJlj3LZ27WLpL2bsFM5.jpg",
     "link": "https://www.kinopoisk.ru/film/1446132/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "Новая Зеландия, Ирландия, США",
+    "director": "Ли Кронин",
+    "cast": "Лили Салливан, Алисса Сазерленд, Морган Дейвис, Габриэль Экхолс, Нелл Фишер, Марк Митчинсон, Джейден Дэниелс, Мирабай Пиз",
+    "budget": "$15 млн",
+    "box_office": "$147 млн",
+    "awards": null,
+    "description": "Бет приезжает в Лос-Анджелес навестить свою старшую сестру Элли, которая живёт в старой многоэтажке вместе с 3-мя детьми — Дэнни, Бриджит и Кэсси. Когда Дэнни находит в подземной парковке древнюю книгу, он случайно пробуждает демоническую силу, которая вскоре овладевает Элли. Превратившись в одержимую, мать начинает охотиться на собственных детей, пока Бет пытается защитить их и найти способ остановить её.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwirx37"
+    ]
   },
   {
     "id": 1797693186992,
