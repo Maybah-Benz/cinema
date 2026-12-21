@@ -211,18 +211,35 @@
   },
   {
     "id": 1797714979904,
-    "title": "Спасти Рядового Райана",
+    "title": "Спасти рядового Райана",
     "type": "movie",
     "year": 1998,
     "genres": [
       "военный",
-      "боевик",
+      "драма",
       "история"
     ],
     "rating": 9.4,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1777765/519a2aa6-02b3-48cc-bb52-b8290100522b/1080x",
+    "poster": "https://image.tmdb.org/t/p/w500/pZDsEB9NrmIxo9aeEdJGG3BRJsl.jpg",
     "link": "https://www.kinopoisk.ru/film/371/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США",
+    "director": "Стивен Спилберг",
+    "cast": "Том Хэнкс, Том Сайзмор, Эдвард Бёрнс, Барри Пеппер, Адам Голдберг, Вин Дизель, Джованни Рибизи, Джереми Дэвис",
+    "budget": "$70 млн",
+    "box_office": "$482 млн",
+    "awards": null,
+    "description": "Вторая мировая. Капитан Джон Миллер получает тяжелое задание. Вместе с отрядом из восьми человек он должен отправиться в тыл врага на поиски рядового Джеймса Райана, три родных брата которого почти одновременно погибли на полях сражений.\n Командование приняло решение демобилизовать Райана и отправить его на родину к безутешной матери. Но чтобы найти и спасти солдата, крошечному отряду придется пройти через все круги ада.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "war"
+    ]
   },
   {
     "id": 1797714629231,
