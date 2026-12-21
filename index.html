@@ -2004,10 +2004,7 @@
       return found;
     };
 
-    if (item.oscar_best_picture) {
-      getOrCreateGroup('Оскар').items.push('Лучший фильм года');
-    }
-    if (item.awards) {
+      if (item.awards) {
       const rawAwards = String(item.awards).trim();
       const blocks = rawAwards.includes(':') ? rawAwards.split(/[;\n]+/) : new Array(rawAwards);
       blocks.forEach(block => {
