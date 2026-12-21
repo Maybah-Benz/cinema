@@ -1006,17 +1006,37 @@
   },
   {
     "id": 1797694171134,
-    "title": "28 Лет Спустя",
+    "title": "28 лет спустя",
     "type": "movie",
     "year": 2025,
     "genres": [
       "ужасы",
-      "боевик"
+      "триллер",
+      "фантастика"
     ],
     "rating": 6.5,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10671298/3db3b016-df82-4002-bfc7-38e1856d7375/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/1GPXjQNumrQp5TSfdWxGvIhxYL9.jpg",
     "link": "https://www.kinopoisk.ru/film/5445182/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "Великобритания, США",
+    "director": "Дэнни Бойл",
+    "cast": "Аарон Тейлор-Джонсон, Алфи Уильямс, Рэйф Файнс, Джоди Комер, Джек О'Коннелл, Чи Льюис-Парри, Эдвин Рюдинг, Кристофер Фулфорд",
+    "budget": "$60 млн",
+    "box_office": "$151 млн",
+    "awards": null,
+    "description": "28 лет в Великобритании бушует вирус, превращающий заражённых в агрессивных плотоядных тварей. В этом ужасном мире маленький мальчик пытается найти врача для умирающей мамы.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwidq8r",
+      "cmxwikgi0",
+      "cmxwlpx54"
+    ]
   },
   {
     "id": 1797694085827,
