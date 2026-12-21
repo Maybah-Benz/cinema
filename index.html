@@ -770,7 +770,8 @@
     <button class="btn-primary" onclick="openAdminModal()">Админ</button>
     <button class="btn-danger btn-block admin-only" onclick="logoutAdmin()">Выйти из режима админа</button>
     <div class="backup-block" id="backup-block">
-      <div class="modal-sub">Резервная копия</div>
+      <div class="modal-sub">Постеры и резервная копия</div>
+      <button type="button" class="btn-secondary" id="migrate-posters-btn" onclick="migrateAllPosters()">Сохранить все постеры в GitHub</button>
       <button type="button" class="btn-secondary" onclick="downloadBackup()">Скачать копию (JSON)</button>
       <button type="button" class="btn-secondary" onclick="document.getElementById('backup-file').click()">Восстановить из файла</button>
       <input type="file" id="backup-file" accept="application/json,.json" style="display:none;" onchange="onBackupFile(this)" />
@@ -2230,8 +2231,32 @@ if (existing && existing.is_best_of_year) bestYear = Number(existing.best_year |
 else bestYear = CURRENT_YEAR;
 }
 const base = existing ? existing : new Object();
+const itemId = existing ? existing.id : Date.now();
+let posterVal = document.getElementById('f-poster').value.trim() || null;
+
+saving = true;
+const btn = document.getElementById('save-btn');
+const origBtnText = btn.textContent;
+btn.disabled = true;
+
+if (posterVal && /^https?:\/\//i.test(posterVal)) {
+btn.textContent = 'Сохраняю постер в GitHub...';
+try {
+posterVal = await uploadPosterFromUrl(posterVal, itemId);
+} catch (err) {
+const keepOriginal = confirm('Не удалось скачать постер в репозиторий (' + err.message + ').\n\nСохранить карточку со внешней ссылкой?');
+if (!keepOriginal) {
+saving = false;
+btn.disabled = false;
+btn.textContent = origBtnText;
+return;
+}
+}
+}
+
+btn.textContent = 'Сохраняю карточку...';
 const itemData = Object.assign(new Object(), base, {
-id: existing ? existing.id : Date.now(),
+id: itemId,
 title: document.getElementById('f-title').value.trim(),
 type: type,
 year: year,
@@ -2248,7 +2273,7 @@ budget: document.getElementById('f-budget').value.trim() || null,
 box_office: document.getElementById('f-box-office').value.trim() || null,
 awards: document.getElementById('f-awards').value.trim() || null,
 description: document.getElementById('f-description').value.trim() || null,
-poster: document.getElementById('f-poster').value.trim() || null,
+poster: posterVal,
 link: document.getElementById('f-link').value.trim() || null,
 is_best_of_year: best,
 best_year: bestYear,
@@ -2262,12 +2287,10 @@ if (!existing) itemData.added_at = Date.now();
 const updated = existing
 ? items.map(i => sameId(i.id, existing.id) ? itemData : i)
 : new Array(itemData).concat(items);
-saving = true;
-const btn = document.getElementById('save-btn');
-btn.disabled = true;
 const ok = await syncToGitHub(updated);
 saving = false;
 btn.disabled = false;
+btn.textContent = origBtnText;
 if (ok) {
 e.target.reset();
 closeModal();
@@ -2595,6 +2618,81 @@ await syncToGitHub(updated);
     }
     setField('f-description', d.overview ? String(d.overview).trim() : '', ow);
     if (d.poster_path) setField('f-poster', tmdbImgBase() + d.poster_path, ow);
+  }
+
+   /* ====================== ЗАГРУЗКА ПОСТЕРОВ В GITHUB ====================== */
+  async function uploadPosterFromUrl(url, itemId) {
+    let resp;
+    try {
+      resp = await fetch(url);
+    } catch (e) {
+      throw new Error('нет доступа к серверу картинок (включите VPN при добавлении)');
+    }
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const blob = await resp.blob();
+    if (blob.size > 5 * 1024 * 1024) throw new Error('файл больше 5 МБ');
+
+    const mime = String(blob.type || '').toLowerCase();
+    let ext = 'jpg';
+    if (mime.includes('png')) ext = 'png';
+    else if (mime.includes('webp')) ext = 'webp';
+
+    const cleanId = String(itemId || Date.now()).replace(/[^a-zA-Z0-9_-]/g, '');
+    const path = 'posters/poster-' + cleanId + '-' + Date.now().toString(36) + '.' + ext;
+    const content = await fileToBase64(blob);
+
+    const r = await fetch(REPO_URL + '/contents/' + path, {
+      method: 'PUT',
+      headers: {
+        'Authorization': 'token ' + getToken(),
+        'Accept': 'application/vnd.github.v3+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ message: 'Add poster ' + cleanId, content: content })
+    });
+    if (!r.ok) throw new Error('GitHub HTTP ' + r.status);
+    return path;
+  }
+
+  async function migrateAllPosters() {
+    if (!isAdmin()) return;
+    const external = items.filter(i => i.poster && /^https?:\/\//i.test(i.poster));
+    if (!external.length) {
+      backupMsg('Все постеры уже сохранены локально в репозитории.', 'ok');
+      return;
+    }
+    if (!confirm('Найдено внешних постеров: ' + external.length + '.\n\nСкачать их с TMDB и сохранить в папку posters/ вашего репозитория? (Для скачивания с TMDB должен быть включён VPN.)')) return;
+
+    const btn = document.getElementById('migrate-posters-btn');
+    btn.disabled = true;
+    let done = 0;
+    let failed = 0;
+    const updated = items.map(i => Object.assign(new Object(), i));
+
+    for (let idx = 0; idx < updated.length; idx++) {
+      const it = updated[idx];
+      if (!it.poster || !/^https?:\/\//i.test(it.poster)) continue;
+      backupMsg('Сохраняю постер ' + (done + failed + 1) + ' из ' + external.length + ': ' + it.title + '...');
+      try {
+        it.poster = await uploadPosterFromUrl(it.poster, it.id);
+        done++;
+      } catch (e) {
+        failed++;
+      }
+    }
+
+    if (done > 0) {
+      backupMsg('Обновляю movies.json...');
+      const ok = await syncToGitHub(updated);
+      if (ok) {
+        backupMsg('Готово! Сохранено в репозиторий: ' + done + (failed ? ', не удалось: ' + failed : '') + '.', 'ok');
+      } else {
+        backupMsg('Постеры загружены, но не удалось обновить movies.json.', 'err');
+      }
+    } else {
+      backupMsg('Не удалось скачать ни одного постера. Проверьте VPN и попробуйте снова.', 'err');
+    }
+    btn.disabled = false;
   }
 
   /* ====================== РЕЗЕРВНАЯ КОПИЯ ====================== */
