@@ -520,9 +520,26 @@
       "детектив"
     ],
     "rating": 8,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1629390/a6a275ef-f1ef-420b-a31c-1ff56acae40d/1080x",
+    "poster": "https://image.tmdb.org/t/p/w500/kjiVSHlPcJcIjr5RBaIdtOkKOlf.jpg",
     "link": "https://www.kinopoisk.ru/film/78871/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "Канада, Франция, Япония",
+    "director": "Кристоф Ган",
+    "cast": "Рада Митчелл, Шон Бин, Джоделль Ферланд, Лори Холден, Дебора Кара Ангер, Ким Коутс, Таня Аллен, Элис Криге",
+    "budget": "$50 млн",
+    "box_office": "$101 млн",
+    "awards": null,
+    "description": "Молодая мать, отчаявшись найти лекарство от таинственного заболевания своей дочери Шэрон, отказывается отдать её в психиатрическую лечебницу. Вместе с Шэрон она отправляется в Сайлент Хилл, город, название которого её дочь постоянно твердит во сне. Несмотря на сопротивление мужа, Роуз убеждена, что найдёт там ответы, в которых так нуждается. Но когда они подъезжают к заброшенному городу, на дороге появляется таинственная фигура, Роуз резко тормозит, и машина попадает в аварию… Придя в себя, она обнаруживает, что Шэрон исчезла…",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwirx37"
+    ]
   },
   {
     "id": 1797712689758,
