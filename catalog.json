@@ -286,5 +286,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1797818705039.png",
     "tint": true
+  },
+  {
+    "id": "cmxwn3bi9",
+    "name": "Двойники и Клоны",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797819128873.png",
+    "tint": true
   }
 ]
