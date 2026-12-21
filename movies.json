@@ -443,18 +443,34 @@
   },
   {
     "id": 1797770848815,
-    "title": "Во все Тяжкие",
+    "title": "Во все тяжкие",
     "type": "series",
     "year": 2008,
     "genres": [
-      "криминал",
       "драма",
-      "триллер"
+      "криминал"
     ],
     "rating": 8.9,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1773646/2401718d-3f27-4bc1-9fcc-899c3355cd4f/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/gwB6E7Zi5L3J9WA2y0zLeKuc3ul.jpg",
     "link": "https://www.kinopoisk.ru/series/404900/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": 2013,
+    "year_ongoing": false,
+    "seasons": "5 сезонов",
+    "episodes": "62 серии",
+    "country": "США",
+    "director": "Винс Гиллиган",
+    "cast": "Брайан Крэнстон, Аарон Пол, Анна Ганн, Ар-Джей Митт, Дин Норрис, Бетси Брандт, Боб Оденкёрк, Джонатан Бэнкс",
+    "budget": null,
+    "box_office": null,
+    "awards": "Лучший драматический сериал, Лучшая мужская роль Брайан Крэнстон",
+    "description": "Школьный учитель химии Уолтер Уайт узнаёт, что болен раком лёгких. Учитывая сложное финансовое состояние дел семьи, а также перспективы, Уолтер решает заняться изготовлением метамфетамина. Для этого он привлекает своего бывшего ученика Джесси Пинкмана, когда-то исключённого из школы при активном содействии Уайта. Пинкман сам занимался варкой мета, но накануне, в ходе рейда УБН, он лишился подельника и лаборатории.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "crime"
+    ]
   },
   {
     "id": 1797758034368,
