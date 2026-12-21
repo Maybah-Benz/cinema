@@ -757,7 +757,22 @@
     "rating": 10,
     "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10809116/3fd06fd1-3942-451a-8ec7-e52d8e88ed3d/3840x",
     "link": "https://www.kinopoisk.ru/film/7378605/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": true
+    "is_best_of_year": true,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США, Германия, Франция",
+    "director": "Зак Креггер",
+    "cast": "Остин Абрамс, Зак Черри, Кали Реис, Пол Уолтер, Хаузер Уилл Меррик.",
+    "budget": "$65 000 000",
+    "box_office": "$463 108 030",
+    "awards": "Лучшая адаптация на The Game Awards 2026",
+    "description": "Медицинский курьер закончил смену и уже собирался домой к своей девушке, как вдруг подворачивается ещё один срочный заказ с двойной оплатой. Он везёт посылку в соседний Раккун-Сити и на лесной заснеженной дороге сбивает внезапно выскочившую под колёса женщину. Так начинается самая жуткая ночь в жизни парня, в течение которой ему предстоит столкнуться с немыслимыми ужасами.",
+    "best_year": 2026,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": []
   },
   {
     "id": 1797677351651,
