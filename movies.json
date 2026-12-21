@@ -1,5 +1,39 @@
 [
   {
+    "id": 1797896222326,
+    "title": "Самый длинный день",
+    "type": "movie",
+    "year": 1962,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "военный",
+      "драма",
+      "история"
+    ],
+    "rating": 7.5,
+    "country": "США",
+    "director": "Ken Annakin, Бернхард Викки, Andrew Marton",
+    "cast": "Джон Уэйн, Роберт Митчем, Генри Фонда, Richard Burton, Шон Коннери, Leslie Phillips, Robert Ryan, Paul Anka",
+    "budget": "$10 млн",
+    "box_office": "$50,1 млн",
+    "awards": null,
+    "description": "Картина повествует о знаменитой высадке в Нормандии, легендарном дне «Д» — 6 июня 1944 года.  Ранним утром того дня армада из 5 тысяч судов армии союзников, сосредоточенных на Британских островах, пересекла Ла-Манш и начала высадку экспедиционных сил на побережье Нормандии. Как для союзников, так и для немцев это был самый долгий день…",
+    "poster": "posters/poster-1797896222326-mxxwzo41.jpg",
+    "link": "https://www.kinopoisk.ru/film/1351/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "war",
+      "cmxwl3imj"
+    ],
+    "added_at": 1797896225212
+  },
+  {
     "id": 1797896101683,
     "title": "Семь",
     "type": "movie",
