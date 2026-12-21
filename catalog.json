@@ -174,5 +174,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1797811530530.png",
     "tint": true
+  },
+  {
+    "id": "cmxwirx37",
+    "name": "Про Демонов",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797811877982.png",
+    "tint": true
   }
 ]
