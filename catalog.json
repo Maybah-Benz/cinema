@@ -158,5 +158,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1797810803001.png",
     "tint": true
+  },
+  {
+    "id": "cmxwidq8r",
+    "name": "Про Выживание",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797811216559.png",
+    "tint": true
   }
 ]
