@@ -639,12 +639,27 @@
     "year": 2024,
     "genres": [
       "ужасы",
-      "драма"
+      "фантастика"
     ],
     "rating": 7.5,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1898899/ea9b46e9-1b6e-4547-89e9-d0bab1b7422f/1080x",
+    "poster": "https://image.tmdb.org/t/p/w500/x3yhBGbTqlAjxM450BANUNCHpOO.jpg",
     "link": "https://www.kinopoisk.ru/film/4860213/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "Франция, Великобритания, США",
+    "director": "Корали Фаржа",
+    "cast": "Деми Мур, Маргарет Куолли, Деннис Куэйд, Эдвард Гамильтон-Кларк, Гор Абрамс, Оскар Лесаж, Кристиан Эриксон, Робин Грир",
+    "budget": "$17,5 млн",
+    "box_office": "$77,3 млн",
+    "awards": "Лучший грим и прически",
+    "description": "Слава голливудской звезды Элизабет Спаркл осталась в прошлом, хотя она всё ещё ведёт фитнес-шоу на телевидении. Когда её передачу собираются перезапустить с ведущей помоложе, от отчаяния Элизабет решает принять инновационный препарат, создатели которого обещают невероятное преображение, но при соблюдении правила одной недели. Так на свет появляется молодая красотка Сью. Девушка начинает делать карьеру в шоу-бизнесе и вскоре решает, что семи дней ей маловато.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": []
   },
   {
     "id": 1797695201897,
