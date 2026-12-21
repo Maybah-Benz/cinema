@@ -786,14 +786,29 @@
     "year": 2019,
     "genres": [
       "ужасы",
-      "триллер",
-      "детектив",
-      "комедия"
+      "триллер"
     ],
     "rating": 6.9,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1599028/7ac5e581-de67-4e00-91e9-e5f66458935c/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/n1SuhGckPF3KDeZF1xx8QZ0CG2L.jpg",
     "link": "https://www.kinopoisk.ru/film/1122138/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США",
+    "director": "Джордан Пил",
+    "cast": "Лупита Нионго, Уинстон Дьюк, Элизабет Мосс, Тим Хайдекер, Shahadi Wright Joseph, Evan Alex, Яхья Абдул-Матин II, Anna Diop",
+    "budget": "$20 млн",
+    "box_office": "$256 млн",
+    "awards": null,
+    "description": "Будучи маленькой девочкой, Аделаида пережила травмирующее событие. В парке развлечений на побережье она отошла от родителей и забрела в зеркальный лабиринт, где встретила свою точную копию. Через много лет, уже с мужем и детьми, Аделаида приезжает в дом бабушки, который находится рядом с тем самым злосчастным парком, и с самого начала женщина чувствует себя не в своей тарелке. Муж считает, что в таком прекрасном месте нужно расслабляться, а не нервничать, но его мнение быстро меняется, когда перед домом появляются незнакомцы в красных комбинезонах с явно агрессивными намерениями.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwlklf5"
+    ]
   },
   {
     "id": 1797694703087,
