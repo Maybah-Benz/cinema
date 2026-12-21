@@ -1,5 +1,38 @@
 [
   {
+    "id": 1797835047779,
+    "title": "Уэнздей",
+    "type": "series",
+    "year": 2022,
+    "year_end": null,
+    "year_ongoing": true,
+    "seasons": "3 сезона",
+    "episodes": "16 серий",
+    "genres": [
+      "нф и фэнтези",
+      "детектив",
+      "комедия"
+    ],
+    "rating": 8.2,
+    "country": "США",
+    "director": "Майлз Миллар, Альфред Гоф",
+    "cast": "Дженна Ортега, Эмма Майерс, Хантер Духан, Джой Сандэй, Муса Мустафа, Джорджи Фармер, Виктор Доробанту, Луянда Унати Льюис-Ньяво",
+    "budget": null,
+    "box_office": null,
+    "awards": null,
+    "description": "Умная, саркастичная и зачастую бессердечная Уэнздей Аддамс расследует запутанные тайны и находит новых друзей (и врагов) в академии Невермор.",
+    "poster": "https://image.tmdb.org/t/p/w500/rb2MBiP9gAGwtxObuMP9Qro12W3.jpg",
+    "link": "https://www.kinopoisk.ru/series/4365427/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwm5zh6"
+    ],
+    "added_at": 1797835047782
+  },
+  {
     "id": 1797832375476,
     "title": "Ищу друга на конец света",
     "type": "movie",
