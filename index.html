@@ -2334,10 +2334,14 @@ itemData.franchises = readChecks('f-franchises');
 itemData.collections = readChecks('f-collections');
 }
 if (!existing) itemData.added_at = Date.now();
+const oldPoster = existing && existing.poster ? String(existing.poster).trim() : '';
 const updated = existing
 ? items.map(i => sameId(i.id, existing.id) ? itemData : i)
 : new Array(itemData).concat(items);
 const ok = await syncToGitHub(updated);
+if (ok && oldPoster && oldPoster !== String(posterVal || '').trim()) {
+await deletePosterFile(oldPoster, updated);
+}
 saving = false;
 btn.disabled = false;
 btn.textContent = origBtnText;
@@ -2348,9 +2352,15 @@ closeModal();
 }
 async function deleteItem(id) {
 if (!isAdmin()) return;
+const target = items.find(i => sameId(i.id, id));
+if (!target) return;
 if (!confirm('Удалить запись?')) return;
+const oldPoster = target.poster ? String(target.poster).trim() : '';
 const updated = items.filter(i => !sameId(i.id, id));
-await syncToGitHub(updated);
+const ok = await syncToGitHub(updated);
+if (ok && oldPoster) {
+await deletePosterFile(oldPoster, updated);
+}
 }
 
   /* ====================== СКЛОНЕНИЕ, СЕЗОНЫ, ДЕНЬГИ ====================== */
@@ -2704,7 +2714,43 @@ await syncToGitHub(updated);
     POSTER_BLOB_CACHE[path] = URL.createObjectURL(blob);
     return path;
   }
-  const POSTER_BLOB_CACHE = new Object();
+    const POSTER_BLOB_CACHE = new Object();
+
+  async function deletePosterFile(path, currentList) {
+    const cleanPath = String(path || '').trim();
+    if (!cleanPath.startsWith('posters/')) return;
+    if (cleanPath.indexOf('..') !== -1) return;
+    const list = Array.isArray(currentList) ? currentList : items;
+    if (list.some(i => String(i.poster || '').trim() === cleanPath)) return;
+
+    const token = getToken();
+    if (!token) return;
+    try {
+      const check = await fetch(REPO_URL + '/contents/' + cleanPath + '?t=' + Date.now(), {
+        headers: { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github.v3+json' }
+      });
+      if (!check.ok) return;
+      const meta = await check.json();
+      if (!meta || !meta.sha) return;
+
+      await fetch(REPO_URL + '/contents/' + cleanPath, {
+        method: 'DELETE',
+        headers: {
+          'Authorization': 'token ' + token,
+          'Accept': 'application/vnd.github.v3+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: 'Remove unused poster ' + cleanPath,
+          sha: meta.sha
+        })
+      });
+      if (POSTER_BLOB_CACHE[cleanPath]) {
+        try { URL.revokeObjectURL(POSTER_BLOB_CACHE[cleanPath]); } catch (e) {}
+        delete POSTER_BLOB_CACHE[cleanPath];
+      }
+    } catch (e) {}
+  }
 
   async function migrateAllPosters() {
     if (!isAdmin()) return;
