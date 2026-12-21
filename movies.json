@@ -642,14 +642,31 @@
     "type": "movie",
     "year": 2017,
     "genres": [
-      "ужасы",
+      "детектив",
       "триллер",
-      "детектив"
+      "ужасы"
     ],
     "rating": 7.9,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1946459/65900897-7d4b-4b8b-9e32-81b871fc417e/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/hkchWNmGfcgow2Jivyxv83JqHCy.jpg",
     "link": "https://www.kinopoisk.ru/film/944708/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "США",
+    "director": "Джордан Пил",
+    "cast": "Дэниел Калуя, Эллисон Уильямс, Кэтрин Кинер, Брэдли Уитфорд, Калеб Лэндри Джонс, Маркус Хендерсон, Бетти Гэбриел, Лакит Стэнфилд",
+    "budget": "$4,5 млн",
+    "box_office": "$255 млн",
+    "awards": "Лучший сценарий",
+    "description": "Знакомство с родителями подружки не предвещает молодому чернокожему фотографу из Нью-Йорка ничего хорошего, ведь семья девушки принадлежит к элитному белому обществу и живет в уединенном загородном доме. Если бы он только знал истинную причину своего приглашения, то немедленно бросился бы прочь.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwlklf5"
+    ]
   },
   {
     "id": 1797694591485,
