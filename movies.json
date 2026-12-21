@@ -1010,16 +1010,37 @@
   },
   {
     "id": 1797694276510,
-    "title": "28 Лет Спустя: Храм костей",
+    "title": "28 лет спустя: Храм костей",
     "type": "movie",
     "year": 2026,
     "genres": [
-      "ужасы"
+      "ужасы",
+      "триллер",
+      "фантастика"
     ],
     "rating": 6.3,
-    "poster": "https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10703959/b62b0521-f61b-48dd-8fbc-993faa07933c/3840x",
+    "poster": "https://image.tmdb.org/t/p/w500/lCel0uHnVgCGihg4xrWSPzOMnV4.jpg",
     "link": "https://www.kinopoisk.ru/film/6745035/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": false
+    "is_best_of_year": false,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "country": "Великобритания, США",
+    "director": "Ниа ДаКоста",
+    "cast": "Рэйф Файнс, Алфи Уильямс, Джек О'Коннелл, Эрин Келлиман, Чи Льюис-Парри, Коннор Ньюэлл, Маура Бёрд, Гази Аль Руффаи",
+    "budget": "$63 млн",
+    "box_office": "$58,5 млн",
+    "awards": null,
+    "description": "Спайк оказывается в банде отморозков Джимми, которые находят выживших и жестоко их убивают. А тем временем доктор Келсон, усмиряющий здоровенного альфу своим седативным коктейлем, замечает, что тот начинает проявлять признаки сознания.",
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwidq8r",
+      "cmxwikgi0",
+      "cmxwlpx54"
+    ]
   },
   {
     "id": 1797694171134,
