@@ -238,5 +238,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1797817451067.png",
     "tint": true
+  },
+  {
+    "id": "cmxwm5zh6",
+    "name": "Монстры",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797817573544.png",
+    "tint": true
   }
 ]
