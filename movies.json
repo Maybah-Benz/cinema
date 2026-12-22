@@ -1,5 +1,38 @@
 [
   {
+    "id": 1797958621956,
+    "title": "F1",
+    "type": "movie",
+    "year": 2025,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "боевик",
+      "драма"
+    ],
+    "rating": 7.9,
+    "country": "США",
+    "director": "Джозеф Косински",
+    "cast": "Брэд Питт, Демсон Идрис, Хавьер Бардем, Керри Кондон, Тобайас Мензис, Ким Бодниа, Сара Найлз, Уилл Меррик",
+    "budget": "$300 млн",
+    "box_office": "$634 млн",
+    "awards": "Оскар: Лучший звук;  Премия BAFTA: Лучший звук",
+    "description": "Легенду автоспорта Сонни Хейса уговаривают возглавить отстающую команду «Формулы-1» и обучить молодого одаренного гонщика, заодно получая последний шанс на искупление.",
+    "poster": "https://image.tmdb.org/t/p/w500/XDDweAK5vyUwCoX1NYbu9HlwFK.jpg",
+    "link": "https://www.kinopoisk.ru/film/5003510/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "sport",
+      "cmxyhzkt6"
+    ],
+    "added_at": 1797958640788
+  },
+  {
     "id": 1797931380195,
     "title": "Форсаж",
     "type": "movie",
