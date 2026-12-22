@@ -1,5 +1,39 @@
 [
   {
+    "id": 1797975030494,
+    "title": "Связь",
+    "type": "movie",
+    "year": 2014,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "триллер",
+      "фантастика"
+    ],
+    "rating": 7.3,
+    "country": "Великобритания, США",
+    "director": "Джеймс Уорд Беркит",
+    "cast": "Эмили Бальдони, Мори Стерлинг, Николас Брендон, Лорен Мехер, Elizabeth Gracen, Хьюго Армстронг, Лорин Скафария, Alex Manugian",
+    "budget": "$50 тыс.",
+    "box_office": "$140 тыс.",
+    "awards": "Премия «Мария»: Лучший сценарий, Премия молодёжного жюри: Лучший фильм; Награда «Новая волна»: Лучший сценарий; Премия «Чёрный тюльпан»: Лучший полнометражный дебют; Киноклуб «Потерянные выходные»: Приз зрительских симпатий",
+    "description": "В ночь падения кометы восемь друзей на званом обеде становятся участниками цепи странных и загадочных событий.",
+    "poster": "posters/poster-1797975030494-mxz7wsvo.jpg",
+    "link": "https://www.kinopoisk.ru/film/760829/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwmmlpw",
+      "cmxwn3bi9",
+      "cmxxlj4tn"
+    ],
+    "added_at": 1797975034348
+  },
+  {
     "id": 1797974430584,
     "title": "Ford против Ferrari",
     "type": "movie",
