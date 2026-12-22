@@ -659,7 +659,7 @@
     "cast": "Дзюнко Такэучи, Нориаки Сугияма, Тиэ Накамура, Кадзухико Иноуэ, Хидэкацу Шибата, Коичи Точика, Масаси Эбара, Йоичи Масукава",
     "budget": null,
     "box_office": null,
-    "awards": null,
+    "awards": "Теле- и кинопремия Tencent Video: Самая влиятельная в мире анимация года",
     "description": "В сериале «Наруто» рассказ ведётся о начинающих ниндзя, только-только окончивших академию и получивших «удостоверения» в виде повязок. Сразу же после окончания герои попадают во множество переделок и опасных ситуаций, находят друзей, встречают врагов.",
     "poster": "https://image.tmdb.org/t/p/w500/ply5yM9ylDMy8t13pkqKmJlLsJP.jpg",
     "link": "https://www.kinopoisk.ru/series/283290/?socialAlias=MTcwODU0NjEx",
@@ -667,7 +667,9 @@
     "best_year": null,
     "oscar_best_picture": false,
     "franchises": [],
-    "collections": [],
+    "collections": [
+      "cmxwlwuc7"
+    ],
     "added_at": 1797836495631
   },
   {
