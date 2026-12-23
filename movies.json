@@ -1,5 +1,38 @@
 [
   {
+    "id": 1798047048284,
+    "title": "Стоянка",
+    "type": "movie",
+    "year": 2017,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "комедия",
+      "мелодрама"
+    ],
+    "rating": 5.9,
+    "country": "США",
+    "director": "Уильям Мэйси",
+    "cast": "Кейт Аптон, Александра Даддарио, Мэтт Барр, Мэтт Джонс, Кэл Пенн, Майкл Беняер, Эми Анеке, Joe Nuñez",
+    "budget": null,
+    "box_office": null,
+    "awards": null,
+    "description": "Две лучшие подруги решают сбежать от повседневных проблем в тропическое путешествие. Но из-за штормового предупреждения их вылет задерживается, и, что ещё хуже, девушки вступают в борьбу за одного симпатичного попутчика.",
+    "poster": "posters/poster-1798047048284-my0esdto.jpg",
+    "link": "https://www.kinopoisk.ru/film/894007/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "love",
+      "cmxxxj0n9"
+    ],
+    "added_at": 1798047050754
+  },
+  {
     "id": 1798046972157,
     "title": "Везунчики",
     "type": "movie",
