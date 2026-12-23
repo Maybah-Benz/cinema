@@ -1,5 +1,37 @@
 [
   {
+    "id": 1798002704972,
+    "title": "Не говори никому",
+    "type": "movie",
+    "year": 2024,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "ужасы",
+      "триллер"
+    ],
+    "rating": 7.4,
+    "country": "США",
+    "director": "Джеймс Уоткинс",
+    "cast": "Джеймс МакЭвой, Маккензи Дэвис, Скут МакНэйри, Эшлинг Франчози, Аликс Уэст Лефлер, Dan Hough, Kris Hitchen, Motaz Malhees",
+    "budget": "$15 млн",
+    "box_office": "$77,5 млн",
+    "awards": "Премия «Лео»:Лучшая работа молодого актёра Аликс Уэст Лефлер",
+    "description": "Семья, приглашенная провести выходные в идиллическом загородном доме, превращается из отпуска мечты в психологический кошмар.",
+    "poster": "posters/poster-1798002704972-mxzodyn3.jpg",
+    "link": "https://www.kinopoisk.ru/film/5429853/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxxmryqf"
+    ],
+    "added_at": 1798002707981
+  },
+  {
     "id": 1798001051289,
     "title": "На помощь!",
     "type": "movie",
