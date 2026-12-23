@@ -1,5 +1,38 @@
 [
   {
+    "id": 1798023727849,
+    "title": "Скандинавский форсаж: Гонки на льду",
+    "type": "movie",
+    "year": 2016,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "комедия",
+      "боевик"
+    ],
+    "rating": 7.1,
+    "country": "Норвегия",
+    "director": "Hallvard Bræin",
+    "cast": "Андерс Баасмо Кристиансен, Ida Husøy, Jonas Hoff Oftebro, Sven Nordin, Otto Jespersen, Вегар Хуль, Хенрик Местад, Стиг Фроде Хенриксен",
+    "budget": "$5,8 млн",
+    "box_office": "$5,42 млн",
+    "awards": null,
+    "description": "Король экстремальных уличных гонок Рой, отбыв срок заключения, решает завязать со своим опасным хобби. Однако судьба бросает ему очередной вызов — его давние соперники затевают грандиозное состязание, маршрут которого берет начало в Норвегии и через Швецию ведет в далекий Мурманск! А тут ещё его любимая дочь соглашается участвовать в гонке. Рой пускается во все тяжкие, чтобы предостеречь ее от столь рискованного предприятия…",
+    "poster": "posters/poster-1798023727849-my00wk6w.jpg",
+    "link": "https://www.kinopoisk.ru/film/931515/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwlwuc7",
+      "cmxyhzkt6"
+    ],
+    "added_at": 1798023732123
+  },
+  {
     "id": 1798023503323,
     "title": "Скандинавский форсаж",
     "type": "movie",
