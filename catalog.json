@@ -358,5 +358,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1798019939941.png",
     "tint": true
+  },
+  {
+    "id": "cmy03nff0",
+    "name": "Про Единоборства",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1798028339158.png",
+    "tint": true
   }
 ]
