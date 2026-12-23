@@ -1,5 +1,38 @@
 [
   {
+    "id": 1798047119355,
+    "title": "Призрак дома на холме",
+    "type": "series",
+    "year": 2018,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": "1 сезон",
+    "episodes": "10 серий",
+    "genres": [
+      "детектив",
+      "драма"
+    ],
+    "rating": 8.4,
+    "country": "США",
+    "director": "Майк Флэнаган",
+    "cast": "Михил Хёйсман, Элизабет Ризер, Кейт Сигел, Оливер Джексон-Коэн, Виктория Педретти, Тимоти Хаттон, Карла Гуджино, Генри Томас",
+    "budget": null,
+    "box_office": null,
+    "awards": "Премия «САТУРН»: Лучший актер в стриминговом проекте Генри Томас; Премия «БРЭМ СТОКЕР»: Выдающееся достижение в сценарии Мередит Аверилл (за серию «Женщина со сломанной шеей»); Премия Fangoria Chainsaw Awards: Лучший телесериал; Премия IGN Summer Movie Awards: Лучший телесериал, Лучший новый телесериал, Лучший драматический сериал; Премия Rondo Hatton Classic Horror Awards: Лучшая телепостановка Майк Флэнаган.",
+    "description": "Прошлое и будущее перемешались: измученная семья предается жутким воспоминаниям о своем старом доме и страшных событиях, ставших причиной переезда.",
+    "poster": "posters/poster-1798047119355-my0etwl7.jpg",
+    "link": "https://www.kinopoisk.ru/series/1044279/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "ghosts",
+      "cmy0d62v4"
+    ],
+    "added_at": 1798047121432
+  },
+  {
     "id": 1798047048284,
     "title": "Стоянка",
     "type": "movie",
