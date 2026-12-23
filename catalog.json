@@ -374,5 +374,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1798037310956.png",
     "tint": true
+  },
+  {
+    "id": "cmy0d62v4",
+    "name": "Про Мистику",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1798044325380.png",
+    "tint": true
   }
 ]
