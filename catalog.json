@@ -350,5 +350,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1798019640411.png",
     "tint": true
+  },
+  {
+    "id": "cmxzynexn",
+    "name": "Про Катастрофу",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1798019939941.png",
+    "tint": true
   }
 ]
