@@ -1,5 +1,39 @@
 [
   {
+    "id": 1798024633141,
+    "title": "Оставить мир позади",
+    "type": "movie",
+    "year": 2023,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "драма",
+      "детектив",
+      "триллер"
+    ],
+    "rating": 7.5,
+    "country": "США",
+    "director": "Сэм Эсмэйл",
+    "cast": "Джулия Робертс, Итан Хоук, Махершала Али, Майгала Герролд, Farrah Mackenzie, Чарли Эванс, Кевин Бейкон, Ванесса Аспильяга",
+    "budget": "$30–40 млн",
+    "box_office": null,
+    "awards": "Премия «СинЭйфория»: Лучший сценарий; Премия «Клио»: Серебряная награда за аудиовизуальную рекламную кампанию фильма",
+    "description": "Семейный отдых в роскошном арендованном особняке идет наперекосяк, когда кибератака отключает все мобильные устройства и на пороге появляются два незнакомца.",
+    "poster": "posters/poster-1798024633141-my01fy2k.jpg",
+    "link": "https://www.kinopoisk.ru/film/4511543/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwlpx54",
+      "cmxzynexn"
+    ],
+    "added_at": 1798024637120
+  },
+  {
     "id": 1798024137168,
     "title": "Придурки из Хаззарда",
     "type": "movie",
