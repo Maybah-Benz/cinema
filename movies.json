@@ -1,5 +1,40 @@
 [
   {
+    "id": 1798047358534,
+    "title": "Я иду искать 2",
+    "type": "movie",
+    "year": 2026,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "ужасы",
+      "комедия"
+    ],
+    "rating": 6.5,
+    "country": "США",
+    "director": "Мэтт Беттинелли-Олпин, Тайлер Джиллетт",
+    "cast": "Самара Уивинг, Кэтрин Ньютон, Сара Мишель Геллар, Шон Хэтоси, Элайджа Вуд, Нестор Карбонелл, Майя Джей Бастидас, Хуан Пабло Ромеро",
+    "budget": "$14 млн",
+    "box_office": "$42,9 млн",
+    "awards": null,
+    "description": "Пережив нападение со стороны проклятой семьи мужа, Грейс попадает на новый уровень опасной игры. Грейс узнаёт, что теперь опасность грозит её младшей сестре Фейт. Вместе сёстры противостоят 4-ём могущественным семьям, которые пытаются убить их, чтобы сохранить свои власть и богатства.",
+    "poster": "posters/poster-1798047358534-my0ez15g.jpg",
+    "link": "https://www.kinopoisk.ru/film/6747282/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwidq8r",
+      "cmxwm3cpi",
+      "cmxxnby08",
+      "cmxxtgxqe"
+    ],
+    "added_at": 1798047361427
+  },
+  {
     "id": 1798047300116,
     "title": "Я иду искать",
     "type": "movie",
