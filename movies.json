@@ -1,5 +1,39 @@
 [
   {
+    "id": 1798018129989,
+    "title": "Дорогуша",
+    "type": "series",
+    "year": 2024,
+    "year_end": null,
+    "year_ongoing": true,
+    "seasons": "2 сезона",
+    "episodes": "12 серий",
+    "genres": [
+      "комедия",
+      "драма"
+    ],
+    "rating": 7.4,
+    "country": "Великобритания",
+    "director": "Kirstie Swain",
+    "cast": "Элла Пернелл, Джон Пойнтинг, Кэлам Линч, Джереми Свифт, Леа Харви, Николь Лекки, Дастин Демри-Бёрнс, Tamsin Greig",
+    "budget": null,
+    "box_office": null,
+    "awards": "Премия BAFTA TV: Лучшие титры и графическое оформление; Международная телевизионная награда: Вторая индустриальная победа проекта на профильных телевизионных смотрах",
+    "description": "Рианнон Льюис не производит особого впечатления — люди на улице проходят мимо неё , не обращая внимания. Однако всё меняется, когда она оказывается на грани и теряет контроль. Жизнь Рианнон превращается в нечто иное, но сможет ли она сохранить свой убийственный секрет?",
+    "poster": "posters/poster-1798018129989-mxzxkl5t.jpg",
+    "link": "https://www.kinopoisk.ru/series/6303281/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "crime",
+      "cmxxmryqf",
+      "cmxxnby08"
+    ],
+    "added_at": 1798018137760
+  },
+  {
     "id": 1798016598237,
     "title": "Локи",
     "type": "series",
