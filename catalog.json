@@ -366,5 +366,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1798028339158.png",
     "tint": true
+  },
+  {
+    "id": "cmy08zqpc",
+    "name": "Про Гениев",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1798037310956.png",
+    "tint": true
   }
 ]
