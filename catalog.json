@@ -152,6 +152,14 @@
     "tint": true
   },
   {
+    "id": "cmy0d62v4",
+    "name": "Про Мистику",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1798044325380.png",
+    "tint": true
+  },
+  {
     "id": "cmxwidq8r",
     "name": "Про Выживание",
     "kind": "collection",
@@ -381,14 +389,6 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1798028339158.png",
-    "tint": true
-  },
-  {
-    "id": "cmy0d62v4",
-    "name": "Про Мистику",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/icon-1798044325380.png",
     "tint": true
   }
 ]
