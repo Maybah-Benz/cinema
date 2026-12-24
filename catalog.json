@@ -40,6 +40,14 @@
     "tint": true
   },
   {
+    "id": "war",
+    "name": "Про Войну",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797810032593.png",
+    "tint": true
+  },
+  {
     "id": "ufo",
     "name": "Про НЛО",
     "kind": "collection",
@@ -101,14 +109,6 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1797810407330.png",
-    "tint": true
-  },
-  {
-    "id": "war",
-    "name": "Про Войну",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/icon-1797810032593.png",
     "tint": true
   },
   {
