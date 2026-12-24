@@ -152,6 +152,14 @@
     "tint": true
   },
   {
+    "id": "space",
+    "name": "Про Космос",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797810407330.png",
+    "tint": true
+  },
+  {
     "id": "sport",
     "name": "Про Спорт",
     "kind": "collection",
@@ -213,14 +221,6 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1797810607322.png",
-    "tint": true
-  },
-  {
-    "id": "space",
-    "name": "Про Космос",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/icon-1797810407330.png",
     "tint": true
   },
   {
