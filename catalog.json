@@ -96,6 +96,14 @@
     "tint": true
   },
   {
+    "id": "cmxwm5zh6",
+    "name": "Про Монстров",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797817602216.png",
+    "tint": true
+  },
+  {
     "id": "cmxwlw6cj",
     "name": "Мифы и Легенды",
     "kind": "collection",
@@ -245,14 +253,6 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1797817451067.png",
-    "tint": true
-  },
-  {
-    "id": "cmxwm5zh6",
-    "name": "Про Монстров",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/icon-1797817602216.png",
     "tint": true
   },
   {
