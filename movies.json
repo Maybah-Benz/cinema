@@ -5640,7 +5640,7 @@
       "детектив"
     ],
     "rating": 8.8,
-    "poster": "posters/poster-1797677351651-my1tkpd4.jpg",
+    "poster": "posters/poster-1797677351651-my283w2h.jpg",
     "link": "https://www.kinopoisk.ru/film/6782779/?socialAlias=MTcwODU0NjEx",
     "is_best_of_year": false,
     "year_end": null,
@@ -5660,7 +5660,10 @@
     "collections": [
       "cmxwirx37",
       "cmxwlklf5"
-    ]
+    ],
+    "backdrop": "posters/poster-1797677351651-bg-my283xn7.jpg",
+    "duration": "2 ч 8 мин",
+    "oscar_best_animated": false
   },
   {
     "id": 1797677197809,
