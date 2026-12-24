@@ -224,6 +224,14 @@
     "tint": true
   },
   {
+    "id": "cmxwmc8f8",
+    "name": "Про Супергероев",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797817865727.png",
+    "tint": true
+  },
+  {
     "id": "cowboys",
     "name": "Про Ковбоев",
     "kind": "collection",
@@ -317,14 +325,6 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1797817147476.png",
-    "tint": true
-  },
-  {
-    "id": "cmxwmc8f8",
-    "name": "Про Супергероев",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/icon-1797817865727.png",
     "tint": true
   },
   {
