@@ -136,6 +136,14 @@
     "tint": true
   },
   {
+    "id": "sport",
+    "name": "Про Спорт",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/sport.png",
+    "tint": true
+  },
+  {
     "id": "cmxwmmlpw",
     "name": "Другие Миры и Измерения",
     "kind": "collection",
@@ -205,14 +213,6 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1797810286473.png",
-    "tint": true
-  },
-  {
-    "id": "sport",
-    "name": "Про Спорт",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/sport.png",
     "tint": true
   },
   {
