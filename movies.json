@@ -789,7 +789,7 @@
     "box_office": "$1,15 млрд",
     "awards": "Премия «ГОЛЛИВУДСКАЯ МУЗЫКА В СМИ» (HMMA): Лучшая оригинальная песня в анимационном фильме «I Knew It, I Knew You» (Тейлор Свифт и Джек Антонофф); Премия Общества кинокритиков Лас-Вегаса: Лучшая песня «I Knew It, I Knew You» (Тейлор Свифт и Джек Антонофф); Премия Общества кинокритиков Финикса: Лучшая оригинальная песня «I Knew It, I Knew You» (Тейлор Свифт и Джек Антонофф). (Основные церемонии киносезона 2026–2027, включая «Золотой глобус», «Выбор критиков» и «Оскар», на конец декабря 2026 года еще не прошли — мультфильм представлен в числе номинантов и шорт-листов)",
     "description": "Жизнь игрушек Бонни меняется с появлением Лилипада - умного планшета, который становится новой любимицей девочки и постепенно отвлекает её от привычных игр. Джесси и остальные игрушки оказываются перед необычным противником, способным конкурировать с ними за внимание ребёнка. Когда ситуация осложняется исчезновением Джесси и Булзая, - Вуди и Базз вновь объединяются, чтобы спасти друзей и вернуть Бонни радость настоящих игр. Впереди их ждёт новое приключение, в котором столкнутся мир традиционных игрушек и современные технологии.",
-    "poster": "posters/poster-1798060713765-my0mxaxr.jpg",
+    "poster": "posters/poster-1798060713765-my1npveq.jpg",
     "link": "https://www.kinopoisk.ru/film/5424947/?utm_referrer=www.google.com&socialAlias=MTcwODU0NjEx",
     "is_best_of_year": false,
     "best_year": null,
@@ -798,7 +798,10 @@
     "collections": [
       "cmxwlwuc7"
     ],
-    "added_at": 1798060717148
+    "added_at": 1798060717148,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/qjTqY5coNiz6sVtPng40IzltsoN.jpg",
+    "duration": "1 ч 42 мин",
+    "oscar_best_animated": false
   },
   {
     "id": 1798056167049,
@@ -3713,13 +3716,10 @@
       "cmxwgzhfy"
     ],
     "collections": [
-      "cmxwm5zh6",
-      "cmxwlwuc7"
+      "cmxwlwuc7",
+      "cmxwm5zh6"
     ],
-    "added_at": 1797832141160,
-    "backdrop": "https://image.tmdb.org/t/p/w1280/ctiw6FZK4N36LmkjSklWEbuvlq9.jpg",
-    "duration": "3 ч 21 мин",
-    "oscar_best_animated": false
+    "added_at": 1797832141160
   },
   {
     "id": 1797831869924,
@@ -3752,13 +3752,10 @@
       "lotr"
     ],
     "collections": [
-      "cmxwm5zh6",
-      "cmxwlwuc7"
+      "cmxwlwuc7",
+      "cmxwm5zh6"
     ],
-    "added_at": 1797831869926,
-    "backdrop": "https://image.tmdb.org/t/p/w1280/6G73mNyooWAEQTpckPSnFxFoNmc.jpg",
-    "duration": "2 ч 59 мин",
-    "oscar_best_animated": false
+    "added_at": 1797831869926
   },
   {
     "id": 1797831755332,
@@ -3791,13 +3788,10 @@
       "lotr"
     ],
     "collections": [
-      "cmxwm5zh6",
-      "cmxwlwuc7"
+      "cmxwlwuc7",
+      "cmxwm5zh6"
     ],
-    "added_at": 1797831755334,
-    "backdrop": "https://image.tmdb.org/t/p/w1280/z51Wzj94hvAIsWfknifKTqKJRwp.jpg",
-    "duration": "2 ч 59 мин",
-    "oscar_best_animated": false
+    "added_at": 1797831755334
   },
   {
     "id": 1797831429186,
