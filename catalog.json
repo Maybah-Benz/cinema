@@ -184,6 +184,14 @@
     "tint": true
   },
   {
+    "id": "cmxwlwuc7",
+    "name": "Про Приключения",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797817147476.png",
+    "tint": true
+  },
+  {
     "id": "cmxwidq8r",
     "name": "Про Выживание",
     "kind": "collection",
@@ -325,14 +333,6 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1797815779051.png",
-    "tint": true
-  },
-  {
-    "id": "cmxwlwuc7",
-    "name": "Про Приключения",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/icon-1797817147476.png",
     "tint": true
   },
   {
