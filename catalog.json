@@ -152,6 +152,14 @@
     "tint": true
   },
   {
+    "id": "cmxzyh8w9",
+    "name": "Про Вирус",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1798019640411.png",
+    "tint": true
+  },
+  {
     "id": "space",
     "name": "Про Космос",
     "kind": "collection",
@@ -381,14 +389,6 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1797879997385.png",
-    "tint": true
-  },
-  {
-    "id": "cmxzyh8w9",
-    "name": "Про Вирус",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/icon-1798019640411.png",
     "tint": true
   }
 ]
