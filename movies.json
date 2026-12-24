@@ -1,5 +1,42 @@
 [
   {
+    "id": 1798109414045,
+    "title": "Хищные земли",
+    "type": "movie",
+    "year": 2024,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "боевик",
+      "фантастика",
+      "триллер"
+    ],
+    "rating": 5.8,
+    "country": "США",
+    "director": "Джордж Нолфи",
+    "cast": "Энтони Маки, Морена Баккарин, Мэдди Хассон, Дэнни Бойд мл., Rachel Nicks, Шона Эрп, Тайлер Грэй, Drexel Malkoff",
+    "budget": "$18 млн",
+    "box_office": "$3,3 млн",
+    "awards": null,
+    "description": "Мир изменился. Он стал пустым и тихим. Остатки человечества вынуждены жить высоко в горах, а всё остальное пространство уже захвачено неизвестными смертоносными существами. Люди научились жить в этом кошмаре. Но однажды горстке смельчаков придётся спуститься вниз и столкнуться с монстрами, которые уничтожили почти всё живое на планете.",
+    "poster": "posters/poster-1798109414045-my1fx3sg.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/kFuRs6RW2wxCg4ilYUIyEpPQA1Y.jpg",
+    "duration": "1 ч 30 мин",
+    "link": "https://www.kinopoisk.ru/film/5212143/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [],
+    "collections": [
+      "cmxwidq8r",
+      "cmxwlpx54",
+      "cmxwm5zh6"
+    ],
+    "added_at": 1798109416805
+  },
+  {
     "id": 1798109122500,
     "title": "Годзилла: Минус один",
     "type": "movie",
