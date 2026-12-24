@@ -240,8 +240,8 @@
         display: flex;
         flex-direction: column;
         position: absolute;
-        top: -8px;
-        left: -8px;
+        top: -6px;
+        left: 0;
         width: 420px;
         background: var(--surface);
         border: 1px solid var(--accent);
@@ -253,7 +253,7 @@
       .grid .card:last-child.is-expanded .card-expand-box,
       .row-scroll .card:last-child.is-expanded .card-expand-box {
         left: auto;
-        right: -8px;
+        right: 0;
       }
       .card.is-expanded .poster-wrap { aspect-ratio: 16 / 9; border-color: transparent; }
       .card.is-expanded .poster-wrap > img,
@@ -814,12 +814,17 @@
       display: none;
     }
 
-    /* Мобильная версия книжной карточки: одно окно с затемнённым постером на фоне */
+     /* Мобильная версия книжной карточки: одно окно с затемнённым постером на фоне */
     @media (max-width: 768px) {
+      #item-modal {
+        z-index: 1010;
+        padding-top: calc(14px + env(safe-area-inset-top, 0px));
+        padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      }
       .book-modal {
         grid-template-columns: 1fr;
         height: auto;
-        max-height: 90vh;
+        max-height: calc(100vh - 28px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
         background: #0f1014;
       }
       .book-right {
@@ -2933,6 +2938,7 @@ else bestYear = CURRENT_YEAR;
 const base = existing ? existing : new Object();
 const itemId = existing ? existing.id : Date.now();
 let posterVal = document.getElementById('f-poster').value.trim() || null;
+let backdropVal = document.getElementById('f-backdrop').value.trim() || null;
 
 saving = true;
 const btn = document.getElementById('save-btn');
@@ -2946,6 +2952,21 @@ posterVal = await uploadPosterFromUrl(posterVal, itemId);
 } catch (err) {
 const keepOriginal = confirm('Не удалось скачать постер в репозиторий (' + err.message + ').\n\nСохранить карточку со внешней ссылкой?');
 if (!keepOriginal) {
+saving = false;
+btn.disabled = false;
+btn.textContent = origBtnText;
+return;
+}
+}
+}
+
+if (backdropVal && /^https?:\/\//i.test(backdropVal)) {
+btn.textContent = 'Сохраняю широкий фон в GitHub...';
+try {
+backdropVal = await uploadPosterFromUrl(backdropVal, itemId + '-bg');
+} catch (err) {
+const keepBg = confirm('Не удалось скачать широкий фон в репозиторий (' + err.message + ').\n\nСохранить карточку со внешней ссылкой на фон?');
+if (!keepBg) {
 saving = false;
 btn.disabled = false;
 btn.textContent = origBtnText;
@@ -2974,7 +2995,7 @@ box_office: document.getElementById('f-box-office').value.trim() || null,
 awards: document.getElementById('f-awards').value.trim() || null,
 description: document.getElementById('f-description').value.trim() || null,
 poster: posterVal,
-backdrop: document.getElementById('f-backdrop').value.trim() || null,
+backdrop: backdropVal,
 duration: document.getElementById('f-duration').value.trim() || null,
 link: document.getElementById('f-link').value.trim() || null,
 is_best_of_year: best,
