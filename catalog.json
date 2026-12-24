@@ -48,6 +48,14 @@
     "tint": true
   },
   {
+    "id": "police",
+    "name": "Про Полицейских",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797810209252.png",
+    "tint": true
+  },
+  {
     "id": "ufo",
     "name": "Про НЛО",
     "kind": "collection",
@@ -117,14 +125,6 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1797810362712.png",
-    "tint": true
-  },
-  {
-    "id": "police",
-    "name": "Про Полицейских",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/icon-1797810209252.png",
     "tint": true
   },
   {
