@@ -1,5 +1,42 @@
 [
   {
+    "id": 1798109679938,
+    "title": "Агент Картер",
+    "type": "series",
+    "year": 2015,
+    "year_end": 2016,
+    "year_ongoing": false,
+    "seasons": "2 сезона",
+    "episodes": "18 серий",
+    "genres": [
+      "драма",
+      "нф и фэнтези"
+    ],
+    "rating": 7.6,
+    "country": "США",
+    "director": "Стивен МакФили, Кристофер Маркус",
+    "cast": "Хейли Этвелл, Джеймс Д'Арси, Энвер Гёкай, Чад Майкл Мюррей, Бриджет Риган, Уайнн Эверетт, Лесли Бун, Карри Грэм",
+    "budget": null,
+    "box_office": null,
+    "awards": null,
+    "description": "В 1946 году мир нанес Пегги серьезный удар, когда она оказывается в неудобном для нее положении с возвращением домой мужчин со сражений за границей. Работая на секретную организацию СНР (Стратегический Научный Резерв), Пегги должна найти баланс между административной работой и секретными миссиями для Говарда Старка, одновременно пытаясь жить нормальной жизнью одинокой женщины в Америке после утраты любви всей ее жизни — Стива Роджерса.",
+    "poster": "posters/poster-1798109679938-my1g2szm.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/MaQ7hbNsiJ30p14UgRdEnXDGMH.jpg",
+    "duration": null,
+    "link": "https://www.kinopoisk.ru/series/820722/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "franchises": [
+      "marvel"
+    ],
+    "collections": [
+      "police",
+      "cmxwlwuc7"
+    ],
+    "added_at": 1798109682345
+  },
+  {
     "id": 1798109414045,
     "title": "Хищные земли",
     "type": "movie",
