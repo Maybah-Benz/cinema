@@ -4252,7 +4252,7 @@
       "история"
     ],
     "rating": 9.4,
-    "poster": "posters/poster-1797714979904-mxyx9dvg.webp",
+    "poster": "posters/poster-1797714979904-my27n7l3.jpg",
     "link": "https://www.kinopoisk.ru/film/371/?socialAlias=MTcwODU0NjEx",
     "is_best_of_year": false,
     "year_end": null,
@@ -4272,7 +4272,10 @@
     "collections": [
       "war",
       "cmxwlwuc7"
-    ]
+    ],
+    "backdrop": "posters/poster-1797714979904-bg-my27n986.jpg",
+    "duration": "2 ч 49 мин",
+    "oscar_best_animated": false
   },
   {
     "id": 1797714629231,
