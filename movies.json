@@ -5397,7 +5397,7 @@
       "фантастика"
     ],
     "rating": 9.5,
-    "poster": "posters/poster-1797692134081-my1tjyj9.jpg",
+    "poster": "https://image.tmdb.org/t/p/w500/vReLRjDV9XPhiOSEW7QWow4DXwf.jpg",
     "link": "https://www.kinopoisk.ru/film/258687/?socialAlias=MTcwODU0NjEx",
     "is_best_of_year": false,
     "year_end": null,
@@ -5418,7 +5418,10 @@
       "space",
       "cmxwlwuc7",
       "cmxxlj4tn"
-    ]
+    ],
+    "backdrop": "posters/poster-1797692134081-bg-my27m5nk.jpg",
+    "duration": "2 ч 49 мин",
+    "oscar_best_animated": false
   },
   {
     "id": 1797691987843,
