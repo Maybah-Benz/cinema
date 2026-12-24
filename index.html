@@ -4020,12 +4020,7 @@ await deletePosterFile(oldPoster, updated);
 
     scroller.addEventListener('wheel', (e) => {
       if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-      const maxScroll = scroller.scrollWidth - scroller.clientWidth;
-      if (maxScroll <= 0) return;
-      const goingRight = e.deltaY > 0;
-      const atStart = scroller.scrollLeft <= 1;
-      const atEnd = scroller.scrollLeft >= maxScroll - 1;
-      if ((goingRight && atEnd) || (!goingRight && atStart)) return;
+      if (scroller.scrollWidth <= scroller.clientWidth) return;
       e.preventDefault();
       scroller.querySelectorAll('.card.is-expanded').forEach(el => el.classList.remove('is-expanded'));
       scroller.scrollBy({ left: e.deltaY * 1.6, behavior: 'smooth' });
