@@ -653,6 +653,136 @@
         border-color: rgba(255, 255, 255, 0.15);
       }
     }
+
+    /* ---------- ГЛАВНАЯ: HERO «ТОП ГОДА» ---------- */
+    .hero { display: none; position: relative; overflow: hidden; background: #0f1014; border-bottom: 1px solid var(--border); color: #fff; }
+    .hero.show { display: block; }
+    .hero-track { display: grid; }
+    .hero-slide {
+      grid-area: 1 / 1; position: relative; min-height: 580px; display: flex; align-items: flex-end;
+      opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0.6s;
+    }
+    .hero-slide.active { opacity: 1; visibility: visible; z-index: 1; }
+    .hero-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-size: cover; background-position: center; background-color: #1b1d26; }
+    .hero-bg.blur { filter: blur(32px) brightness(0.55) saturate(1.2); transform: scale(1.25); }
+    .hero-bg.sharp { background-position: center 22%; }
+    .hero-poster {
+      position: absolute; top: 36px; height: calc(100% - 120px); aspect-ratio: 2 / 3;
+      right: max(24px, calc((100% - 1400px) / 2 + 24px));
+    }
+    .hero-poster img {
+      width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hero-shade {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        linear-gradient(90deg, rgba(15, 16, 20, 0.96) 0%, rgba(15, 16, 20, 0.78) 32%, rgba(15, 16, 20, 0.15) 62%, rgba(15, 16, 20, 0) 100%),
+        linear-gradient(0deg, #0f1014 0%, rgba(15, 16, 20, 0) 30%);
+    }
+    .hero-inner { position: relative; z-index: 2; width: 100%; max-width: 1400px; margin: 0 auto; padding: 120px 24px 96px; }
+    .hero-info { max-width: min(560px, 55%); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .hero-badge { background: var(--accent); color: #fff; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.5px; text-transform: uppercase; padding: 5px 12px; border-radius: 8px; }
+    .hero-title { font-size: clamp(2rem, 4.4vw, 3.6rem); font-weight: 800; line-height: 1.05; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6); }
+    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 0.95rem; color: rgba(255, 255, 255, 0.88); }
+    .hero-rating {
+      font-weight: 800; padding: 4px 10px; border-radius: 8px; background: rgba(15, 16, 20, 0.85);
+      border: 1px solid rgba(245, 197, 24, 0.3); color: var(--gold);
+    }
+    .hero-rating.gold-rating { background: linear-gradient(135deg, #fff1a8 0%, #f5c518 50%, #c89600 100%); color: #14120a; border-color: #fff3b0; }
+    .hero-meta-text { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+    .hero-meta-item + .hero-meta-item::before { content: "\2022"; margin-right: 12px; opacity: 0.5; }
+    .hero-desc {
+      font-size: 1rem; line-height: 1.5; color: rgba(255, 255, 255, 0.82);
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .hero-btn { padding: 14px 30px; font-size: 1rem; border-radius: 12px; margin-top: 4px; }
+    .hero-controls { position: absolute; left: 0; right: 0; bottom: 22px; z-index: 3; display: flex; justify-content: center; pointer-events: none; }
+    .hero-controls-box {
+      pointer-events: auto; display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 12px;
+      background: rgba(15, 16, 20, 0.62); border: 1px solid rgba(255, 255, 255, 0.14);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    .hero-arrow { background: none; border: none; color: #fff; cursor: pointer; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; }
+    .hero-arrow:hover { background: rgba(255, 255, 255, 0.14); }
+    .hero-arrow svg { width: 18px; height: 18px; }
+    .hero-count { font-weight: 800; color: #fff; font-size: 0.95rem; white-space: nowrap; }
+    .hero-count small { color: rgba(255, 255, 255, 0.55); font-weight: 600; font-size: 0.8rem; }
+    .hero-dots { display: flex; gap: 5px; align-items: center; }
+    .hero-dot { width: 22px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.28); border: none; cursor: pointer; padding: 0; }
+    .hero-dot.on { background: var(--accent); }
+
+    /* ---------- ГЛАВНАЯ: ГОРИЗОНТАЛЬНЫЕ КАРУСЕЛИ ---------- */
+    .home-row { margin: 8px 0 30px; }
+    .row-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .row-title { font-size: 1.5rem; font-weight: 800; }
+    .row-all {
+      background: transparent; color: var(--accent); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 14px; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
+    }
+    .row-all:hover { border-color: var(--accent); background: rgba(255, 85, 0, 0.1); }
+    .row-all svg { width: 14px; height: 14px; }
+    .row-wrap { position: relative; }
+    .row-scroll {
+      display: flex; gap: 16px; overflow-x: auto; padding: 8px 2px 14px;
+      scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .row-scroll::-webkit-scrollbar { display: none; }
+    .row-scroll .card { flex: 0 0 200px; scroll-snap-align: start; }
+    .row-arrow {
+      position: absolute; top: 42%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%;
+      background: rgba(15, 16, 20, 0.88); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; padding: 0;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; transition: 0.2s; z-index: 3;
+    }
+    .row-arrow.left { left: -10px; }
+    .row-arrow.right { right: -10px; }
+    .row-arrow svg { width: 20px; height: 20px; }
+    .row-wrap:hover .row-arrow { opacity: 1; }
+    .row-arrow:hover { background: var(--accent); border-color: var(--accent); }
+    @media (hover: none) { .row-arrow { display: none; } }
+
+    /* ---------- НИЖНЯЯ ПАНЕЛЬ (мобильная версия) ---------- */
+    .tabbar {
+      display: none; position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 60;
+      background: var(--header-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 26px; padding: 6px; gap: 2px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+    .tab {
+      flex: 1; min-width: 0; background: none; border: none; color: var(--muted); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 2px; border-radius: 20px;
+      font-size: 0.68rem; font-weight: 600; transition: 0.2s;
+    }
+    .tab svg { width: 24px; height: 24px; }
+    .tab.on { color: var(--accent); background: rgba(255, 85, 0, 0.14); }
+
+    @media (max-width: 768px) {
+      .hero-slide { display: block; min-height: 0; }
+      .hero-bg { bottom: auto; height: 470px; }
+      .hero-poster { top: 20px; right: auto; left: 50%; transform: translateX(-50%); height: 330px; }
+      .hero-shade { bottom: auto; height: 470px; background: linear-gradient(0deg, #0f1014 0%, rgba(15, 16, 20, 0.55) 40%, rgba(15, 16, 20, 0.1) 100%); }
+      .hero-inner { padding: 340px 16px 78px; }
+      .hero-info { max-width: 100%; }
+      .hero-title { font-size: 2rem; }
+      .hero-controls { bottom: 16px; }
+      .hero-arrow { display: none; }
+      .hero-dot { width: 14px; }
+    }
+    @media (max-width: 960px) {
+      .nav { display: none !important; }
+      .desk-only { display: none !important; }
+      #quick-filter-btn { display: none; }
+      .quick-bar { display: none; }
+      .quick-bar.has-crumb { display: flex; }
+      .tabbar { display: flex; }
+      body { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+    }
+    @media (max-width: 600px) {
+      .row-scroll .card { flex-basis: 150px; }
+      .row-scroll { gap: 12px; }
+      .row-title { font-size: 1.25rem; }
+    }
   </style>
 </head>
 <body>
@@ -689,24 +819,20 @@
       <button class="nav-btn active" data-view="home" onclick="setView('home')">Главная</button>
       <button class="nav-btn" data-view="movies" onclick="setView('movies')">Фильмы</button>
       <button class="nav-btn" data-view="series" onclick="setView('series')">Сериалы</button>
+      <button class="nav-btn" data-view="cartoons" onclick="setView('cartoons')">Мультфильмы</button>
       <button class="nav-btn" data-view="anime" onclick="setView('anime')">Аниме</button>
-      <button class="nav-btn" data-view="best" onclick="setView('best')">Лучшее за год</button>
       <button class="nav-btn" data-view="catalog" id="nav-catalog" onclick="openCatalog()">Каталог</button>
-      <button class="nav-btn nav-add" onclick="closeMenu(); openModal()">+ Добавить фильм</button>
     </nav>
 
     <div class="header-icons">
       <button class="icon-btn admin-only" onclick="openModal()" title="Добавить фильм или сериал" aria-label="Добавить">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="4" x2="12" y2="20"/><line x1="4" y1="12" x2="20" y2="12"/></svg>
       </button>
-      <button class="icon-btn" onclick="toggleSearch()" title="Поиск" aria-label="Поиск">
+      <button class="icon-btn desk-only" onclick="toggleSearch()" title="Поиск" aria-label="Поиск">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>
       </button>
-      <button class="icon-btn" onclick="openSettings()" title="Настройки" aria-label="Настройки">
+      <button class="icon-btn desk-only" onclick="openSettings()" title="Настройки" aria-label="Настройки">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>      </button>
-      <button class="icon-btn burger" onclick="toggleMenu()" title="Меню" aria-label="Меню">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-      </button>
     </div>
 
     <!-- Панель фильтров «Каталог» -->
@@ -732,7 +858,7 @@
           <button type="button" class="chip" data-origin="asian" onclick="setOrigin('asian')">Азиатские</button>
         </div>
       </div>
-      <div class="panel-block">
+      <div class="panel-block" id="sort-block">
         <h3>Сортировка</h3>
         <select id="sort-by" onchange="onSortChange()">
           <option value="rating-desc">По рейтингу (сначала высокие)</option>
@@ -768,18 +894,50 @@
 <div class="blur-overlay" id="blur-overlay" onclick="dismissSearchBlur()"></div>
 <div class="blur-overlay" id="catalog-overlay" onclick="closePanel()"></div>
 <div class="blur-overlay" id="menu-overlay" onclick="closeMenu()"></div>
+<!-- Главная: баннер «Топ года» -->
+<section class="hero" id="hero" aria-label="Топ года">
+  <div class="hero-track" id="hero-track"></div>
+  <div class="hero-controls" id="hero-controls"></div>
+</section>
+
 <div class="container">
     <div class="quick-bar" id="quick-bar">
     <div class="crumb" id="crumb">
-      <button type="button" class="btn-secondary crumb-back" onclick="openCatalog()">← Каталог</button>
+      <button type="button" class="btn-secondary crumb-back" id="crumb-catalog" onclick="openCatalog()">← Каталог</button>
+      <button type="button" class="btn-secondary crumb-back" id="crumb-home" onclick="setView('home')" style="display:none;">← Главная</button>
     </div>
     <button class="icon-btn" id="quick-filter-btn" onclick="toggleQuickFilter()" title="Фильтры раздела" aria-label="Фильтры раздела">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><circle cx="15" cy="6" r="2.2" fill="var(--bg)"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="8" cy="12" r="2.2" fill="var(--bg)"/><line x1="3" y1="18" x2="21" y2="18"/><circle cx="16" cy="18" r="2.2" fill="var(--bg)"/></svg>
     </button>
   </div>
+  <div id="home-rows" style="display:none;"></div>
   <div id="grid" class="grid"></div>
   <div id="empty" class="empty" style="display:none;"></div>
 </div>
+
+<!-- Нижняя панель навигации (мобильная версия) -->
+<nav class="tabbar" id="tabbar" aria-label="Навигация">
+  <button type="button" class="tab" data-tab="home" onclick="setView('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5L12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+    <span>Главная</span>
+  </button>
+  <button type="button" class="tab" data-tab="catalog" onclick="openCatalog()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+    <span>Каталог</span>
+  </button>
+  <button type="button" class="tab" data-tab="search" onclick="toggleSearch()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>
+    <span>Поиск</span>
+  </button>
+  <button type="button" class="tab" data-tab="filter" onclick="toggleQuickFilter()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><circle cx="15" cy="6" r="2.2" fill="var(--bg)"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="8" cy="12" r="2.2" fill="var(--bg)"/><line x1="3" y1="18" x2="21" y2="18"/><circle cx="16" cy="18" r="2.2" fill="var(--bg)"/></svg>
+    <span>Фильтры</span>
+  </button>
+  <button type="button" class="tab" data-tab="settings" onclick="openSettings()">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+    <span>Настройки</span>
+  </button>
+</nav>
 
 <!-- Окно настроек -->
 <div class="modal-backdrop" id="settings-modal" onclick="if (event.target === this) closeModalById('settings-modal')">
@@ -955,9 +1113,11 @@
       <input type="text" id="f-budget" placeholder="Бюджет (напр. $165 млн)" />
       <input type="text" id="f-box-office" placeholder="Сборы (напр. $701 млн)" />
     </div>
+    <input type="text" id="f-duration" placeholder="Длительность (напр. 2 ч 2 мин)" />
     <textarea id="f-awards" rows="3" placeholder="Награды: Премия: Награда 1, Награда 2; Другая премия: Награда"></textarea>
     <textarea id="f-description" rows="3" placeholder="Описание фильма или сериала"></textarea>
     <input type="url" id="f-poster" placeholder="Ссылка на постер (необязательно)" />
+    <input type="url" id="f-backdrop" placeholder="Широкий фон для баннера «Топ года» (необязательно)" />
     <input type="url" id="f-link" placeholder="Ссылка на Кинопоиск (необязательно)" />
     <div id="f-cats-wrap" style="display:flex; flex-direction:column; gap:8px;">
       <div class="modal-sub">Франшизы</div>
@@ -1007,7 +1167,7 @@
   let catFile = null;
   let savingCat = false;
 
-  const DEFAULT_SORT = { home: 'added-desc', best: 'rating-desc', catalog: 'rating-desc', category: 'rating-desc', movies: 'rating-desc', series: 'added-desc', anime: 'added-desc' };
+  const DEFAULT_SORT = { home: 'added-desc', fresh: 'added-desc', catalog: 'rating-desc', category: 'rating-desc', movies: 'rating-desc', series: 'added-desc', cartoons: 'added-desc', anime: 'added-desc' };
 
   function makeFilters(sortMode) {
     return { genres: new Array(), yFrom: null, yTo: null, origin: 'all', sort: sortMode };
@@ -1015,7 +1175,8 @@
 
   const viewFilters = {
     home: makeFilters(DEFAULT_SORT.home),
-    best: makeFilters(DEFAULT_SORT.best),
+    fresh: makeFilters(DEFAULT_SORT.fresh),
+    cartoons: makeFilters(DEFAULT_SORT.cartoons),
     catalog: makeFilters(DEFAULT_SORT.catalog),
     category: makeFilters(DEFAULT_SORT.category),
     movies: makeFilters(DEFAULT_SORT.movies),
@@ -1083,6 +1244,7 @@
     closeMenu();
     applyAdminMode();
     document.getElementById('settings-modal').classList.add('open');
+    updateTabBar();
   }
 
   function openAdminModal() {
@@ -1284,6 +1446,7 @@
 
   function syncPanelUI() {
     document.getElementById('sort-by').value = filters.sort;
+    document.getElementById('sort-block').style.display = view === 'home' ? 'none' : '';
     document.querySelectorAll('#origin-chips .chip').forEach(c => c.classList.toggle('on', c.dataset.origin === filters.origin));
     updateFilters();
   }
@@ -1311,12 +1474,14 @@
     panelOpen = true;
     document.getElementById('catalog-panel').classList.add('open');
     document.getElementById('catalog-overlay').classList.add('open');
+    updateTabBar();
   }
 
   function closePanel() {
     panelOpen = false;
     document.getElementById('catalog-panel').classList.remove('open');
     document.getElementById('catalog-overlay').classList.remove('open');
+    updateTabBar();
   }
 
   /* ====================== КАТАЛОГ: франшизы и подборки ====================== */
@@ -1580,10 +1745,11 @@
     if (searchOpen) closeSearch();
     renderCatalogModal();
     document.getElementById('catalog-modal').classList.add('open');
+    updateTabBar();
   }
 
   function updateNavActive() {
-    const key = view === 'category' ? 'catalog' : view;
+    const key = view === 'category' ? 'catalog' : (view === 'fresh' ? 'home' : view);
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === key));
   }
 
@@ -1778,7 +1944,7 @@
   function yearBounds() {
     let mn = CURRENT_YEAR;
     let mx = CURRENT_YEAR;
-    baseScope(view).forEach(i => {
+    baseScope(view, true).forEach(i => {
       const y = Number(i.year);
       if (y) { if (y < mn) mn = y; if (y > mx) mx = y; }
     });
@@ -1832,7 +1998,7 @@
 
   function updateFilters() {
     const gSet = new Set();
-    baseScope(view).forEach(x => {
+    baseScope(view, true).forEach(x => {
       if (Array.isArray(x.genres)) x.genres.forEach(g => gSet.add(g));
     });
     filters.genres = filters.genres.filter(g => gSet.has(g));
@@ -1870,6 +2036,7 @@
     document.getElementById('search-wrap').classList.add('open');
     document.getElementById('blur-overlay').classList.add('open');
     setTimeout(() => document.getElementById('search-input').focus(), 60);
+    updateTabBar();
   }
 
   function closeSearch() {
@@ -1905,11 +2072,12 @@
   }
 
   /* ---------- Отбор карточек ---------- */
-      function baseScope(v) {
-    if (v === 'home') return items.filter(i => Number(i.year) === CURRENT_YEAR);
-    if (v === 'best') return items.filter(i => isTopNow(i) && Number(i.rating) >= 8);
-    if (v === 'movies') return items.filter(i => i.type === 'movie');
-    if (v === 'series') return items.filter(i => i.type === 'series');
+      function baseScope(v, loose) {
+    if (v === 'home') return Array.from(items);
+    if (v === 'fresh') return items.filter(i => Number(i.year) === CURRENT_YEAR);
+    if (v === 'movies') return items.filter(i => i.type === 'movie' && (loose || (!isAnime(i) && !isCartoon(i))));
+    if (v === 'series') return items.filter(i => i.type === 'series' && (loose || (!isAnime(i) && !isCartoon(i))));
+    if (v === 'cartoons') return items.filter(i => isCartoon(i));
     if (v === 'anime') return items.filter(i => isAnime(i));
     if (v === 'category') return items.filter(i => hasCat(i, currentCat));
     return Array.from(items);
@@ -1922,13 +2090,8 @@
       const found = items.filter(i => words.every(w => matchesSearch(i, w)));
       return sortList(found, 'rating-desc');
     }
-    const lo = filters.yFrom === null ? -Infinity : filters.yFrom;
-    const hi = filters.yTo === null ? Infinity : filters.yTo;
-    let list = baseScope(view).filter(i => Number(i.year) >= lo && Number(i.year) <= hi);
-    if (filters.origin !== 'all') list = list.filter(i => originOf(i) === filters.origin);
-    if (filters.genres.length) {
-      list = list.filter(i => Array.isArray(i.genres) && filters.genres.every(g => i.genres.includes(g)));
-    }
+    /* Если выбран жанр в панели фильтров, исключения для аниме и мультфильмов снимаются */
+    const list = applyFilterSet(baseScope(view, filters.genres.length > 0), filters);
     return sortList(list, filters.sort);
   }
   const EDIT_ICON =
@@ -1977,6 +2140,7 @@
     const specs = document.getElementById('book-specs');
     specs.innerHTML = '';
     addBookSpec(specs, 'Год', yearLabel(item));
+    addBookSpec(specs, 'Длительность', item.duration);
     addBookSpec(specs, 'Страна', item.country);
     addBookSpec(specs, 'Жанр', Array.isArray(item.genres) && item.genres.length ? item.genres.join(', ') : '');
     addBookSpec(specs, 'Режиссёр', item.director);
@@ -2108,92 +2272,113 @@
     document.getElementById('item-modal').classList.add('open');
   }
 
-  function render() {
-    const list = getVisibleItems();
-    const q = searchQuery.trim();
-    const crumb = document.getElementById('crumb');
-    if (view === 'category' && !q) {
-      crumb.style.display = 'flex';
-    } else {
-      crumb.style.display = 'none';
+  function ratingHue(item) {
+    const score = Math.max(1, Math.min(10, Number(item.rating)));
+    return Math.round(((score - 1) / 9) * 120);
+  }
+
+  function buildCard(item) {
+    const isOscar = Boolean(item.oscar_best_picture);
+    const c = document.createElement('div');
+    c.className = 'card' + (isOscar ? ' oscar-winner' : '');
+    const w = document.createElement('div'); w.className = 'poster-wrap';
+
+    const score = Math.max(1, Math.min(10, Number(item.rating)));
+    const hue = ratingHue(item);
+    const rt = document.createElement('div');
+    rt.className = 'badge-rating' + (isOscar ? ' gold-rating' : '');
+    if (!isOscar) {
+      rt.style.color = 'hsl(' + hue + ', 90%, 60%)';
+      rt.style.borderColor = 'hsla(' + hue + ', 90%, 55%, 0.45)';
     }
+    rt.textContent = '★ ' + score.toFixed(1);
+    w.appendChild(rt);
+
+    if (isTopNow(item)) {
+      const bs = document.createElement('div'); bs.className = 'badge-best'; bs.textContent = 'Топ года'; w.appendChild(bs);
+    }
+
+    if (item.poster) {
+      const im = document.createElement('img'); im.src = item.poster; im.alt = item.title;
+      im.onerror = () => { const fb = document.createElement('div'); fb.className = 'no-poster'; fb.textContent = item.title; im.replaceWith(fb); };
+      w.appendChild(im);
+    } else {
+      const np = document.createElement('div'); np.className = 'no-poster'; np.textContent = item.title; w.appendChild(np);
+    }
+
+    const bd = document.createElement('div'); bd.className = 'card-body';
+    const tt = document.createElement('div'); tt.className = 'card-title'; tt.textContent = item.title; bd.appendChild(tt);
+    const mt = document.createElement('div'); mt.className = 'card-meta';
+    const sTxt = item.type === 'series' ? seasonsText(item) : '';
+    mt.textContent = (item.type === 'movie' ? 'Фильм' : 'Сериал') + ' • ' + yearLabel(item) + (sTxt ? ' • ' + sTxt : '');
+    bd.appendChild(mt);
+
+    const gd = document.createElement('div'); gd.className = 'genres';
+    if (item.genres) item.genres.forEach(g => { const tg = document.createElement('span'); tg.className = 'genre-tag'; tg.textContent = g; gd.appendChild(tg); });
+    bd.appendChild(gd);
+
+    if (isOscar) {
+      const osLbl = document.createElement('div');
+      osLbl.className = 'oscar-label';
+      osLbl.textContent = 'Лучший Фильм Года';
+      bd.appendChild(osLbl);
+    }
+
+    c.style.cursor = 'pointer';
+    c.onclick = (e) => {
+      if (e.target.closest('button')) return;
+      openItem(item);
+    };
+
+    const ac = document.createElement('div'); ac.className = 'card-actions';
+    const eb = document.createElement('button'); eb.className = 'btn-edit'; eb.innerHTML = EDIT_ICON; eb.title = 'Редактировать'; eb.onclick = () => editItem(item.id);
+    const db = document.createElement('button'); db.className = 'btn-del'; db.textContent = 'Удалить'; db.onclick = () => deleteItem(item.id);
+    ac.appendChild(eb); ac.appendChild(db); bd.appendChild(ac);
+    c.appendChild(w); c.appendChild(bd);
+    return c;
+  }
+
+  function render() {
+    const q = searchQuery.trim();
+    const homeMode = view === 'home' && !q;
+    const showCat = view === 'category' && !q;
+    const showFresh = view === 'fresh' && !q;
+    const crumb = document.getElementById('crumb');
+    crumb.style.display = (showCat || showFresh) ? 'flex' : 'none';
+    document.getElementById('crumb-catalog').style.display = showCat ? '' : 'none';
+    document.getElementById('crumb-home').style.display = showFresh ? '' : 'none';
+    document.getElementById('quick-bar').classList.toggle('has-crumb', showCat || showFresh);
+    updateTabBar();
+
+    if (homeMode) {
+      document.getElementById('search-count').textContent = '';
+      renderHome();
+      return;
+    }
+    stopHero();
+    document.getElementById('hero').classList.remove('show');
+    document.getElementById('home-rows').style.display = 'none';
+
+    const list = getVisibleItems();
     document.getElementById('panel-count').textContent = 'Найдено: ' + list.length;
     document.getElementById('search-count').textContent = q ? ('Найдено: ' + list.length) : '';
 
     const grid = document.getElementById('grid');
     const empty = document.getElementById('empty');
+    grid.style.display = '';
     grid.innerHTML = '';
     if (!list.length) {
       let text = 'Ничего не найдено. Измените фильтры.';
       if (q) text = 'По запросу «' + q + '» ничего не найдено.';
-      else if (view === 'home') text = 'Новинок этого года пока нет.';
       else if (view === 'category' && !baseScope('category').length) text = 'В этой подборке пока ничего нет.';
+      else if (view === 'fresh' && !baseScope('fresh').length) text = 'Новинок этого года пока нет.';
       else if (!items.length) text = 'Каталог пуст.';
       empty.textContent = text;
       empty.style.display = 'block';
       return;
     }
     empty.style.display = 'none';
-
-    list.forEach(item => {
-      const isOscar = Boolean(item.oscar_best_picture);
-      const c = document.createElement('div');
-      c.className = 'card' + (isOscar ? ' oscar-winner' : '');
-      const w = document.createElement('div'); w.className = 'poster-wrap';
-
-      const score = Math.max(1, Math.min(10, Number(item.rating)));
-      const hue = Math.round(((score - 1) / 9) * 120);
-      const rt = document.createElement('div');
-      rt.className = 'badge-rating' + (isOscar ? ' gold-rating' : '');
-      if (!isOscar) {
-        rt.style.color = 'hsl(' + hue + ', 90%, 60%)';
-        rt.style.borderColor = 'hsla(' + hue + ', 90%, 55%, 0.45)';
-      }
-      rt.textContent = '★ ' + score.toFixed(1);
-      w.appendChild(rt);
-
-      if (isTopNow(item)) {
-        const bs = document.createElement('div'); bs.className = 'badge-best'; bs.textContent = 'Топ года'; w.appendChild(bs);
-      }
-
-      if (item.poster) {
-        const im = document.createElement('img'); im.src = POSTER_BLOB_CACHE[item.poster] || item.poster; im.alt = item.title;
-        im.onerror = () => { const fb = document.createElement('div'); fb.className = 'no-poster'; fb.textContent = item.title; im.replaceWith(fb); };
-        w.appendChild(im);
-      } else {
-        const np = document.createElement('div'); np.className = 'no-poster'; np.textContent = item.title; w.appendChild(np);
-      }
-
-      const bd = document.createElement('div'); bd.className = 'card-body';
-      const tt = document.createElement('div'); tt.className = 'card-title'; tt.textContent = item.title; bd.appendChild(tt);
-      const mt = document.createElement('div'); mt.className = 'card-meta';
-      const sTxt = item.type === 'series' ? seasonsText(item) : '';
-      mt.textContent = (item.type === 'movie' ? 'Фильм' : 'Сериал') + ' • ' + yearLabel(item) + (sTxt ? ' • ' + sTxt : '');
-      bd.appendChild(mt);
-
-      const gd = document.createElement('div'); gd.className = 'genres';
-      if (item.genres) item.genres.forEach(g => { const tg = document.createElement('span'); tg.className = 'genre-tag'; tg.textContent = g; gd.appendChild(tg); });
-      bd.appendChild(gd);
-
-      if (isOscar) {
-        const osLbl = document.createElement('div');
-        osLbl.className = 'oscar-label';
-        osLbl.textContent = 'Лучший Фильм Года';
-        bd.appendChild(osLbl);
-      }
-
-      c.style.cursor = 'pointer';
-      c.onclick = (e) => {
-        if (e.target.closest('button')) return;
-        openItem(item);
-      };
-
-      const ac = document.createElement('div'); ac.className = 'card-actions';
-      const eb = document.createElement('button'); eb.className = 'btn-edit'; eb.innerHTML = EDIT_ICON; eb.title = 'Редактировать'; eb.onclick = () => editItem(item.id);
-      const db = document.createElement('button'); db.className = 'btn-del'; db.textContent = 'Удалить'; db.onclick = () => deleteItem(item.id);
-      ac.appendChild(eb); ac.appendChild(db); bd.appendChild(ac);
-      c.appendChild(w); c.appendChild(bd); grid.appendChild(c);
-    });
+    list.forEach(item => grid.appendChild(buildCard(item)));
   }
 
   /* ---------- Форма добавления / редактирования ---------- */
@@ -2250,6 +2435,8 @@
     document.getElementById('f-awards').value = item.awards || '';
     document.getElementById('f-description').value = item.description || '';
     document.getElementById('f-poster').value = item.poster || '';
+    document.getElementById('f-backdrop').value = item.backdrop || '';
+    document.getElementById('f-duration').value = item.duration || '';
     document.getElementById('f-link').value = item.link || '';
 document.getElementById('f-best').checked = Boolean(item.is_best_of_year);
 document.getElementById('f-oscar').checked = Boolean(item.oscar_best_picture);
@@ -2269,6 +2456,7 @@ document.getElementById('modal').classList.remove('open');
 }
 function closeModalById(id) {
 document.getElementById(id).classList.remove('open');
+updateTabBar();
 }
 async function saveItem(e) {
 e.preventDefault();
@@ -2336,6 +2524,8 @@ box_office: document.getElementById('f-box-office').value.trim() || null,
 awards: document.getElementById('f-awards').value.trim() || null,
 description: document.getElementById('f-description').value.trim() || null,
 poster: posterVal,
+backdrop: document.getElementById('f-backdrop').value.trim() || null,
+duration: document.getElementById('f-duration').value.trim() || null,
 link: document.getElementById('f-link').value.trim() || null,
 is_best_of_year: best,
 best_year: bestYear,
@@ -2690,6 +2880,8 @@ await deletePosterFile(oldPoster, updated);
     }
     setField('f-description', d.overview ? String(d.overview).trim() : '', ow);
     if (d.poster_path) setField('f-poster', tmdbImgBase() + d.poster_path, ow);
+    if (d.backdrop_path) setField('f-backdrop', tmdbBackdropBase() + d.backdrop_path, ow);
+    if (!isTv && Number(d.runtime) > 0) setField('f-duration', formatDuration(d.runtime), ow);
   }
 
    /* ====================== ЗАГРУЗКА ПОСТЕРОВ В GITHUB ====================== */
@@ -2892,6 +3084,358 @@ await deletePosterFile(oldPoster, updated);
     backupMsg('Готово: восстановлено проектов ' + data.movies.length + ', подборок и франшиз ' + data.catalog.length + '.', 'ok');
   }
 
+  /* ====================== ГЛАВНАЯ: HERO «ТОП ГОДА» И КАРУСЕЛИ ====================== */
+  const HOME_ROW_LIMIT = 20;
+  let heroItems = new Array();
+  let heroIdx = 0;
+  let heroTimer = null;
+  let heroKey = '';
+
+  function hasGenreWord(i, w) {
+    return Array.isArray(i.genres) && i.genres.some(g => String(g).toLowerCase().includes(w));
+  }
+
+  /* Мультфильм: есть жанр «мультфильм», но нет жанра «аниме» */
+  function isCartoon(i) { return !isAnime(i) && hasGenreWord(i, 'мульт'); }
+
+  function applyFilterSet(list, f) {
+    const lo = f.yFrom === null ? -Infinity : f.yFrom;
+    const hi = f.yTo === null ? Infinity : f.yTo;
+    let out = list.filter(i => Number(i.year) >= lo && Number(i.year) <= hi);
+    if (f.origin !== 'all') out = out.filter(i => originOf(i) === f.origin);
+    if (f.genres.length) out = out.filter(i => Array.isArray(i.genres) && f.genres.every(g => i.genres.includes(g)));
+    return out;
+  }
+
+  function cssUrl(u) {
+    return "url('" + encodeURI(String(u)).replace(/'/g, '%27') + "')";
+  }
+
+  function formatDuration(min) {
+    const n = Math.round(Number(min));
+    if (!n || n <= 0) return '';
+    const h = Math.floor(n / 60);
+    const m = n % 60;
+    if (!h) return m + ' мин';
+    return h + ' ч' + (m ? ' ' + m + ' мин' : '');
+  }
+
+  function tmdbBackdropBase() { return tmdbImgBase().replace(/\/w\d+$/, '/w1280'); }
+
+  function heroList() {
+    return items.filter(isTopNow)
+      .sort((a, b) => (Number(b.rating) - Number(a.rating)) || (addedOf(b) - addedOf(a)))
+      .slice(0, 10);
+  }
+
+  function heroMakeSlide(item) {
+    const slide = document.createElement('div');
+    slide.className = 'hero-slide';
+
+    const bg = document.createElement('div');
+    bg.className = 'hero-bg blur';
+    const src = item.poster || '';
+    if (src) bg.style.backgroundImage = cssUrl(src);
+
+    const pbox = document.createElement('div');
+    pbox.className = 'hero-poster';
+    if (src) {
+      const im = document.createElement('img');
+      im.src = src;
+      im.alt = item.title || '';
+      im.onerror = () => { pbox.style.display = 'none'; };
+      pbox.appendChild(im);
+    } else {
+      pbox.style.display = 'none';
+    }
+
+    /* Широкий фон: если он указан и загрузился, он заменяет размытый постер */
+    if (item.backdrop) {
+      const probe = new Image();
+      probe.onload = () => {
+        bg.className = 'hero-bg sharp';
+        bg.style.backgroundImage = cssUrl(item.backdrop);
+        pbox.style.display = 'none';
+      };
+      probe.src = item.backdrop;
+    }
+
+    const shade = document.createElement('div');
+    shade.className = 'hero-shade';
+
+    const inner = document.createElement('div');
+    inner.className = 'hero-inner';
+    const info = document.createElement('div');
+    info.className = 'hero-info';
+
+    const badge = document.createElement('div');
+    badge.className = 'hero-badge';
+    badge.textContent = 'Топ года';
+    info.appendChild(badge);
+
+    const title = document.createElement('h2');
+    title.className = 'hero-title';
+    title.textContent = item.title || '';
+    info.appendChild(title);
+
+    const meta = document.createElement('div');
+    meta.className = 'hero-meta';
+    const score = Math.max(1, Math.min(10, Number(item.rating)));
+    const rt = document.createElement('span');
+    rt.className = 'hero-rating' + (item.oscar_best_picture ? ' gold-rating' : '');
+    if (!item.oscar_best_picture) {
+      const hue = ratingHue(item);
+      rt.style.color = 'hsl(' + hue + ', 90%, 60%)';
+      rt.style.borderColor = 'hsla(' + hue + ', 90%, 55%, 0.45)';
+    }
+    rt.textContent = '★ ' + score.toFixed(1);
+    meta.appendChild(rt);
+
+    const parts = new Array();
+    parts.push(yearLabel(item));
+    if (item.country) parts.push(item.country);
+    if (item.type === 'series') {
+      if (seasonsText(item)) parts.push(seasonsText(item));
+      if (episodesText(item)) parts.push(episodesText(item));
+    } else if (item.duration) {
+      parts.push(item.duration);
+    }
+    if (Array.isArray(item.genres) && item.genres.length) parts.push(item.genres.slice(0, 3).join(', '));
+    const txt = document.createElement('div');
+    txt.className = 'hero-meta-text';
+    parts.forEach(p => {
+      const sp = document.createElement('span');
+      sp.className = 'hero-meta-item';
+      sp.textContent = p;
+      txt.appendChild(sp);
+    });
+    meta.appendChild(txt);
+    info.appendChild(meta);
+
+    if (item.description) {
+      const desc = document.createElement('div');
+      desc.className = 'hero-desc';
+      desc.textContent = item.description;
+      info.appendChild(desc);
+    }
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-primary hero-btn';
+    btn.textContent = item.type === 'series' ? 'Перейти к сериалу' : 'Перейти к фильму';
+    btn.onclick = () => openItem(item);
+    info.appendChild(btn);
+
+    inner.appendChild(info);
+    slide.appendChild(bg);
+    slide.appendChild(pbox);
+    slide.appendChild(shade);
+    slide.appendChild(inner);
+    return slide;
+  }
+
+  const CHEVRON_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"/></svg>';
+  const CHEVRON_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg>';
+
+  function heroBuildDom() {
+    const track = document.getElementById('hero-track');
+    track.innerHTML = '';
+    heroItems.forEach(it => track.appendChild(heroMakeSlide(it)));
+
+    const ctr = document.getElementById('hero-controls');
+    ctr.innerHTML = '';
+    if (heroItems.length > 1) {
+      const box = document.createElement('div');
+      box.className = 'hero-controls-box';
+      const prev = document.createElement('button');
+      prev.type = 'button'; prev.className = 'hero-arrow'; prev.innerHTML = CHEVRON_L; prev.setAttribute('aria-label', 'Назад');
+      prev.onclick = () => heroGo(heroIdx - 1);
+      const cnt = document.createElement('div');
+      cnt.className = 'hero-count';
+      cnt.innerHTML = '<span id="hero-cur">01</span> <small>/ <span id="hero-all">01</span></small>';
+      const dots = document.createElement('div');
+      dots.className = 'hero-dots';
+      dots.id = 'hero-dots';
+      heroItems.forEach((it, n) => {
+        const d = document.createElement('button');
+        d.type = 'button'; d.className = 'hero-dot'; d.setAttribute('aria-label', 'Слайд ' + (n + 1));
+        d.onclick = () => heroGo(n);
+        dots.appendChild(d);
+      });
+      const next = document.createElement('button');
+      next.type = 'button'; next.className = 'hero-arrow'; next.innerHTML = CHEVRON_R; next.setAttribute('aria-label', 'Вперёд');
+      next.onclick = () => heroGo(heroIdx + 1);
+      box.appendChild(prev); box.appendChild(cnt); box.appendChild(dots); box.appendChild(next);
+      ctr.appendChild(box);
+    }
+    heroSet();
+  }
+
+  function heroSet() {
+    const slides = document.getElementById('hero-track').children;
+    for (let n = 0; n < slides.length; n++) slides[n].classList.toggle('active', n === heroIdx);
+    const dots = document.getElementById('hero-dots');
+    if (dots) {
+      for (let n = 0; n < dots.children.length; n++) dots.children[n].classList.toggle('on', n === heroIdx);
+      document.getElementById('hero-cur').textContent = pad2(heroIdx + 1);
+      document.getElementById('hero-all').textContent = pad2(heroItems.length);
+    }
+  }
+
+  function heroGo(n, auto) {
+    const len = heroItems.length;
+    if (!len) return;
+    heroIdx = ((n % len) + len) % len;
+    heroSet();
+    if (!auto) startHero();
+  }
+
+  function startHero() {
+    stopHero();
+    if (heroItems.length > 1) heroTimer = setInterval(() => heroGo(heroIdx + 1, true), 7000);
+  }
+
+  function stopHero() {
+    if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+  }
+
+  function renderHero() {
+    const hero = document.getElementById('hero');
+    const list = heroList();
+    if (!list.length) {
+      stopHero();
+      heroKey = '';
+      heroItems = new Array();
+      hero.classList.remove('show');
+      return;
+    }
+    hero.classList.add('show');
+    const key = list.map(i => i.id + ':' + (i.poster || '') + ':' + (i.backdrop || '') + ':' + (i.rating || '') + ':' + (i.title || '')).join('|');
+    if (key !== heroKey) {
+      heroKey = key;
+      heroItems = list;
+      if (heroIdx >= list.length) heroIdx = 0;
+      heroBuildDom();
+    }
+    startHero();
+  }
+
+  function bindHeroEvents() {
+    const hero = document.getElementById('hero');
+    hero.addEventListener('mouseenter', stopHero);
+    hero.addEventListener('mouseleave', () => { if (hero.classList.contains('show')) startHero(); });
+    let sx = 0;
+    let sy = 0;
+    hero.addEventListener('touchstart', e => {
+      const t = e.touches[0];
+      sx = t.clientX;
+      sy = t.clientY;
+    }, { passive: true });
+    hero.addEventListener('touchend', e => {
+      const t = e.changedTouches[0];
+      const dx = t.clientX - sx;
+      const dy = t.clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) heroGo(heroIdx + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+
+  /* ---------- Карусели на главной ---------- */
+  function homeRows() {
+    return new Array(
+      { title: 'Новинки', go: 'fresh', list: baseScope('fresh'), sort: 'added-desc' },
+      { title: 'Фильмы', go: 'movies', list: baseScope('movies'), sort: DEFAULT_SORT.movies },
+      { title: 'Сериалы', go: 'series', list: baseScope('series'), sort: DEFAULT_SORT.series },
+      { title: 'Мультфильмы', go: 'cartoons', list: baseScope('cartoons'), sort: DEFAULT_SORT.cartoons },
+      { title: 'Аниме', go: 'anime', list: baseScope('anime'), sort: DEFAULT_SORT.anime }
+    );
+  }
+
+  function scrollRow(scroller, dir) {
+    scroller.scrollBy({ left: dir * Math.round(scroller.clientWidth * 0.85), behavior: 'smooth' });
+  }
+
+  function makeRow(def, list) {
+    const sec = document.createElement('section');
+    sec.className = 'home-row';
+
+    const head = document.createElement('div');
+    head.className = 'row-head';
+    const h = document.createElement('h2');
+    h.className = 'row-title';
+    h.textContent = def.title;
+    const all = document.createElement('button');
+    all.type = 'button';
+    all.className = 'row-all';
+    all.innerHTML = 'Все ' + CHEVRON_R;
+    all.onclick = () => setView(def.go);
+    head.appendChild(h);
+    head.appendChild(all);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'row-wrap';
+    const scroller = document.createElement('div');
+    scroller.className = 'row-scroll';
+    list.slice(0, HOME_ROW_LIMIT).forEach(it => scroller.appendChild(buildCard(it)));
+
+    const left = document.createElement('button');
+    left.type = 'button'; left.className = 'row-arrow left'; left.innerHTML = CHEVRON_L; left.setAttribute('aria-label', 'Назад');
+    left.onclick = () => scrollRow(scroller, -1);
+    const right = document.createElement('button');
+    right.type = 'button'; right.className = 'row-arrow right'; right.innerHTML = CHEVRON_R; right.setAttribute('aria-label', 'Вперёд');
+    right.onclick = () => scrollRow(scroller, 1);
+
+    wrap.appendChild(left);
+    wrap.appendChild(scroller);
+    wrap.appendChild(right);
+    sec.appendChild(head);
+    sec.appendChild(wrap);
+    return sec;
+  }
+
+  function renderHome() {
+    const rowsBox = document.getElementById('home-rows');
+    const empty = document.getElementById('empty');
+    document.getElementById('grid').style.display = 'none';
+    rowsBox.style.display = 'block';
+    renderHero();
+    rowsBox.innerHTML = '';
+    const seen = new Set();
+    let shown = 0;
+    homeRows().forEach(def => {
+      const list = sortList(applyFilterSet(def.list, filters), def.sort);
+      if (!list.length) return;
+      list.forEach(i => seen.add(String(i.id)));
+      rowsBox.appendChild(makeRow(def, list));
+      shown++;
+    });
+    document.getElementById('panel-count').textContent = 'Найдено: ' + seen.size;
+    if (!shown) {
+      empty.textContent = items.length ? 'Ничего не найдено. Измените фильтры.' : 'Каталог пуст.';
+      empty.style.display = 'block';
+    } else {
+      empty.style.display = 'none';
+    }
+  }
+
+  /* ---------- Подсветка кнопок нижней панели ---------- */
+  function updateTabBar() {
+    const bar = document.getElementById('tabbar');
+    if (!bar) return;
+    const cat = document.getElementById('catalog-modal').classList.contains('open');
+    const set = document.getElementById('settings-modal').classList.contains('open');
+    const calm = !searchOpen && !cat && !set && !panelOpen;
+    const state = {
+      home: (view === 'home' || view === 'fresh') && calm,
+      catalog: cat || (view === 'category' && !searchOpen && !set && !panelOpen),
+      search: searchOpen,
+      filter: panelOpen,
+      settings: set
+    };
+    bar.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', Boolean(state[t.dataset.tab])));
+  }
+
+  bindHeroEvents();
+
   /* ---------- Глобальные события ---------- */
   document.addEventListener('click', function (e) {
     if (!panelOpen) return;
@@ -2899,7 +3443,8 @@ await deletePosterFile(oldPoster, updated);
     const panel = document.getElementById('catalog-panel');
     const btn = document.getElementById('nav-catalog');
     const qbtn = document.getElementById('quick-filter-btn');
-    if (path.includes(panel) || path.includes(btn) || path.includes(qbtn)) return;
+    const tbtn = document.querySelector('.tab[data-tab="filter"]');
+    if (path.includes(panel) || path.includes(btn) || path.includes(qbtn) || path.includes(tbtn)) return;
     closePanel();
   });
 
@@ -2909,6 +3454,7 @@ await deletePosterFile(oldPoster, updated);
     if (open.length) {
       const top = open[open.length - 1];
       top.classList.remove('open');
+      updateTabBar();
       if (top.id === 'modal') editId = null;
       return;
     }
