@@ -199,21 +199,42 @@
     .card-meta { font-size: 0.85rem; color: var(--muted); }
     .genres { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
     .genre-tag { background: var(--bg); color: var(--muted); font-size: 0.75rem; padding: 3px 8px; border-radius: 4px; }
-    .card-actions { margin-top: auto; padding-top: 10px; display: none; justify-content: space-between; align-items: center; gap: 8px; }
-    body.is-admin .card-actions { display: flex; }
-    .btn-del {
-      background: transparent; border: 1px solid var(--del-border); color: var(--danger);
-      padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8rem;
+    .book-top-actions {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .btn-edit {
-      background: transparent; border: 1px solid var(--border); color: var(--muted);
-      width: 28px; height: 26px; padding: 0; border-radius: 6px; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
+    .book-top-actions .book-close {
+      position: static;
+    }
+    .book-admin-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(15, 16, 20, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
       transition: 0.2s;
     }
-    .btn-edit svg { width: 14px; height: 14px; }
-    .btn-edit:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-del { height: 26px; padding: 0 10px; }
+    body.is-admin .book-admin-btn {
+      display: inline-flex;
+    }
+    .book-admin-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .book-admin-btn.del:hover {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
 
     /* ---------- МОДАЛЬНЫЕ ОКНА (с размытием фона) ---------- */
     .modal-backdrop {
@@ -300,6 +321,9 @@
     .tile-admin button svg { width: 13px; height: 13px; }
     .tile-admin button:hover { border-color: var(--accent); color: var(--accent); }
     .tile-admin button.del:hover { border-color: var(--danger); color: var(--danger); }
+    body.is-admin .tile { cursor: grab; touch-action: pan-y; }
+    .tile.dragging { opacity: 0.45; transform: scale(0.96); border-color: var(--accent); }
+    .tile.drag-over { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
     .crumb { display: none; align-items: center; gap: 12px; min-width: 0; }
     .crumb-back { padding: 6px 12px; font-size: 0.85rem; white-space: nowrap; }
     .crumb-title { font-weight: 800; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -317,7 +341,7 @@
     .icon-preview .cat-icon { width: 96px; height: 96px; }
     #c-svg { font-family: Consolas, Menlo, monospace; font-size: 0.8rem; resize: vertical; }
     @media (max-width: 700px) {
-      .cat-modal { padding: 16px; }
+      .cat-modal { padding: 16px 16px calc(92px + env(safe-area-inset-bottom, 0px)); }
       .cat-grid.top { grid-template-columns: repeat(2, 1fr); }
       .cat-grid.franchise { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
       .cat-grid.collection { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
@@ -552,8 +576,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.35;
       max-width: 100%;
     }
@@ -564,23 +587,36 @@
       width: 18px;
       height: 30px;
       flex-shrink: 0;
-      color: var(--muted);
-      opacity: 0.75;
     }
     .laurel-branch.right {
       transform: scaleX(-1);
     }
 
-    /* Золотой акцент только для группы «Оскар» */
+    /* Серебристый металлический градиент для остальных премий */
+    .book-awards-group:not(.is-oscar) .book-awards-lbl,
+    .book-awards-group:not(.is-oscar) .award-text {
+      background: linear-gradient(180deg, #ffffff 0%, #cfd6e0 52%, #8c96a4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    :root[data-theme="light"] .book-awards-group:not(.is-oscar) .book-awards-lbl,
+    :root[data-theme="light"] .book-awards-group:not(.is-oscar) .award-text {
+      background: linear-gradient(180deg, #68707d 0%, #3d434d 55%, #1f2329 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Золотой металлический градиент для группы «Оскар» */
     .book-awards-group.is-oscar .book-awards-lbl,
-    .book-awards-group.is-oscar .award-item {
-      color: var(--gold);
+    .book-awards-group.is-oscar .award-text {
+      background: linear-gradient(180deg, #f6d889 0%, #d4a338 55%, #a87b1e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .book-awards-group.is-oscar .laurel-branch {
-      color: var(--gold);
-      opacity: 1;
-      filter: drop-shadow(0 0 4px rgba(245, 197, 24, 0.25));
+      filter: drop-shadow(0 0 4px rgba(212, 163, 56, 0.25));
     }
+
     .book-kp-btn {
       margin-top: auto;
       display: inline-flex;
@@ -744,7 +780,8 @@
 
     /* ---------- НИЖНЯЯ ПАНЕЛЬ (мобильная версия) ---------- */
     .tabbar {
-      display: none; position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 60;
+      display: none; position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 1005;
+      transform: translateZ(0); -webkit-transform: translateZ(0); will-change: transform;
       background: var(--header-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
       border: 1px solid var(--border); border-radius: 26px; padding: 6px; gap: 2px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
@@ -779,7 +816,10 @@
       body { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
     }
     @media (max-width: 600px) {
-      .row-scroll .card { flex-basis: 150px; }
+      .row-scroll .card { flex-basis: 145px; }
+      .row-scroll .card .card-body { display: none; }
+      .row-scroll .card .poster-wrap { border-radius: 12px; }
+      .badge-best { top: auto; right: auto; bottom: 8px; left: 8px; font-size: 0.68rem; padding: 3px 7px; }
       .row-scroll { gap: 12px; }
       .row-title { font-size: 1.25rem; }
     }
@@ -787,16 +827,22 @@
 </head>
 <body>
 
-<!-- Градиент для значка «Оскар» (используется на карточках) -->
+<!-- Градиенты для наград (золото Оскара и серебро остальных премий) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="oscarGold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff3b0"/>
-      <stop offset="0.5" stop-color="#f5c518"/>
-      <stop offset="1" stop-color="#a97800"/>
+    <linearGradient id="oscarGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6d889"/>
+      <stop offset="0.55" stop-color="#d4a338"/>
+      <stop offset="1" stop-color="#a87b1e"/>
+    </linearGradient>
+    <linearGradient id="awardSilver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.52" stop-color="#cfd6e0"/>
+      <stop offset="1" stop-color="#8c96a4"/>
     </linearGradient>
   </defs>
 </svg>
+
 
 <header>
   <div class="header-inner">
@@ -1053,8 +1099,17 @@
 <div class="modal-backdrop" id="item-modal" onclick="if (event.target === this) closeModalById('item-modal')">
   <div class="modal book-modal" id="book-modal-box">
     <div class="book-mobile-bg" id="book-mobile-bg"></div>
-    <button type="button" class="book-close" onclick="closeModalById('item-modal')" title="Закрыть" aria-label="Закрыть">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        <div class="book-top-actions">
+      <button type="button" class="book-admin-btn" id="book-edit-btn" title="Редактировать" aria-label="Редактировать">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button type="button" class="book-admin-btn del" id="book-del-btn" title="Удалить" aria-label="Удалить">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+      </button>
+      <button type="button" class="book-close" onclick="closeModalById('item-modal')" title="Закрыть" aria-label="Закрыть">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </div>
     </button>
     <div class="book-left">
       <div class="book-kicker" id="book-kicker">О фильме</div>
@@ -1132,6 +1187,10 @@
     <label class="checkbox-label">
       <input type="checkbox" id="f-oscar" />
       <span>Оскар — Лучший фильм года</span>
+    </label>
+    <label class="checkbox-label">
+      <input type="checkbox" id="f-oscar-anim" />
+      <span>Оскар — Лучший мультфильм года</span>
     </label>
     <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
       <button type="button" class="btn-secondary" onclick="closeModal()">Отмена</button>
@@ -1283,6 +1342,7 @@
       }
       localStorage.setItem('cinema_gh_token', v);
       applyAdminMode();
+      renderCatalogModal();
       msg.className = 'modal-msg ok'; msg.textContent = 'Токен принят';
       await refreshSha();
       setTimeout(() => closeModalById('admin-modal'), 500);
@@ -1697,10 +1757,108 @@
     return counts;
   }
 
+    let dragCatId = null;
+
+  function reorderCategory(fromId, toId) {
+    if (!fromId || !toId || fromId === toId) return;
+    const fromIdx = categories.findIndex(x => x.id === fromId);
+    const toIdx = categories.findIndex(x => x.id === toId);
+    if (fromIdx < 0 || toIdx < 0) return;
+    if (categories[fromIdx].kind !== categories[toIdx].kind) return;
+    const next = categories.slice();
+    const [moved] = next.splice(fromIdx, 1);
+    next.splice(toIdx, 0, moved);
+    categories = next;
+    renderCatalogModal();
+    saveCatalog(categories);
+  }
+
+  function bindTileTouchSort(tile, catId) {
+    let holdTimer = null;
+    let active = false;
+    let overId = null;
+    let startX = 0, startY = 0;
+
+    tile.addEventListener('touchstart', (e) => {
+      if (!isAdmin() || e.target.closest('button')) return;
+      const touch = e.touches[0];
+      startX = touch.clientX;
+      startY = touch.clientY;
+      holdTimer = setTimeout(() => {
+        active = true;
+        dragCatId = catId;
+        tile.classList.add('dragging');
+        if (navigator.vibrate) navigator.vibrate(25);
+      }, 280);
+    }, { passive: true });
+
+    tile.addEventListener('touchmove', (e) => {
+      const touch = e.touches[0];
+      if (!active) {
+        if (Math.hypot(touch.clientX - startX, touch.clientY - startY) > 10) {
+          clearTimeout(holdTimer);
+        }
+        return;
+      }
+      e.preventDefault();
+      document.querySelectorAll('.tile.drag-over').forEach(el => el.classList.remove('drag-over'));
+      const el = document.elementFromPoint(touch.clientX, touch.clientY);
+      const targetTile = el ? el.closest('.tile') : null;
+      if (targetTile && targetTile !== tile && targetTile.dataset.catId) {
+        overId = targetTile.dataset.catId;
+        targetTile.classList.add('drag-over');
+      } else {
+        overId = null;
+      }
+    }, { passive: false });
+
+    const finishTouch = () => {
+      clearTimeout(holdTimer);
+      if (!active) return;
+      active = false;
+      tile.classList.remove('dragging');
+      document.querySelectorAll('.tile.drag-over').forEach(el => el.classList.remove('drag-over'));
+      const target = overId;
+      overId = null;
+      dragCatId = null;
+      if (target) reorderCategory(catId, target);
+    };
+
+    tile.addEventListener('touchend', finishTouch);
+    tile.addEventListener('touchcancel', finishTouch);
+  }
+
   function makeTile(c, n) {
     const t = document.createElement('div');
     t.className = 'tile tile-' + c.kind;
-    t.onclick = () => openCategory(c.id);
+    t.dataset.catId = c.id;
+    t.onclick = () => { if (!dragCatId) openCategory(c.id); };
+
+    if (isAdmin()) {
+      t.draggable = true;
+      t.addEventListener('dragstart', (e) => {
+        dragCatId = c.id;
+        t.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+      });
+      t.addEventListener('dragend', () => {
+        t.classList.remove('dragging');
+        document.querySelectorAll('.tile.drag-over').forEach(el => el.classList.remove('drag-over'));
+        setTimeout(() => { dragCatId = null; }, 50);
+      });
+      t.addEventListener('dragover', (e) => {
+        if (!dragCatId || dragCatId === c.id) return;
+        e.preventDefault();
+        t.classList.add('drag-over');
+      });
+      t.addEventListener('dragleave', () => t.classList.remove('drag-over'));
+      t.addEventListener('drop', (e) => {
+        e.preventDefault();
+        t.classList.remove('drag-over');
+        if (dragCatId && dragCatId !== c.id) reorderCategory(dragCatId, c.id);
+      });
+      bindTileTouchSort(t, c.id);
+    }
 
     const adm = document.createElement('div');
     adm.className = 'tile-admin';
@@ -2122,9 +2280,28 @@
     box.appendChild(v);
   }
 
-  function openItem(item) {
+    function openItem(item) {
     const box = document.getElementById('book-modal-box');
-    box.classList.toggle('oscar-winner', Boolean(item.oscar_best_picture));
+    const isOscarWin = Boolean(item.oscar_best_picture || item.oscar_best_animated);
+    box.classList.toggle('oscar-winner', isOscarWin);
+
+    const kpBtn = document.getElementById('book-kp-btn');
+    if (item.link && String(item.link).trim()) {
+      kpBtn.href = String(item.link).trim();
+      kpBtn.style.display = 'inline-flex';
+    } else {
+      kpBtn.href = '#';
+      kpBtn.style.display = 'none';
+    }
+
+    document.getElementById('book-edit-btn').onclick = () => {
+      closeModalById('item-modal');
+      editItem(item.id);
+    };
+    document.getElementById('book-del-btn').onclick = async () => {
+      await deleteItem(item.id);
+      if (!items.some(i => sameId(i.id, item.id))) closeModalById('item-modal');
+    };
 
     const isSeries = item.type === 'series';
     let kicker = isSeries ? 'О сериале' : 'О фильме';
@@ -2158,9 +2335,9 @@
       descEl.style.display = 'none';
     }
 
-        const LAUREL_SVG =
-      '<svg viewBox="0 0 24 40" fill="currentColor" aria-hidden="true">' +
-      '<path d="M18 37C10 31 6 21 8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
+        const makeLaurelSvg = (gradId) =>
+      '<svg viewBox="0 0 24 40" fill="url(#' + gradId + ')" aria-hidden="true">' +
+      '<path d="M18 37C10 31 6 21 8 8" fill="none" stroke="url(#' + gradId + ')" stroke-width="1.6" stroke-linecap="round"/>' +
       '<ellipse cx="6.5" cy="11" rx="2.3" ry="4.5" transform="rotate(-35 6.5 11)"/>' +
       '<ellipse cx="5.2" cy="18.5" rx="2.4" ry="4.8" transform="rotate(-22 5.2 18.5)"/>' +
       '<ellipse cx="6.8" cy="26" rx="2.4" ry="4.8" transform="rotate(-8 6.8 26)"/>' +
@@ -2219,18 +2396,19 @@
         lbl.textContent = grp.title;
         const valBox = document.createElement('div');
         valBox.className = 'book-awards-list';
+        const wreathGrad = isOscarGroup ? 'oscarGold' : 'awardSilver';
         grp.items.forEach(txt => {
           const row = document.createElement('div');
           row.className = 'award-item';
           const leftWreath = document.createElement('span');
           leftWreath.className = 'laurel-branch left';
-          leftWreath.innerHTML = LAUREL_SVG;
+          leftWreath.innerHTML = makeLaurelSvg(wreathGrad);
           const textSpan = document.createElement('span');
           textSpan.className = 'award-text';
           textSpan.textContent = txt;
           const rightWreath = document.createElement('span');
           rightWreath.className = 'laurel-branch right';
-          rightWreath.innerHTML = LAUREL_SVG;
+          rightWreath.innerHTML = makeLaurelSvg(wreathGrad);
           row.appendChild(leftWreath);
           row.appendChild(textSpan);
           row.appendChild(rightWreath);
@@ -2278,7 +2456,9 @@
   }
 
   function buildCard(item) {
-    const isOscar = Boolean(item.oscar_best_picture);
+    const isOscarPic = Boolean(item.oscar_best_picture);
+    const isOscarAnim = Boolean(item.oscar_best_animated);
+    const isOscar = isOscarPic || isOscarAnim;
     const c = document.createElement('div');
     c.className = 'card' + (isOscar ? ' oscar-winner' : '');
     const w = document.createElement('div'); w.className = 'poster-wrap';
@@ -2320,22 +2500,15 @@
     if (isOscar) {
       const osLbl = document.createElement('div');
       osLbl.className = 'oscar-label';
-      osLbl.textContent = 'Лучший Фильм Года';
+      osLbl.textContent = isOscarAnim ? 'Лучший Мультфильм Года' : 'Лучший Фильм Года';
       bd.appendChild(osLbl);
     }
 
     c.style.cursor = 'pointer';
-    c.onclick = (e) => {
-      if (e.target.closest('button')) return;
-      openItem(item);
-    };
-
-    const ac = document.createElement('div'); ac.className = 'card-actions';
-    const eb = document.createElement('button'); eb.className = 'btn-edit'; eb.innerHTML = EDIT_ICON; eb.title = 'Редактировать'; eb.onclick = () => editItem(item.id);
-    const db = document.createElement('button'); db.className = 'btn-del'; db.textContent = 'Удалить'; db.onclick = () => deleteItem(item.id);
-    ac.appendChild(eb); ac.appendChild(db); bd.appendChild(ac);
+    c.onclick = () => openItem(item);
     c.appendChild(w); c.appendChild(bd);
     return c;
+
   }
 
   function render() {
@@ -2440,6 +2613,7 @@
     document.getElementById('f-link').value = item.link || '';
 document.getElementById('f-best').checked = Boolean(item.is_best_of_year);
 document.getElementById('f-oscar').checked = Boolean(item.oscar_best_picture);
+document.getElementById('f-oscar-anim').checked = Boolean(item.oscar_best_animated);
 fillCatChecks(listOf(item.franchises), listOf(item.collections));
 toggleSeriesFields();
 document.getElementById('f-seasons').value = item.seasons || '';
@@ -2529,7 +2703,8 @@ duration: document.getElementById('f-duration').value.trim() || null,
 link: document.getElementById('f-link').value.trim() || null,
 is_best_of_year: best,
 best_year: bestYear,
-oscar_best_picture: document.getElementById('f-oscar').checked
+oscar_best_picture: document.getElementById('f-oscar').checked,
+oscar_best_animated: document.getElementById('f-oscar-anim').checked
 });
 if (document.querySelectorAll('#f-cats-wrap input').length) {
 itemData.franchises = readChecks('f-franchises');
@@ -3182,8 +3357,9 @@ await deletePosterFile(oldPoster, updated);
     meta.className = 'hero-meta';
     const score = Math.max(1, Math.min(10, Number(item.rating)));
     const rt = document.createElement('span');
-    rt.className = 'hero-rating' + (item.oscar_best_picture ? ' gold-rating' : '');
-    if (!item.oscar_best_picture) {
+    const heroGold = Boolean(item.oscar_best_picture || item.oscar_best_animated);
+    rt.className = 'hero-rating' + (heroGold ? ' gold-rating' : '');
+    if (!heroGold) {
       const hue = ratingHue(item);
       rt.style.color = 'hsl(' + hue + ', 90%, 60%)';
       rt.style.borderColor = 'hsla(' + hue + ', 90%, 55%, 0.45)';
@@ -3222,7 +3398,7 @@ await deletePosterFile(oldPoster, updated);
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'btn-primary hero-btn';
-    btn.textContent = item.type === 'series' ? 'Перейти к сериалу' : 'Перейти к фильму';
+    btn.textContent = item.type === 'series' ? 'Подробнее о сериале' : 'Подробнее о фильме';
     btn.onclick = () => openItem(item);
     info.appendChild(btn);
 
