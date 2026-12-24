@@ -3376,12 +3376,12 @@ await deletePosterFile(oldPoster, updated);
     });
   }
 
-    function buildProxyUrls(targetUrl) {
+  function buildProxyUrls(targetUrl) {
     const list = [targetUrl];
     try {
-      const p1 = new URL('https://' + 'corsproxy.io' + '/');
-      p1.search = '?' + encodeURIComponent(targetUrl);
-      list.push(p1.toString());
+      const cdn = new URL('https://' + 'wsrv.nl' + '/');
+      cdn.searchParams.set('url', targetUrl);
+      list.push(cdn.toString());
 
       const p2 = new URL('https://' + 'api.allorigins.win' + '/raw');
       p2.searchParams.set('url', targetUrl);
