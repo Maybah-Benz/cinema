@@ -152,6 +152,14 @@
     "tint": true
   },
   {
+    "id": "cmxwidq8r",
+    "name": "Про Выживание",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797811216559.png",
+    "tint": true
+  },
+  {
     "id": "knights",
     "name": "Про Рыцарей",
     "kind": "collection",
@@ -237,14 +245,6 @@
     "kind": "franchise",
     "icon_type": "url",
     "icon": "https://static.thenounproject.com/png/124594-200.png",
-    "tint": true
-  },
-  {
-    "id": "cmxwidq8r",
-    "name": "Про Выживание",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/icon-1797811216559.png",
     "tint": true
   },
   {
