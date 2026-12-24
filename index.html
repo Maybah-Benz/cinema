@@ -236,25 +236,32 @@
       .row-scroll { overflow-y: visible; }
       .card.is-expanded { z-index: 25; transform: none; }
       .card .card-expand-box { display: contents; }
-      .row-scroll { padding-left: 8px; padding-right: 8px; margin-left: -8px; margin-right: -8px; }
+      .row-scroll .card { flex: 0 0 235px; width: 235px; max-width: 235px; }
       .card.is-expanded .card-expand-box {
         display: flex;
         flex-direction: column;
         position: absolute;
         top: -6px;
-        left: 0;
-        width: 420px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 360px;
         background: var(--surface);
         border: 1px solid var(--accent);
         border-radius: 14px;
         padding: 8px 8px 12px;
         box-shadow: 0 20px 50px rgba(0, 0, 0, 0.88);
       }
-      .grid .card:nth-child(4n).is-expanded .card-expand-box,
+      .grid .card:nth-child(5n+1).is-expanded .card-expand-box,
+      .row-scroll .card:first-child.is-expanded .card-expand-box {
+        left: 0;
+        transform: none;
+      }
+      .grid .card:nth-child(5n).is-expanded .card-expand-box,
       .grid .card:last-child.is-expanded .card-expand-box,
       .row-scroll .card:last-child.is-expanded .card-expand-box {
         left: auto;
         right: 0;
+        transform: none;
       }
       .card.is-expanded .poster-wrap { aspect-ratio: 16 / 9; border-color: transparent; }
       .card.is-expanded .poster-wrap > img,
@@ -4032,6 +4039,19 @@ await deletePosterFile(oldPoster, updated);
     const scroller = document.createElement('div');
     scroller.className = 'row-scroll';
     list.slice(0, HOME_ROW_LIMIT).forEach(it => scroller.appendChild(buildCard(it)));
+
+    scroller.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+      if (maxScroll <= 0) return;
+      const goingRight = e.deltaY > 0;
+      const atStart = scroller.scrollLeft <= 1;
+      const atEnd = scroller.scrollLeft >= maxScroll - 1;
+      if ((goingRight && atEnd) || (!goingRight && atStart)) return;
+      e.preventDefault();
+      scroller.querySelectorAll('.card.is-expanded').forEach(el => el.classList.remove('is-expanded'));
+      scroller.scrollBy({ left: e.deltaY * 1.6, behavior: 'smooth' });
+    }, { passive: false });
 
     const left = document.createElement('button');
     left.type = 'button'; left.className = 'row-arrow left'; left.innerHTML = CHEVRON_L; left.setAttribute('aria-label', 'Назад');
