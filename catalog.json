@@ -64,6 +64,14 @@
     "tint": true
   },
   {
+    "id": "cmxxmryqf",
+    "name": "Про Психопатов",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797879065349.png",
+    "tint": true
+  },
+  {
     "id": "ufo",
     "name": "Про НЛО",
     "kind": "collection",
@@ -149,14 +157,6 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1798044325380.png",
-    "tint": true
-  },
-  {
-    "id": "cmxxmryqf",
-    "name": "Про Психопатов",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/icon-1797879065349.png",
     "tint": true
   },
   {
