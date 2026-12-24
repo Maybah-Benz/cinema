@@ -96,6 +96,14 @@
     "tint": true
   },
   {
+    "id": "cmxwlw6cj",
+    "name": "Мифы и Легенды",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797817116342.png",
+    "tint": true
+  },
+  {
     "id": "knights",
     "name": "Про Рыцарей",
     "kind": "collection",
@@ -221,14 +229,6 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1797816575874.png",
-    "tint": true
-  },
-  {
-    "id": "cmxwlw6cj",
-    "name": "Мифы и Легенды",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/icon-1797817116342.png",
     "tint": true
   },
   {
