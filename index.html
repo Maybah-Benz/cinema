@@ -196,19 +196,20 @@
     .card.oscar-winner .poster-wrap {
       border: none;
       padding: 2.5px;
-      background: rgba(212, 163, 56, 0.4);
-      box-shadow: 0 0 20px rgba(245, 197, 24, 0.28);
+      box-sizing: border-box;
+      background: rgba(212, 163, 56, 0.52);
+      box-shadow: 0 0 18px rgba(245, 197, 24, 0.32);
     }
     .card.oscar-winner .poster-wrap::before {
       content: '';
       position: absolute;
       top: 50%; left: 50%;
-      width: 220%; height: 220%;
+      width: 240%; height: 240%;
       background: conic-gradient(
         transparent 0deg,
-        transparent 210deg,
-        #f5c518 265deg,
-        #fffbe6 300deg,
+        transparent 200deg,
+        #f5c518 255deg,
+        #fffbe6 295deg,
         #f5c518 335deg,
         transparent 360deg
       );
@@ -219,8 +220,13 @@
     .card.oscar-winner .poster-wrap > .no-poster {
       position: relative;
       z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
       border-radius: 9.5px;
+      background: var(--poster-bg);
     }
+
     .card.oscar-winner:hover .poster-wrap {
       box-shadow: 0 6px 30px rgba(245, 197, 24, 0.48);
     }
@@ -323,7 +329,7 @@
       .row-scroll { overflow-y: visible; }
       .card.is-expanded { z-index: 25; transform: none; }
       .card .card-expand-box { display: contents; }
-      .row-scroll { padding-left: 8px; padding-right: 8px; margin-left: -8px; margin-right: -8px; gap: 20px; }
+      .row-scroll { padding: 14px 18px 16px; margin-left: -18px; margin-right: -18px; gap: 20px; }
       .row-scroll .card { flex: 0 0 235px; width: 235px; max-width: 235px; }
       .card.is-expanded .card-expand-box {
         display: flex;
