@@ -5049,7 +5049,7 @@
   },
   {
     "id": 1797693095025,
-    "title": "Зловещие Мертвецы: Пекло",
+    "title": "Зловещие мертвецы: Пекло",
     "type": "movie",
     "year": 2026,
     "genres": [
@@ -5075,7 +5075,9 @@
     "franchises": [],
     "collections": [
       "cmxwirx37"
-    ]
+    ],
+    "backdrop": "https://image.tmdb.org/t/p/w1280/o0jkkpcN81QqSl8DMLScBCXyUH9.jpg",
+    "duration": "1 ч 50 мин"
   },
   {
     "id": 1797692962350,
