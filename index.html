@@ -971,13 +971,14 @@
     .tab.on { color: var(--accent); background: rgba(255, 85, 0, 0.14); }
 
     @media (max-width: 768px) {
-      .hero-slide { display: block; min-height: 0; }
+      .hero-slide { display: block; min-height: 0; cursor: pointer; }
       .hero-bg { bottom: auto; height: 470px; }
       .hero-poster { top: 20px; right: auto; left: 50%; transform: translateX(-50%); height: 330px; }
       .hero-shade { bottom: auto; height: 470px; background: linear-gradient(0deg, #0f1014 0%, rgba(15, 16, 20, 0.55) 40%, rgba(15, 16, 20, 0.1) 100%); }
-      .hero-inner { padding: 340px 16px 78px; }
+      .hero-inner { padding: 340px 16px 64px; }
       .hero-info { max-width: 100%; }
       .hero-title { font-size: 2rem; }
+      .hero-btn { display: none; }
       .hero-controls { bottom: 16px; }
       .hero-arrow { display: none; }
       .hero-dot { width: 14px; }
@@ -3717,12 +3718,13 @@ await deletePosterFile(oldPoster, updated);
     backupMsg('Готово: восстановлено проектов ' + data.movies.length + ', подборок и франшиз ' + data.catalog.length + '.', 'ok');
   }
 
-  /* ====================== ГЛАВНАЯ: HERO «ТОП ГОДА» И КАРУСЕЛИ ====================== */
-  const HOME_ROW_LIMIT = 20;
+   /* ====================== ГЛАВНАЯ: HERO «ТОП ГОДА» И КАРУСЕЛИ ====================== */
+  const HOME_ROW_LIMIT = 10;
   let heroItems = new Array();
   let heroIdx = 0;
   let heroTimer = null;
   let heroKey = '';
+  let heroSwiped = false;
 
   function hasGenreWord(i, w) {
     return Array.isArray(i.genres) && i.genres.some(g => String(g).toLowerCase().includes(w));
@@ -3869,8 +3871,12 @@ await deletePosterFile(oldPoster, updated);
     btn.type = 'button';
     btn.className = 'btn-primary hero-btn';
     btn.textContent = item.type === 'series' ? 'Подробнее о сериале' : 'Подробнее о фильме';
-    btn.onclick = () => openItem(item);
+    btn.onclick = (e) => { e.stopPropagation(); openItem(item); };
     info.appendChild(btn);
+
+    slide.onclick = () => {
+      if (window.innerWidth <= 768 && !heroSwiped) openItem(item);
+    };
 
     inner.appendChild(info);
     slide.appendChild(bg);
@@ -3976,12 +3982,16 @@ await deletePosterFile(oldPoster, updated);
       const t = e.touches[0];
       sx = t.clientX;
       sy = t.clientY;
+      heroSwiped = false;
     }, { passive: true });
     hero.addEventListener('touchend', e => {
       const t = e.changedTouches[0];
       const dx = t.clientX - sx;
       const dy = t.clientY - sy;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) heroGo(heroIdx + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+        heroSwiped = true;
+        heroGo(heroIdx + (dx < 0 ? 1 : -1));
+      }
     }, { passive: true });
   }
 
