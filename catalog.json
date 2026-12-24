@@ -144,6 +144,14 @@
     "tint": true
   },
   {
+    "id": "cmxwi4vda",
+    "name": "Пираты Карибского моря",
+    "kind": "franchise",
+    "icon_type": "url",
+    "icon": "icons/icon-1797810803001.png",
+    "tint": true
+  },
+  {
     "id": "cmxwgzhfy",
     "name": "Лучшие Фильмы",
     "kind": "franchise",
@@ -157,14 +165,6 @@
     "kind": "franchise",
     "icon_type": "url",
     "icon": "https://static.thenounproject.com/png/124594-200.png",
-    "tint": true
-  },
-  {
-    "id": "cmxwi4vda",
-    "name": "Пираты Карибского моря",
-    "kind": "franchise",
-    "icon_type": "url",
-    "icon": "icons/icon-1797810803001.png",
     "tint": true
   },
   {
