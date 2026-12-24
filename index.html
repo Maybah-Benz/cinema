@@ -817,8 +817,11 @@
     }
     @media (max-width: 600px) {
       .row-scroll .card { flex-basis: 145px; }
-      .row-scroll .card .card-body { display: none; }
-      .row-scroll .card .poster-wrap { border-radius: 12px; }
+      .row-scroll .card .card-body { padding: 8px 9px; gap: 3px; }
+      .row-scroll .card .card-title { font-size: 0.85rem; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .row-scroll .card .card-meta { font-size: 0.74rem; }
+      .row-scroll .card .genres { display: none; }
+      .row-scroll .card .oscar-label { font-size: 0.7rem; margin-top: 2px; }
       .badge-best { top: auto; right: auto; bottom: 8px; left: 8px; font-size: 0.68rem; padding: 3px 7px; }
       .row-scroll { gap: 12px; }
       .row-title { font-size: 1.25rem; }
@@ -1298,7 +1301,13 @@
     st.classList.toggle('on', on);
   }
 
+  function closeOverlaysForTab() {
+    document.getElementById('catalog-modal').classList.remove('open');
+    document.getElementById('settings-modal').classList.remove('open');
+  }
+
   function openSettings() {
+    closeOverlaysForTab();
     closePanel();
     closeMenu();
     applyAdminMode();
@@ -1493,9 +1502,10 @@
   }
 
   /* ---------- Навигация ---------- */
-    function setView(v) {
+  function setView(v) {
     view = v;
     if (viewFilters[v]) filters = viewFilters[v];
+    closeOverlaysForTab();
     closeMenu();
     closePanel();
     updateNavActive();
@@ -1531,6 +1541,7 @@
 
   /* ---------- Панель «Каталог» ---------- */
   function openPanel() {
+    closeOverlaysForTab();
     panelOpen = true;
     document.getElementById('catalog-panel').classList.add('open');
     document.getElementById('catalog-overlay').classList.add('open');
@@ -1898,6 +1909,7 @@
   }
 
   function openCatalog() {
+    closeOverlaysForTab();
     closePanel();
     closeMenu();
     if (searchOpen) closeSearch();
@@ -2188,6 +2200,7 @@
   /* ---------- Поиск ---------- */
   function openSearch() {
     searchOpen = true;
+    closeOverlaysForTab();
     closePanel();
     closeMenu();
     window.scrollTo(0, 0);
