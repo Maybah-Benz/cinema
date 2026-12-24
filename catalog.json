@@ -128,6 +128,14 @@
     "tint": true
   },
   {
+    "id": "cmxwmmlpw",
+    "name": "Другие Миры и Измерения",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797818349165.png",
+    "tint": true
+  },
+  {
     "id": "knights",
     "name": "Про Рыцарей",
     "kind": "collection",
@@ -269,14 +277,6 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1797817865727.png",
-    "tint": true
-  },
-  {
-    "id": "cmxwmmlpw",
-    "name": "Другие Миры и Измерения",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/icon-1797818349165.png",
     "tint": true
   },
   {
