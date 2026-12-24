@@ -3791,10 +3791,13 @@
       "lotr"
     ],
     "collections": [
-      "cmxwlwuc7",
-      "cmxwm5zh6"
+      "cmxwm5zh6",
+      "cmxwlwuc7"
     ],
-    "added_at": 1797831755334
+    "added_at": 1797831755334,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/z51Wzj94hvAIsWfknifKTqKJRwp.jpg",
+    "duration": "2 ч 59 мин",
+    "oscar_best_animated": false
   },
   {
     "id": 1797831429186,
