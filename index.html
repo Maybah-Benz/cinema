@@ -3447,9 +3447,10 @@ await deletePosterFile(oldPoster, updated);
     const scheme = 'https' + ':' + '//';
     const variants = new Array(
       { name: 'прямой запрос', url: url },
+      { name: 'wsrv.nl', url: scheme + 'wsrv.nl' + '/?url=' + enc },
       { name: 'corsproxy.io', url: scheme + 'corsproxy.io' + '/?' + enc },
       { name: 'allorigins', url: scheme + 'api.allorigins.win' + '/raw?url=' + enc },
-      { name: 'codetabs', url: scheme + 'api.codetabs.com' + '/v1/proxy?quest=' + enc }
+      { name: 'codetabs', url: scheme + 'https://codetabs.com' + '/v1/proxy?quest=' + enc }
     );
     const errors = new Array();
     for (let i = 0; i < variants.length; i++) {
