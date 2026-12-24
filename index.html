@@ -180,11 +180,14 @@
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 20px; }
     .card {
-      background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+      background: transparent; border-radius: 12px; overflow: visible; border: none;
       display: flex; flex-direction: column; transition: transform 0.2s; position: relative;
     }
-    .card:hover { transform: translateY(-4px); border-color: var(--border-hover); }
-    .poster-wrap { position: relative; aspect-ratio: 2/3; background: var(--poster-bg); overflow: hidden; }
+    .card:hover { transform: translateY(-4px); }
+    .poster-wrap { position: relative; aspect-ratio: 2/3; background: var(--poster-bg); overflow: hidden; border-radius: 12px; border: 1px solid var(--border); transition: border-color 0.2s, box-shadow 0.2s; }
+    .card:hover .poster-wrap { border-color: var(--border-hover); }
+    .card.oscar-winner .poster-wrap { border-color: rgba(245, 197, 24, 0.65); box-shadow: 0 0 18px rgba(245, 197, 24, 0.14); }
+    .card.oscar-winner:hover .poster-wrap { border-color: var(--gold); box-shadow: 0 6px 24px rgba(245, 197, 24, 0.25); }
     .poster-wrap img { width: 100%; height: 100%; object-fit: cover; }
     .no-poster {
       width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
@@ -202,75 +205,95 @@
     }
     .badge-oscar svg { width: 16px; height: 34px; display: block; }
     .badge-best {
-      position: absolute; top: 10px; right: 10px; background: var(--accent);
-      color: #fff; font-weight: 700; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem;
+      position: absolute; top: 10px; left: 10px; z-index: 2; background: var(--accent);
+      color: #fff; font-weight: 800; padding: 4px 8px; border-radius: 6px; font-size: 0.72rem;
+      text-transform: uppercase; letter-spacing: 0.3px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     }
-    .card-body { padding: 11px 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-    .card-title { font-weight: 700; font-size: 1rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-    .card-meta { font-size: 0.82rem; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .card-inline-rate { font-weight: 800; font-size: 0.82rem; }
+    .card-body { padding: 9px 2px 0; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .card-head-line { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .card-rate-pill {
+      flex-shrink: 0; font-weight: 800; font-size: 0.76rem; padding: 2px 6px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); line-height: 1.2;
+    }
+    :root[data-theme="light"] .card-rate-pill { background: rgba(0, 0, 0, 0.06); border-color: rgba(0, 0, 0, 0.12); }
+    .card-rate-pill.gold-rating {
+      background: linear-gradient(135deg, #fff1a8 0%, #f5c518 50%, #c89600 100%);
+      color: #14120a !important; border-color: #fff3b0;
+    }
+    .card-title { font-weight: 700; font-size: 0.98rem; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-meta { font-size: 0.8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .genres { display: none; }
     .genre-tag { background: var(--bg); color: var(--muted); font-size: 0.75rem; padding: 3px 8px; border-radius: 4px; }
 
     /* ---------- РАСКРЫТИЕ ШИРОКОГО БАННЕРА ПРИ НАВЕДЕНИИ (ПК, как в Flex) ---------- */
-    .card-hover-wide { display: none; }
+    .card-hover-body { display: none; }
     @media (min-width: 961px) {
       .row-scroll .card {
-        transition: flex-basis 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        transition: flex-basis 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s ease;
       }
       .row-scroll .card.is-expanded {
         flex: 0 0 430px;
         transform: translateY(-4px);
-        border-color: var(--accent);
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
         z-index: 5;
       }
       .row-scroll .card.is-expanded .poster-wrap {
-        aspect-ratio: 16 / 9.6;
+        aspect-ratio: 16 / 9;
+        border-color: var(--accent);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
       }
       .row-scroll .card.is-expanded .poster-wrap > img,
-      .row-scroll .card.is-expanded .poster-wrap > .no-poster,
-      .row-scroll .card.is-expanded .poster-wrap > .badge-rating,
-      .row-scroll .card.is-expanded .poster-wrap > .badge-best {
+      .row-scroll .card.is-expanded .poster-wrap > .no-poster {
         opacity: 0;
-        pointer-events: none;
       }
-      .card-hover-wide {
-        position: absolute;
-        inset: 0;
+      .row-scroll .card.is-expanded .card-body { display: none; }
+      .row-scroll .card.is-expanded .card-hover-body {
         display: flex;
         flex-direction: column;
-        justify-content: flex-end;
-        padding: 16px;
+        gap: 7px;
+        padding: 10px 2px 0;
+      }
+
+      /* В обычной сетке (Фильмы / Сериалы / Поиск) раскрытие идёт широкой карточкой поверх соседей */
+      .grid .card.is-expanded { z-index: 25; }
+      .grid .card .card-expand-box { display: contents; }
+      .grid .card.is-expanded .card-expand-box {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: -8px;
+        left: -8px;
+        width: 420px;
+        background: var(--surface);
+        border: 1px solid var(--accent);
+        border-radius: 14px;
+        padding: 8px 8px 12px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      }
+      .grid .card:nth-child(4n).is-expanded .card-expand-box,
+      .grid .card:last-child.is-expanded .card-expand-box {
+        left: auto;
+        right: -8px;
+      }
+      .grid .card.is-expanded .poster-wrap { aspect-ratio: 16 / 9; border-color: transparent; }
+      .grid .card.is-expanded .poster-wrap > img,
+      .grid .card.is-expanded .poster-wrap > .no-poster { opacity: 0; }
+      .grid .card.is-expanded .card-body { display: none; }
+      .grid .card.is-expanded .card-hover-body {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        padding: 10px 4px 0;
+      }
+
+      .chw-media {
+        position: absolute;
+        inset: 0;
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.25s ease;
         background: #121318;
-        color: #fff;
       }
-      .row-scroll .card.is-expanded .card-hover-wide {
-        opacity: 1;
-        pointer-events: auto;
-      }
-      /* В обычной сетке (Фильмы / Сериалы / Поиск) раскрытие идёт аккуратной широкой накладкой без сдвига соседей */
-      .grid .card { overflow: visible; }
-      .grid .card .poster-wrap { border-radius: 12px 12px 0 0; }
-      .grid .card.is-expanded { z-index: 20; border-color: var(--accent); }
-      .grid .card .card-hover-wide {
-        inset: -1px;
-        width: 420px;
-        min-height: 100%;
-        border-radius: 12px;
-        border: 1px solid var(--accent);
-        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.8);
-        overflow: hidden;
-      }
-      .grid .card:nth-child(4n) .card-hover-wide,
-      .grid .card:last-child .card-hover-wide {
-        left: auto;
-        right: -1px;
-      }
-      .grid .card.is-expanded .card-hover-wide {
+      .card.is-expanded .chw-media {
         opacity: 1;
         pointer-events: auto;
       }
@@ -281,13 +304,13 @@
         background-position: center 20%;
         transition: transform 0.5s ease;
       }
-      .card.is-expanded .chw-bg { transform: scale(1.04); }
+      .card.is-expanded .chw-bg { transform: scale(1.03); }
       .chw-bg.blur { filter: blur(18px) brightness(0.45); transform: scale(1.2); }
       .chw-mini-poster {
         position: absolute;
-        top: 14px;
+        top: 12px;
         right: 14px;
-        height: calc(100% - 28px);
+        height: calc(100% - 24px);
         aspect-ratio: 2 / 3;
         border-radius: 8px;
         object-fit: cover;
@@ -297,70 +320,36 @@
       .chw-shade {
         position: absolute;
         inset: 0;
-        background: linear-gradient(0deg, rgba(14, 15, 20, 0.96) 0%, rgba(14, 15, 20, 0.72) 52%, rgba(14, 15, 20, 0.15) 100%);
-      }
-      .chw-content {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 7px;
-      }
-      .chw-badges {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        align-items: center;
-      }
-      .chw-badge-top {
-        background: var(--accent);
-        color: #fff;
-        font-size: 0.68rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        padding: 3px 8px;
-        border-radius: 6px;
-      }
-      .chw-badge-oscar {
-        background: linear-gradient(135deg, #f6d889 0%, #d4a338 55%, #a87b1e 100%);
-        color: #14120a;
-        font-size: 0.68rem;
-        font-weight: 800;
-        padding: 3px 8px;
-        border-radius: 6px;
+        background: linear-gradient(0deg, rgba(15, 16, 20, 0.55) 0%, rgba(15, 16, 20, 0) 45%);
       }
       .chw-title {
-        font-size: 1.25rem;
+        font-size: 1.15rem;
         font-weight: 800;
-        line-height: 1.15;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+        line-height: 1.2;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .chw-meta {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 6px 10px;
+        gap: 5px 8px;
         font-size: 0.8rem;
-        color: rgba(255, 255, 255, 0.88);
+        color: var(--muted);
       }
-      .chw-rate {
+      .chw-oscar {
+        color: var(--gold);
         font-weight: 800;
-        padding: 2px 7px;
-        border-radius: 6px;
-        background: rgba(15, 16, 20, 0.85);
-        border: 1px solid rgba(245, 197, 24, 0.35);
-      }
-      .chw-rate.gold-rating {
-        background: linear-gradient(135deg, #fff1a8 0%, #f5c518 50%, #c89600 100%);
-        color: #14120a;
-        border-color: #fff3b0;
+        font-size: 0.78rem;
       }
       .chw-btn {
-        margin-top: 4px;
-        padding: 8px 16px;
-        font-size: 0.84rem;
-        border-radius: 9px;
+        margin-top: 2px;
+        width: 100%;
+        padding: 9px 14px;
+        font-size: 0.86rem;
+        border-radius: 10px;
       }
     }
     .book-top-actions {
@@ -586,15 +575,8 @@
       resize: vertical;
     }
 
-    /* ---------- ЗОЛОТОЕ ОФОРМЛЕНИЕ «ОСКАР» ---------- */
-    .card.oscar-winner {
-      border-color: rgba(245, 197, 24, 0.65);
-      box-shadow: 0 0 18px rgba(245, 197, 24, 0.14);
-    }
-    .card.oscar-winner:hover {
-      border-color: var(--gold);
-      box-shadow: 0 6px 24px rgba(245, 197, 24, 0.25);
-    }
+        /* ---------- ЗОЛОТОЕ ОФОРМЛЕНИЕ «ОСКАР» ---------- */
+
     .badge-rating.gold-rating {
       background: linear-gradient(135deg, #fff1a8 0%, #f5c518 50%, #c89600 100%);
       color: #14120a;
@@ -981,12 +963,11 @@
     }
     @media (max-width: 600px) {
       .row-scroll .card { flex-basis: 145px; }
-      .row-scroll .card .card-body { padding: 8px 9px; gap: 3px; }
-      .row-scroll .card .card-title { font-size: 0.85rem; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .row-scroll .card .card-body { padding: 7px 2px 0; gap: 3px; }
+      .row-scroll .card .card-title { font-size: 0.85rem; }
       .row-scroll .card .card-meta { font-size: 0.74rem; }
-      .row-scroll .card .genres { display: none; }
-      .row-scroll .card .oscar-label { font-size: 0.7rem; margin-top: 2px; }
-      .badge-best { top: auto; right: auto; bottom: 8px; left: 8px; font-size: 0.68rem; padding: 3px 7px; }
+      .row-scroll .card .oscar-label { font-size: 0.7rem; margin-top: 1px; }
+      .badge-best { top: 8px; left: 8px; font-size: 0.65rem; padding: 3px 6px; }
       .row-scroll { gap: 12px; }
       .row-title { font-size: 1.25rem; }
     }
@@ -2638,117 +2619,84 @@
     return Math.round(((score - 1) / 9) * 120);
   }
 
-    function buildCard(item) {
+  function buildCard(item) {
     const oscarTxt = oscarTitleOf(item);
     const isOscar = Boolean(oscarTxt);
     const c = document.createElement('div');
     c.className = 'card' + (isOscar ? ' oscar-winner' : '');
-    const w = document.createElement('div'); w.className = 'poster-wrap';
+
+    const box = document.createElement('div');
+    box.className = 'card-expand-box';
+
+    const w = document.createElement('div');
+    w.className = 'poster-wrap';
 
     const score = Math.max(1, Math.min(10, Number(item.rating)));
     const hue = ratingHue(item);
-    const rt = document.createElement('div');
-    rt.className = 'badge-rating' + (isOscar ? ' gold-rating' : '');
-    if (!isOscar) {
-      rt.style.color = 'hsl(' + hue + ', 90%, 60%)';
-      rt.style.borderColor = 'hsla(' + hue + ', 90%, 55%, 0.45)';
-    }
-    rt.textContent = '★ ' + score.toFixed(1);
-    w.appendChild(rt);
 
     if (isTopNow(item)) {
-      const bs = document.createElement('div'); bs.className = 'badge-best'; bs.textContent = 'Топ года'; w.appendChild(bs);
+      const bs = document.createElement('div');
+      bs.className = 'badge-best';
+      bs.textContent = 'Топ года';
+      w.appendChild(bs);
     }
 
     if (item.poster) {
-      const im = document.createElement('img'); im.src = item.poster; im.alt = item.title;
+      const im = document.createElement('img');
+      im.src = item.poster;
+      im.alt = item.title;
       im.onerror = () => { const fb = document.createElement('div'); fb.className = 'no-poster'; fb.textContent = item.title; im.replaceWith(fb); };
       w.appendChild(im);
     } else {
-      const np = document.createElement('div'); np.className = 'no-poster'; np.textContent = item.title; w.appendChild(np);
+      const np = document.createElement('div');
+      np.className = 'no-poster';
+      np.textContent = item.title;
+      w.appendChild(np);
     }
 
-    /* Широкое превью при наведении на ПК */
-    const wide = document.createElement('div');
-    wide.className = 'card-hover-wide';
+    /* Широкий баннер внутри верхней области при наведении на ПК */
+    const media = document.createElement('div');
+    media.className = 'chw-media';
     const wBg = document.createElement('div');
     wBg.className = 'chw-bg' + (item.backdrop ? '' : ' blur');
     const bgSrc = item.backdrop || item.poster || '';
     if (bgSrc) wBg.style.backgroundImage = cssUrl(bgSrc);
-    wide.appendChild(wBg);
+    media.appendChild(wBg);
 
     if (!item.backdrop && item.poster) {
       const mp = document.createElement('img');
       mp.className = 'chw-mini-poster';
       mp.src = item.poster;
       mp.alt = '';
-      wide.appendChild(mp);
+      media.appendChild(mp);
     }
 
     const wShade = document.createElement('div');
     wShade.className = 'chw-shade';
-    wide.appendChild(wShade);
+    media.appendChild(wShade);
+    w.appendChild(media);
 
-    const wCont = document.createElement('div');
-    wCont.className = 'chw-content';
-    if (isTopNow(item) || isOscar) {
-      const bRow = document.createElement('div');
-      bRow.className = 'chw-badges';
-      if (isTopNow(item)) {
-        const tb = document.createElement('span');
-        tb.className = 'chw-badge-top';
-        tb.textContent = 'Топ года';
-        bRow.appendChild(tb);
-      }
-      if (isOscar) {
-        const ob = document.createElement('span');
-        ob.className = 'chw-badge-oscar';
-        ob.textContent = '★ ' + oscarTxt;
-        bRow.appendChild(ob);
-      }
-      wCont.appendChild(bRow);
-    }
+    /* Обычный компактный низ карточки (без рамки: Оценка + Название и Год) */
+    const bd = document.createElement('div');
+    bd.className = 'card-body';
 
-    const wTitle = document.createElement('div');
-    wTitle.className = 'chw-title';
-    wTitle.textContent = item.title || '';
-    wCont.appendChild(wTitle);
+    const headLine = document.createElement('div');
+    headLine.className = 'card-head-line';
+    const ratePill = document.createElement('span');
+    ratePill.className = 'card-rate-pill' + (isOscar ? ' gold-rating' : '');
+    if (!isOscar) ratePill.style.color = 'hsl(' + hue + ', 90%, 60%)';
+    ratePill.textContent = score.toFixed(1);
+    const tt = document.createElement('div');
+    tt.className = 'card-title';
+    tt.textContent = item.title;
+    headLine.appendChild(ratePill);
+    headLine.appendChild(tt);
+    bd.appendChild(headLine);
 
-    const wMeta = document.createElement('div');
-    wMeta.className = 'chw-meta';
-    const wRate = document.createElement('span');
-    wRate.className = 'chw-rate' + (isOscar ? ' gold-rating' : '');
-    if (!isOscar) wRate.style.color = 'hsl(' + hue + ', 90%, 60%)';
-    wRate.textContent = '★ ' + score.toFixed(1);
-    wMeta.appendChild(wRate);
-
-    const mParts = [kindLabel(item), yearLabel(item)];
-    if (item.country) mParts.push(item.country);
-    if (item.type === 'series') {
-      if (seasonsText(item)) mParts.push(seasonsText(item));
-    } else if (item.duration) {
-      mParts.push(item.duration);
-    }
-    if (Array.isArray(item.genres) && item.genres.length) mParts.push(item.genres.slice(0, 2).join(', '));
-    const mSpan = document.createElement('span');
-    mSpan.textContent = mParts.join(' • ');
-    wMeta.appendChild(mSpan);
-    wCont.appendChild(wMeta);
-
-    const wBtn = document.createElement('button');
-    wBtn.type = 'button';
-    wBtn.className = 'btn-primary chw-btn';
-    wBtn.textContent = item.type === 'series' ? 'Подробнее о сериале' : 'Подробнее о фильме';
-    wCont.appendChild(wBtn);
-
-    wide.appendChild(wCont);
-    w.appendChild(wide);
-
-    const bd = document.createElement('div'); bd.className = 'card-body';
-    const tt = document.createElement('div'); tt.className = 'card-title'; tt.textContent = item.title; bd.appendChild(tt);
-    const mt = document.createElement('div'); mt.className = 'card-meta';
+    const mt = document.createElement('div');
+    mt.className = 'card-meta';
     const sTxt = item.type === 'series' ? seasonsText(item) : (item.duration || '');
-    mt.textContent = kindLabel(item) + ' • ' + yearLabel(item) + (sTxt ? ' • ' + sTxt : '');
+    mt.textContent = yearLabel(item) + (sTxt ? ' • ' + sTxt : '');
     bd.appendChild(mt);
 
     if (isOscar) {
@@ -2757,6 +2705,50 @@
       osLbl.textContent = oscarTxt;
       bd.appendChild(osLbl);
     }
+
+    /* Подробный низ карточки под широким баннером при наведении на ПК (как на Flex) */
+    const hBody = document.createElement('div');
+    hBody.className = 'card-hover-body';
+
+    const hTitle = document.createElement('div');
+    hTitle.className = 'chw-title';
+    hTitle.textContent = item.title || '';
+    hBody.appendChild(hTitle);
+
+    const hMeta = document.createElement('div');
+    hMeta.className = 'chw-meta';
+    const hRate = document.createElement('span');
+    hRate.className = 'card-rate-pill' + (isOscar ? ' gold-rating' : '');
+    if (!isOscar) hRate.style.color = 'hsl(' + hue + ', 90%, 60%)';
+    hRate.textContent = '★ ' + score.toFixed(1);
+    hMeta.appendChild(hRate);
+
+    const mParts = [kindLabel(item)];
+    if (item.country) mParts.push(item.country);
+    mParts.push(yearLabel(item));
+    if (item.type === 'series') {
+      if (seasonsText(item)) mParts.push(seasonsText(item));
+    } else if (item.duration) {
+      mParts.push(item.duration);
+    }
+    if (Array.isArray(item.genres) && item.genres.length) mParts.push(item.genres.slice(0, 3).join(', '));
+    const mSpan = document.createElement('span');
+    mSpan.textContent = mParts.join(' • ');
+    hMeta.appendChild(mSpan);
+    hBody.appendChild(hMeta);
+
+    if (isOscar) {
+      const hOscar = document.createElement('div');
+      hOscar.className = 'chw-oscar';
+      hOscar.textContent = '★ ' + oscarTxt;
+      hBody.appendChild(hOscar);
+    }
+
+    const hBtn = document.createElement('button');
+    hBtn.type = 'button';
+    hBtn.className = 'btn-primary chw-btn';
+    hBtn.textContent = item.type === 'series' ? 'Подробнее о сериале' : 'Подробнее о фильме';
+    hBody.appendChild(hBtn);
 
     let hoverTimer = null;
     c.addEventListener('mouseenter', () => {
@@ -2770,7 +2762,10 @@
 
     c.style.cursor = 'pointer';
     c.onclick = () => openItem(item);
-    c.appendChild(w); c.appendChild(bd);
+    box.appendChild(w);
+    box.appendChild(bd);
+    box.appendChild(hBody);
+    c.appendChild(box);
     return c;
   }
 
