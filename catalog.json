@@ -72,14 +72,6 @@
     "tint": true
   },
   {
-    "id": "ufo",
-    "name": "Про НЛО",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/icon-1797810489112.png",
-    "tint": true
-  },
-  {
     "id": "ghosts",
     "name": "Про Призраков",
     "kind": "collection",
@@ -173,6 +165,14 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/sport.png",
+    "tint": true
+  },
+  {
+    "id": "ufo",
+    "name": "Про НЛО",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797810489112.png",
     "tint": true
   },
   {
