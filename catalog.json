@@ -128,6 +128,14 @@
     "tint": true
   },
   {
+    "id": "cmxwlklf5",
+    "name": "Про Маньяков",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797816575874.png",
+    "tint": true
+  },
+  {
     "id": "cmxwmmlpw",
     "name": "Другие Миры и Измерения",
     "kind": "collection",
@@ -253,14 +261,6 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1797816189504.png",
-    "tint": true
-  },
-  {
-    "id": "cmxwlklf5",
-    "name": "Про Маньяков",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/icon-1797816575874.png",
     "tint": true
   },
   {
