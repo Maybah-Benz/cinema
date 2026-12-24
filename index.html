@@ -182,6 +182,7 @@
     .card {
       background: transparent; border-radius: 12px; overflow: visible; border: none;
       display: flex; flex-direction: column; transition: transform 0.2s; position: relative;
+      min-width: 0;
     }
     .card:hover { transform: translateY(-4px); }
     .poster-wrap { position: relative; aspect-ratio: 2/3; background: var(--poster-bg); overflow: hidden; border-radius: 12px; border: 1px solid var(--border); transition: border-color 0.2s, box-shadow 0.2s; }
@@ -233,6 +234,8 @@
       }
       .row-scroll .card.is-expanded {
         flex: 0 0 430px;
+        width: 430px;
+        max-width: 430px;
         transform: translateY(-4px);
         z-index: 5;
       }
@@ -911,7 +914,7 @@
       scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
     .row-scroll::-webkit-scrollbar { display: none; }
-    .row-scroll .card { flex: 0 0 200px; scroll-snap-align: start; }
+    .row-scroll .card { flex: 0 0 200px; width: 200px; max-width: 200px; scroll-snap-align: start; }
     .row-arrow {
       position: absolute; top: 42%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%;
       background: rgba(15, 16, 20, 0.88); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; padding: 0;
@@ -962,7 +965,7 @@
       body { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
     }
     @media (max-width: 600px) {
-      .row-scroll .card { flex-basis: 145px; }
+      .row-scroll .card { flex: 0 0 145px; width: 145px; max-width: 145px; }
       .row-scroll .card .card-body { padding: 7px 2px 0; gap: 3px; }
       .row-scroll .card .card-title { font-size: 0.85rem; }
       .row-scroll .card .card-meta { font-size: 0.74rem; }
@@ -2743,13 +2746,7 @@
       hOscar.textContent = '★ ' + oscarTxt;
       hBody.appendChild(hOscar);
     }
-
-    const hBtn = document.createElement('button');
-    hBtn.type = 'button';
-    hBtn.className = 'btn-primary chw-btn';
-    hBtn.textContent = item.type === 'series' ? 'Подробнее о сериале' : 'Подробнее о фильме';
-    hBody.appendChild(hBtn);
-
+   
     let hoverTimer = null;
     c.addEventListener('mouseenter', () => {
       if (window.innerWidth <= 960) return;
