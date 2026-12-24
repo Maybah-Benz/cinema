@@ -1306,10 +1306,11 @@
     document.getElementById('settings-modal').classList.remove('open');
   }
 
-  function openSettings() {
+   function openSettings() {
     closeOverlaysForTab();
     closePanel();
     closeMenu();
+    if (searchOpen) closeSearch();
     applyAdminMode();
     document.getElementById('settings-modal').classList.add('open');
     updateTabBar();
@@ -1508,6 +1509,7 @@
     closeOverlaysForTab();
     closeMenu();
     closePanel();
+    if (searchOpen) closeSearch();
     updateNavActive();
     syncPanelUI();
     window.scrollTo(0, 0);
@@ -2225,6 +2227,10 @@
   }
 
   function dismissSearchBlur() {
+    if (!searchQuery.trim()) {
+      closeSearch();
+      return;
+    }
     document.getElementById('blur-overlay').classList.remove('open');
     document.getElementById('search-input').blur();
   }
@@ -3612,10 +3618,10 @@ await deletePosterFile(oldPoster, updated);
     if (!bar) return;
     const cat = document.getElementById('catalog-modal').classList.contains('open');
     const set = document.getElementById('settings-modal').classList.contains('open');
-    const calm = !searchOpen && !cat && !set && !panelOpen;
+    const calm = !cat && !set && !panelOpen && !(searchOpen && !searchQuery.trim());
     const state = {
       home: (view === 'home' || view === 'fresh') && calm,
-      catalog: cat || (view === 'category' && !searchOpen && !set && !panelOpen),
+      catalog: cat || (view === 'category' && calm),
       search: searchOpen,
       filter: panelOpen,
       settings: set
