@@ -3376,14 +3376,26 @@ await deletePosterFile(oldPoster, updated);
     });
   }
 
+    function buildProxyUrls(targetUrl) {
+    const list = [targetUrl];
+    try {
+      const p1 = new URL('https://' + 'corsproxy.io' + '/');
+      p1.search = '?' + encodeURIComponent(targetUrl);
+      list.push(p1.toString());
+
+      const p2 = new URL('https://' + 'api.allorigins.win' + '/raw');
+      p2.searchParams.set('url', targetUrl);
+      list.push(p2.toString());
+
+      const p3 = new URL('https://' + 'https://codetabs.com' + '/v1/proxy');
+      p3.searchParams.set('quest', targetUrl);
+      list.push(p3.toString());
+    } catch (e) {}
+    return list;
+  }
+
   async function fetchImageBlob(url) {
-    const enc = encodeURIComponent(url);
-    const candidates = [
-      url,
-      'https://corsproxy.io' + enc,
-      'https://allorigins.win' + enc,
-      'https://codetabs.com' + enc
-    ];
+    const candidates = buildProxyUrls(url);
     let lastErr = null;
     for (let i = 0; i < candidates.length; i++) {
       try {
