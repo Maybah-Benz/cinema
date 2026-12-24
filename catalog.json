@@ -72,6 +72,14 @@
     "tint": true
   },
   {
+    "id": "ghosts",
+    "name": "Про Призраков",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/ghosts.png",
+    "tint": true
+  },
+  {
     "id": "knights",
     "name": "Про Рыцарей",
     "kind": "collection",
@@ -149,14 +157,6 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1797810286473.png",
-    "tint": true
-  },
-  {
-    "id": "ghosts",
-    "name": "Про Призраков",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/ghosts.png",
     "tint": true
   },
   {
