@@ -236,7 +236,7 @@
       .row-scroll { overflow-y: visible; }
       .card.is-expanded { z-index: 25; transform: none; }
       .card .card-expand-box { display: contents; }
-      .row-scroll .card { flex: 0 0 235px; width: 235px; max-width: 235px; }
+      .row-scroll .card { flex: 0 0 235px !important; width: 235px !important; max-width: 235px !important; }
       .card.is-expanded .card-expand-box {
         display: flex;
         flex-direction: column;
@@ -244,7 +244,7 @@
         top: -6px;
         left: 50%;
         transform: translateX(-50%);
-        width: 360px;
+        width: 415px;
         background: var(--surface);
         border: 1px solid var(--accent);
         border-radius: 14px;
@@ -272,28 +272,6 @@
         flex-direction: column;
         gap: 7px;
         padding: 10px 4px 0;
-      }
-
-      /* В обычной сетке (Фильмы / Сериалы / Поиск) раскрытие идёт широкой карточкой поверх соседей */
-      .grid .card.is-expanded { z-index: 25; }
-      .grid .card .card-expand-box { display: contents; }
-      .grid .card.is-expanded .card-expand-box {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: -8px;
-        left: -8px;
-        width: 420px;
-        background: var(--surface);
-        border: 1px solid var(--accent);
-        border-radius: 14px;
-        padding: 8px 8px 12px;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
-      }
-      .grid .card:nth-child(4n).is-expanded .card-expand-box,
-      .grid .card:last-child.is-expanded .card-expand-box {
-        left: auto;
-        right: -8px;
       }
       .grid .card.is-expanded .poster-wrap { aspect-ratio: 16 / 9; border-color: transparent; }
       .grid .card.is-expanded .poster-wrap > img,
