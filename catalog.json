@@ -272,6 +272,14 @@
     "tint": true
   },
   {
+    "id": "cmxxxj0n9",
+    "name": "Про Отношения",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797897123505.png",
+    "tint": true
+  },
+  {
     "id": "cmy08zqpc",
     "name": "Про Гениев",
     "kind": "collection",
@@ -357,14 +365,6 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1797879997385.png",
-    "tint": true
-  },
-  {
-    "id": "cmxxxj0n9",
-    "name": "Про Отношения",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/icon-1797897123505.png",
     "tint": true
   },
   {
