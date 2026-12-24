@@ -160,6 +160,14 @@
     "tint": true
   },
   {
+    "id": "cmxwlpx54",
+    "name": "Про Апокалипсис",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797816824137.png",
+    "tint": true
+  },
+  {
     "id": "sport",
     "name": "Про Спорт",
     "kind": "collection",
@@ -221,14 +229,6 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1798028339158.png",
-    "tint": true
-  },
-  {
-    "id": "cmxwlpx54",
-    "name": "Про Апокалипсис",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/icon-1797816824137.png",
     "tint": true
   },
   {
