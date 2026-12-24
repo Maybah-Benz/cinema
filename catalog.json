@@ -80,6 +80,14 @@
     "tint": true
   },
   {
+    "id": "cmxwlpx54",
+    "name": "Про Апокалипсис",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797816824137.png",
+    "tint": true
+  },
+  {
     "id": "tanks",
     "name": "Про Танки",
     "kind": "collection",
@@ -213,14 +221,6 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1797816575874.png",
-    "tint": true
-  },
-  {
-    "id": "cmxwlpx54",
-    "name": "Про Апокалипсис",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/icon-1797816824137.png",
     "tint": true
   },
   {
