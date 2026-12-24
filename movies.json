@@ -4223,7 +4223,7 @@
       "драма"
     ],
     "rating": 9,
-    "poster": "posters/poster-1797715154759-my1ti01z.jpg",
+    "poster": "posters/poster-1797715154759-my2810uh.jpg",
     "link": "https://www.kinopoisk.ru/film/408410/?socialAlias=MTcwODU0NjEx",
     "is_best_of_year": false,
     "year_end": null,
@@ -4232,7 +4232,7 @@
     "episodes": null,
     "country": "США, Германия",
     "director": "Клинт Иствуд",
-    "cast": "Клинт Иствуд, Би Ванг, Кристофер Карли, Эни Хи, Брайан Хейли, Джеральдин Хьюз",
+    "cast": "Клинт Иствуд, Christopher Carley, Bee Vang, Эни Хи, Brian Haley, Geraldine Hughes, Dreama Walker, Брайан Хоу",
     "budget": "$33 млн",
     "box_office": "$270 млн",
     "awards": "Премия «Сезар»: Лучший фильм на иностранном языке; Премия Итальянская национальная кинопремия: Лучший иностранный фильм; Премия Национальный совет кинокритиков США: Лучшая мужская роль Клинт Иствуд, Лучший оригинальный сценарий Ник Шенк",
@@ -4242,7 +4242,10 @@
     "franchises": [],
     "collections": [
       "crime"
-    ]
+    ],
+    "backdrop": "posters/poster-1797715154759-bg-my2812m5.jpg",
+    "duration": "1 ч 56 мин",
+    "oscar_best_animated": false
   },
   {
     "id": 1797714979904,
