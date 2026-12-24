@@ -2,7 +2,9 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Kfilms</title>
   <script>try { if (localStorage.getItem('cinema_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1014'/%3E%3Cg transform='translate(5 17.2) scale(0.1317)'%3E%3Cpath d='M0 0H74V78L131 0H238L174 110L96 160L74 178V224H0Z' fill='%23ff7a1a'/%3E%3Cpath d='M96 160L174 110L239 224H144Z' fill='%23ff5500'/%3E%3Cpath d='M131 0H238L198 45L141 22Z' fill='%23ffffff'/%3E%3Cpath d='M239 0L304 110L239 224Z' fill='%23ff7a1a'/%3E%3Cpath d='M239 0L409 110H304Z' fill='%23ffffff'/%3E%3Cpath d='M304 110H409L239 224Z' fill='%23ff5500'/%3E%3C/g%3E%3C/svg%3E">
@@ -229,31 +231,39 @@
     /* ---------- РАСКРЫТИЕ ШИРОКОГО БАННЕРА ПРИ НАВЕДЕНИИ (ПК, как в Flex) ---------- */
     .card-hover-body { display: none; }
     @media (min-width: 961px) {
-      .row-scroll .card {
-        transition: flex-basis 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s ease;
+      .home-row { position: relative; }
+      .home-row:hover { z-index: 15; }
+      .row-scroll { overflow-y: visible; }
+      .card.is-expanded { z-index: 25; transform: none; }
+      .card .card-expand-box { display: contents; }
+      .card.is-expanded .card-expand-box {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: -8px;
+        left: -8px;
+        width: 420px;
+        background: var(--surface);
+        border: 1px solid var(--accent);
+        border-radius: 14px;
+        padding: 8px 8px 12px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.88);
       }
-      .row-scroll .card.is-expanded {
-        flex: 0 0 430px;
-        width: 430px;
-        max-width: 430px;
-        transform: translateY(-4px);
-        z-index: 5;
+      .grid .card:nth-child(4n).is-expanded .card-expand-box,
+      .grid .card:last-child.is-expanded .card-expand-box,
+      .row-scroll .card:last-child.is-expanded .card-expand-box {
+        left: auto;
+        right: -8px;
       }
-      .row-scroll .card.is-expanded .poster-wrap {
-        aspect-ratio: 16 / 9;
-        border-color: var(--accent);
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
-      }
-      .row-scroll .card.is-expanded .poster-wrap > img,
-      .row-scroll .card.is-expanded .poster-wrap > .no-poster {
-        opacity: 0;
-      }
-      .row-scroll .card.is-expanded .card-body { display: none; }
-      .row-scroll .card.is-expanded .card-hover-body {
+      .card.is-expanded .poster-wrap { aspect-ratio: 16 / 9; border-color: transparent; }
+      .card.is-expanded .poster-wrap > img,
+      .card.is-expanded .poster-wrap > .no-poster { opacity: 0; }
+      .card.is-expanded .card-body { display: none; }
+      .card.is-expanded .card-hover-body {
         display: flex;
         flex-direction: column;
         gap: 7px;
-        padding: 10px 2px 0;
+        padding: 10px 4px 0;
       }
 
       /* В обычной сетке (Фильмы / Сериалы / Поиск) раскрытие идёт широкой карточкой поверх соседей */
@@ -527,7 +537,18 @@
 
     /* ---------- МОБИЛЬНАЯ ВЕРСИЯ ---------- */
     @media (max-width: 960px) {
-      header { padding: 6px 16px; }
+      header {
+        padding: calc(6px + env(safe-area-inset-top, 0px)) 16px 8px;
+        background: rgba(15, 16, 20, 0.58);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        backdrop-filter: blur(18px) saturate(160%);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: none;
+      }
+      :root[data-theme="light"] header {
+        background: rgba(243, 244, 247, 0.65);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      }
       .logo-svg { height: 52px; }
       .burger { display: inline-flex; }
       .nav {
