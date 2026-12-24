@@ -80,19 +80,19 @@
     "tint": true
   },
   {
-    "id": "knights",
-    "name": "Про Рыцарей",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/icon-1797810448296.png",
-    "tint": true
-  },
-  {
     "id": "cmxwikgi0",
     "name": "Про Зомби",
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1797811530530.png",
+    "tint": true
+  },
+  {
+    "id": "knights",
+    "name": "Про Рыцарей",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1797810448296.png",
     "tint": true
   },
   {
