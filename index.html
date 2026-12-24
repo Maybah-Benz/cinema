@@ -45,14 +45,25 @@
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 60px; }
     button { font-family: inherit; }
 
-    /* ---------- ШАПКА ---------- */
+        /* ---------- ШАПКА ---------- */
     header {
-      background: var(--header-bg);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(ellipse 45% 140% at 18% 0%, rgba(255, 85, 0, 0.24) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 130% at 82% 100%, rgba(255, 122, 26, 0.16) 0%, transparent 70%),
+        linear-gradient(90deg, rgba(22, 16, 15, 0.95) 0%, rgba(36, 20, 14, 0.94) 50%, rgba(18, 16, 20, 0.95) 100%);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 85, 0, 0.28);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
       position: sticky; top: 0; z-index: 50;
       padding: 8px 24px;
+    }
+    :root[data-theme="light"] header {
+      background:
+        radial-gradient(ellipse 45% 140% at 18% 0%, rgba(255, 85, 0, 0.14) 0%, transparent 70%),
+        linear-gradient(90deg, rgba(255, 248, 244, 0.95) 0%, rgba(247, 244, 242, 0.95) 100%);
+      border-bottom: 1px solid rgba(255, 85, 0, 0.22);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
     }
     .header-inner {
       max-width: 1400px; margin: 0 auto;
@@ -194,11 +205,164 @@
       position: absolute; top: 10px; right: 10px; background: var(--accent);
       color: #fff; font-weight: 700; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem;
     }
-    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .card-title { font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
-    .card-meta { font-size: 0.85rem; color: var(--muted); }
-    .genres { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .card-body { padding: 11px 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .card-title { font-weight: 700; font-size: 1rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-meta { font-size: 0.82rem; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .card-inline-rate { font-weight: 800; font-size: 0.82rem; }
+    .genres { display: none; }
     .genre-tag { background: var(--bg); color: var(--muted); font-size: 0.75rem; padding: 3px 8px; border-radius: 4px; }
+
+    /* ---------- РАСКРЫТИЕ ШИРОКОГО БАННЕРА ПРИ НАВЕДЕНИИ (ПК, как в Flex) ---------- */
+    .card-hover-wide { display: none; }
+    @media (min-width: 961px) {
+      .row-scroll .card {
+        transition: flex-basis 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      }
+      .row-scroll .card.is-expanded {
+        flex: 0 0 430px;
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+        z-index: 5;
+      }
+      .row-scroll .card.is-expanded .poster-wrap {
+        aspect-ratio: 16 / 9.6;
+      }
+      .row-scroll .card.is-expanded .poster-wrap > img,
+      .row-scroll .card.is-expanded .poster-wrap > .no-poster,
+      .row-scroll .card.is-expanded .poster-wrap > .badge-rating,
+      .row-scroll .card.is-expanded .poster-wrap > .badge-best {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .card-hover-wide {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 16px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+        background: #121318;
+        color: #fff;
+      }
+      .row-scroll .card.is-expanded .card-hover-wide {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      /* В обычной сетке (Фильмы / Сериалы / Поиск) раскрытие идёт аккуратной широкой накладкой без сдвига соседей */
+      .grid .card { overflow: visible; }
+      .grid .card .poster-wrap { border-radius: 12px 12px 0 0; }
+      .grid .card.is-expanded { z-index: 20; border-color: var(--accent); }
+      .grid .card .card-hover-wide {
+        inset: -1px;
+        width: 420px;
+        min-height: 100%;
+        border-radius: 12px;
+        border: 1px solid var(--accent);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.8);
+        overflow: hidden;
+      }
+      .grid .card:nth-child(4n) .card-hover-wide,
+      .grid .card:last-child .card-hover-wide {
+        left: auto;
+        right: -1px;
+      }
+      .grid .card.is-expanded .card-hover-wide {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .chw-bg {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center 20%;
+        transition: transform 0.5s ease;
+      }
+      .card.is-expanded .chw-bg { transform: scale(1.04); }
+      .chw-bg.blur { filter: blur(18px) brightness(0.45); transform: scale(1.2); }
+      .chw-mini-poster {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        height: calc(100% - 28px);
+        aspect-ratio: 2 / 3;
+        border-radius: 8px;
+        object-fit: cover;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      .chw-shade {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(0deg, rgba(14, 15, 20, 0.96) 0%, rgba(14, 15, 20, 0.72) 52%, rgba(14, 15, 20, 0.15) 100%);
+      }
+      .chw-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 7px;
+      }
+      .chw-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+      .chw-badge-top {
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        border-radius: 6px;
+      }
+      .chw-badge-oscar {
+        background: linear-gradient(135deg, #f6d889 0%, #d4a338 55%, #a87b1e 100%);
+        color: #14120a;
+        font-size: 0.68rem;
+        font-weight: 800;
+        padding: 3px 8px;
+        border-radius: 6px;
+      }
+      .chw-title {
+        font-size: 1.25rem;
+        font-weight: 800;
+        line-height: 1.15;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+      }
+      .chw-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.88);
+      }
+      .chw-rate {
+        font-weight: 800;
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: rgba(15, 16, 20, 0.85);
+        border: 1px solid rgba(245, 197, 24, 0.35);
+      }
+      .chw-rate.gold-rating {
+        background: linear-gradient(135deg, #fff1a8 0%, #f5c518 50%, #c89600 100%);
+        color: #14120a;
+        border-color: #fff3b0;
+      }
+      .chw-btn {
+        margin-top: 4px;
+        padding: 8px 16px;
+        font-size: 0.84rem;
+        border-radius: 9px;
+      }
+    }
     .book-top-actions {
       position: absolute;
       top: 14px;
@@ -2323,7 +2487,7 @@
     };
 
     const isSeries = item.type === 'series';
-    let kicker = isSeries ? 'О сериале' : 'О фильме';
+    let kicker = isAnime(item) ? 'Об аниме' : (isCartoon(item) ? 'О мультфильме' : (isSeries ? 'О сериале' : 'О фильме'));
     if (isSeries) {
       const parts = new Array();
       if (seasonsText(item)) parts.push(seasonsText(item));
@@ -2474,10 +2638,9 @@
     return Math.round(((score - 1) / 9) * 120);
   }
 
-  function buildCard(item) {
-    const isOscarPic = Boolean(item.oscar_best_picture);
-    const isOscarAnim = Boolean(item.oscar_best_animated);
-    const isOscar = isOscarPic || isOscarAnim;
+    function buildCard(item) {
+    const oscarTxt = oscarTitleOf(item);
+    const isOscar = Boolean(oscarTxt);
     const c = document.createElement('div');
     c.className = 'card' + (isOscar ? ' oscar-winner' : '');
     const w = document.createElement('div'); w.className = 'poster-wrap';
@@ -2505,29 +2668,110 @@
       const np = document.createElement('div'); np.className = 'no-poster'; np.textContent = item.title; w.appendChild(np);
     }
 
+    /* Широкое превью при наведении на ПК */
+    const wide = document.createElement('div');
+    wide.className = 'card-hover-wide';
+    const wBg = document.createElement('div');
+    wBg.className = 'chw-bg' + (item.backdrop ? '' : ' blur');
+    const bgSrc = item.backdrop || item.poster || '';
+    if (bgSrc) wBg.style.backgroundImage = cssUrl(bgSrc);
+    wide.appendChild(wBg);
+
+    if (!item.backdrop && item.poster) {
+      const mp = document.createElement('img');
+      mp.className = 'chw-mini-poster';
+      mp.src = item.poster;
+      mp.alt = '';
+      wide.appendChild(mp);
+    }
+
+    const wShade = document.createElement('div');
+    wShade.className = 'chw-shade';
+    wide.appendChild(wShade);
+
+    const wCont = document.createElement('div');
+    wCont.className = 'chw-content';
+    if (isTopNow(item) || isOscar) {
+      const bRow = document.createElement('div');
+      bRow.className = 'chw-badges';
+      if (isTopNow(item)) {
+        const tb = document.createElement('span');
+        tb.className = 'chw-badge-top';
+        tb.textContent = 'Топ года';
+        bRow.appendChild(tb);
+      }
+      if (isOscar) {
+        const ob = document.createElement('span');
+        ob.className = 'chw-badge-oscar';
+        ob.textContent = '★ ' + oscarTxt;
+        bRow.appendChild(ob);
+      }
+      wCont.appendChild(bRow);
+    }
+
+    const wTitle = document.createElement('div');
+    wTitle.className = 'chw-title';
+    wTitle.textContent = item.title || '';
+    wCont.appendChild(wTitle);
+
+    const wMeta = document.createElement('div');
+    wMeta.className = 'chw-meta';
+    const wRate = document.createElement('span');
+    wRate.className = 'chw-rate' + (isOscar ? ' gold-rating' : '');
+    if (!isOscar) wRate.style.color = 'hsl(' + hue + ', 90%, 60%)';
+    wRate.textContent = '★ ' + score.toFixed(1);
+    wMeta.appendChild(wRate);
+
+    const mParts = [kindLabel(item), yearLabel(item)];
+    if (item.country) mParts.push(item.country);
+    if (item.type === 'series') {
+      if (seasonsText(item)) mParts.push(seasonsText(item));
+    } else if (item.duration) {
+      mParts.push(item.duration);
+    }
+    if (Array.isArray(item.genres) && item.genres.length) mParts.push(item.genres.slice(0, 2).join(', '));
+    const mSpan = document.createElement('span');
+    mSpan.textContent = mParts.join(' • ');
+    wMeta.appendChild(mSpan);
+    wCont.appendChild(wMeta);
+
+    const wBtn = document.createElement('button');
+    wBtn.type = 'button';
+    wBtn.className = 'btn-primary chw-btn';
+    wBtn.textContent = item.type === 'series' ? 'Подробнее о сериале' : 'Подробнее о фильме';
+    wCont.appendChild(wBtn);
+
+    wide.appendChild(wCont);
+    w.appendChild(wide);
+
     const bd = document.createElement('div'); bd.className = 'card-body';
     const tt = document.createElement('div'); tt.className = 'card-title'; tt.textContent = item.title; bd.appendChild(tt);
     const mt = document.createElement('div'); mt.className = 'card-meta';
-    const sTxt = item.type === 'series' ? seasonsText(item) : '';
-    mt.textContent = (item.type === 'movie' ? 'Фильм' : 'Сериал') + ' • ' + yearLabel(item) + (sTxt ? ' • ' + sTxt : '');
+    const sTxt = item.type === 'series' ? seasonsText(item) : (item.duration || '');
+    mt.textContent = kindLabel(item) + ' • ' + yearLabel(item) + (sTxt ? ' • ' + sTxt : '');
     bd.appendChild(mt);
-
-    const gd = document.createElement('div'); gd.className = 'genres';
-    if (item.genres) item.genres.forEach(g => { const tg = document.createElement('span'); tg.className = 'genre-tag'; tg.textContent = g; gd.appendChild(tg); });
-    bd.appendChild(gd);
 
     if (isOscar) {
       const osLbl = document.createElement('div');
       osLbl.className = 'oscar-label';
-      osLbl.textContent = isOscarAnim ? 'Лучший Мультфильм Года' : 'Лучший Фильм Года';
+      osLbl.textContent = oscarTxt;
       bd.appendChild(osLbl);
     }
+
+    let hoverTimer = null;
+    c.addEventListener('mouseenter', () => {
+      if (window.innerWidth <= 960) return;
+      hoverTimer = setTimeout(() => c.classList.add('is-expanded'), 280);
+    });
+    c.addEventListener('mouseleave', () => {
+      clearTimeout(hoverTimer);
+      c.classList.remove('is-expanded');
+    });
 
     c.style.cursor = 'pointer';
     c.onclick = () => openItem(item);
     c.appendChild(w); c.appendChild(bd);
     return c;
-
   }
 
   function render() {
@@ -3291,6 +3535,18 @@ await deletePosterFile(oldPoster, updated);
 
   /* Мультфильм: есть жанр «мультфильм», но нет жанра «аниме» */
   function isCartoon(i) { return !isAnime(i) && hasGenreWord(i, 'мульт'); }
+
+  function kindLabel(i) {
+    if (isAnime(i)) return 'Аниме';
+    if (isCartoon(i)) return 'Мультфильм';
+    return i.type === 'series' ? 'Сериал' : 'Фильм';
+  }
+
+  function oscarTitleOf(i) {
+    if (i.oscar_best_animated || (i.oscar_best_picture && isCartoon(i))) return 'Лучший Мультфильм Года';
+    if (i.oscar_best_picture) return i.type === 'series' ? 'Лучший Сериал Года' : 'Лучший Фильм Года';
+    return '';
+  }
 
   function applyFilterSet(list, f) {
     const lo = f.yFrom === null ? -Infinity : f.yFrom;
