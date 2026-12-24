@@ -189,65 +189,93 @@
     .card:hover { transform: translateY(-4px); }
     .poster-wrap { position: relative; aspect-ratio: 2/3; background: var(--poster-bg); overflow: hidden; border-radius: 12px; border: 1px solid var(--border); transition: border-color 0.2s, box-shadow 0.2s; }
     .card:hover .poster-wrap { border-color: var(--border-hover); }
-    @property --oscar-angle {
-      syntax: '<angle>';
-      initial-value: 0deg;
-      inherits: false;
-    }
-    @keyframes oscarBorderSpin {
-      0% { --oscar-angle: 0deg; }
-      100% { --oscar-angle: 360deg; }
+    @keyframes oscarSpinSlow {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
     }
     .card.oscar-winner .poster-wrap {
-      border: 2.5px solid transparent;
-      background:
-        linear-gradient(var(--poster-bg), var(--poster-bg)) padding-box,
-        conic-gradient(
-          from var(--oscar-angle),
-          rgba(212, 163, 56, 0.38) 0%,
-          rgba(212, 163, 56, 0.38) 54%,
-          #f5c518 68%,
-          #fffbe0 79%,
-          #f5c518 90%,
-          rgba(212, 163, 56, 0.38) 100%
-        ) border-box;
-      box-shadow: 0 0 20px rgba(245, 197, 24, 0.26);
-      animation: oscarBorderSpin 3.6s linear infinite;
+      border: none;
+      padding: 2.5px;
+      background: rgba(212, 163, 56, 0.4);
+      box-shadow: 0 0 20px rgba(245, 197, 24, 0.28);
+    }
+    .card.oscar-winner .poster-wrap::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 220%; height: 220%;
+      background: conic-gradient(
+        transparent 0deg,
+        transparent 210deg,
+        #f5c518 265deg,
+        #fffbe6 300deg,
+        #f5c518 335deg,
+        transparent 360deg
+      );
+      animation: oscarSpinSlow 3.6s linear infinite;
+      z-index: 0;
+    }
+    .card.oscar-winner .poster-wrap > img,
+    .card.oscar-winner .poster-wrap > .no-poster {
+      position: relative;
+      z-index: 1;
+      border-radius: 9.5px;
     }
     .card.oscar-winner:hover .poster-wrap {
-      box-shadow: 0 6px 30px rgba(245, 197, 24, 0.45);
+      box-shadow: 0 6px 30px rgba(245, 197, 24, 0.48);
     }
     .card.oscar-winner.is-expanded .card-expand-box {
-      border: 2.5px solid transparent;
-      background:
-        linear-gradient(var(--surface), var(--surface)) padding-box,
-        conic-gradient(
-          from var(--oscar-angle),
-          rgba(212, 163, 56, 0.42) 0%,
-          rgba(212, 163, 56, 0.42) 54%,
-          #f5c518 68%,
-          #fffbe0 79%,
-          #f5c518 90%,
-          rgba(212, 163, 56, 0.42) 100%
-        ) border-box;
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.88), 0 0 28px rgba(245, 197, 24, 0.35);
-      animation: oscarBorderSpin 3.6s linear infinite;
+      border: 2px solid #f5c518;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.88), 0 0 28px rgba(245, 197, 24, 0.4);
     }
     .book-modal.oscar-winner {
-      border: 2.5px solid transparent;
-      background:
-        linear-gradient(var(--surface), var(--surface)) padding-box,
-        conic-gradient(
-          from var(--oscar-angle),
-          rgba(212, 163, 56, 0.4) 0%,
-          rgba(212, 163, 56, 0.4) 56%,
-          #f5c518 70%,
-          #fffbe0 80%,
-          #f5c518 90%,
-          rgba(212, 163, 56, 0.4) 100%
-        ) border-box;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 38px rgba(245, 197, 24, 0.32);
-      animation: oscarBorderSpin 4.2s linear infinite;
+      border: none !important;
+      padding: 2.5px;
+      background: rgba(212, 163, 56, 0.42) !important;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 38px rgba(245, 197, 24, 0.35) !important;
+    }
+    .book-modal.oscar-winner::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 200%; height: 200%;
+      background: conic-gradient(
+        transparent 0deg,
+        transparent 215deg,
+        #f5c518 270deg,
+        #fffbe6 305deg,
+        #f5c518 340deg,
+        transparent 360deg
+      );
+      animation: oscarSpinSlow 4.2s linear infinite;
+      z-index: 0;
+    }
+    .book-modal.oscar-winner .book-left {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      border-radius: 15.5px 0 0 15.5px;
+    }
+    .book-modal.oscar-winner .book-right {
+      position: relative;
+      z-index: 1;
+      border-radius: 0 15.5px 15.5px 0;
+      overflow: hidden;
+    }
+    @media (max-width: 768px) {
+      .book-modal.oscar-winner .book-left {
+        border-radius: 15.5px;
+        background: transparent;
+      }
+      .book-modal.oscar-winner .book-mobile-bg {
+        inset: 2.5px;
+        border-radius: 15.5px;
+        z-index: 1;
+      }
+      .book-modal.oscar-winner .book-left > * {
+        position: relative;
+        z-index: 2;
+      }
     }
 
     .poster-wrap img { width: 100%; height: 100%; object-fit: cover; }
