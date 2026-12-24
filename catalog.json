@@ -152,6 +152,14 @@
     "tint": true
   },
   {
+    "id": "cmy1few26",
+    "name": "Тарантино",
+    "kind": "franchise",
+    "icon_type": "url",
+    "icon": "https://static.thenounproject.com/png/124594-200.png",
+    "tint": true
+  },
+  {
     "id": "cmxwi4vda",
     "name": "Пираты Карибского моря",
     "kind": "franchise",
@@ -381,14 +389,6 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1798044325380.png",
-    "tint": true
-  },
-  {
-    "id": "cmy1few26",
-    "name": "Тарантино",
-    "kind": "franchise",
-    "icon_type": "url",
-    "icon": "https://static.thenounproject.com/png/124594-200.png",
     "tint": true
   }
 ]
