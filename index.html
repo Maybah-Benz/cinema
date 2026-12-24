@@ -1039,8 +1039,9 @@
     .row-all svg { width: 14px; height: 14px; }
     .row-wrap { position: relative; }
     .row-scroll {
-      display: flex; gap: 16px; overflow-x: auto; padding: 8px 2px 14px;
-      scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      display: flex; gap: 16px; overflow-x: auto; padding: 14px 16px 16px;
+      margin-left: -16px; margin-right: -16px;
+      scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none;
     }
     .row-scroll::-webkit-scrollbar { display: none; }
     .row-scroll .card { flex: 0 0 200px; width: 200px; max-width: 200px; scroll-snap-align: start; }
