@@ -3377,11 +3377,12 @@ await deletePosterFile(oldPoster, updated);
   }
 
   async function fetchImageBlob(url) {
+    const enc = encodeURIComponent(url);
     const candidates = [
       url,
-      'https://corsproxy.io' + encodeURIComponent(url),
-      'https://allorigins.win' + encodeURIComponent(url),
-      'https://codetabs.com' + encodeURIComponent(url)
+      'https://corsproxy.io' + enc,
+      'https://allorigins.win' + enc,
+      'https://codetabs.com' + enc
     ];
     let lastErr = null;
     for (let i = 0; i < candidates.length; i++) {
