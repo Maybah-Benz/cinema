@@ -221,7 +221,7 @@
       border-image-slice: 1;
       pointer-events: none;
       z-index: 3;
-      animation: oscarDegSpin 9s linear infinite;
+      animation: oscarDegSpin 18s linear infinite;
     }
     .card.oscar-winner:hover .poster-wrap {
       box-shadow: 0 6px 30px rgba(245, 197, 24, 0.55);
@@ -253,7 +253,7 @@
       border-image-slice: 1;
       pointer-events: none;
       z-index: 12;
-      animation: oscarDegSpin 11s linear infinite;
+      animation: oscarDegSpin 25s linear infinite;
     }
 
     .poster-wrap img { width: 100%; height: 100%; object-fit: cover; }
@@ -301,7 +301,8 @@
       .row-scroll { overflow-y: visible; }
       .card.is-expanded { z-index: 25; transform: none; }
       .card .card-expand-box { display: contents; }
-      .row-scroll { gap: 20px; }
+      .container { padding-left: 36px; padding-right: 36px; }
+      .row-scroll { gap: 20px; padding-left: 32px; padding-right: 32px; margin-left: -32px; margin-right: -32px; }
       .row-scroll .card { flex: 0 0 235px; width: 235px; max-width: 235px; }
       .card.is-expanded .card-expand-box {
         display: flex;
