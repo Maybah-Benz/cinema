@@ -1,5 +1,40 @@
 [
   {
+    "id": 1798175783746,
+    "title": "День разоблачения",
+    "type": "movie",
+    "year": 2026,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "фантастика",
+      "триллер"
+    ],
+    "rating": 6.4,
+    "country": "США",
+    "director": "Стивен Спилберг",
+    "cast": "Эмили Блант, Джош О'Коннор, Колин Фёрт, Ив Хьюсон, Колман Доминго, Уайатт Рассел, Генри Ллойд-Хьюз, Элизабет Марвел",
+    "budget": "$115 млн",
+    "box_office": "$245 млн",
+    "awards": null,
+    "description": "Человечество узнаёт о прибытии на Землю инопланетян, чьё существование долгое время тщательно скрывалось.",
+    "poster": "posters/poster-1798175783746-my2jfmzi.jpg",
+    "backdrop": "posters/poster-1798175783746-bg-my2jfor6.jpg",
+    "duration": "2 ч",
+    "link": "https://www.kinopoisk.ru/film/4510025/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "ufo"
+    ],
+    "added_at": 1798175788457
+  },
+  {
     "id": 1798175475152,
     "title": "Властелин колец: Кольца Власти",
     "type": "series",
