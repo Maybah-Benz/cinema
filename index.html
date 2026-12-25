@@ -1200,6 +1200,28 @@
       .card.oscar-winner .poster-wrap::after,
       .book-modal.oscar-winner::after { animation: none; }
     }
+      @media (max-width: 768px) {
+      #modal {
+        padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      }
+      #modal .modal {
+        max-height: calc(100vh - 96px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+        padding-bottom: 0;
+      }
+      #modal .modal-actions {
+        position: sticky;
+        bottom: 0;
+        z-index: 5;
+        margin: 8px -20px 0;
+        padding: 12px 20px;
+        background: rgba(24, 26, 32, 0.96);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border);
+      }
+      #modal .modal-actions button {
+        flex: 1;
+      }
+    }
   </style>
 </head>
 <body>
