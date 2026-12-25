@@ -1,5 +1,50 @@
 [
   {
+    "stills": [
+      "posters/still-1798240886425-1-my3m73z1.jpg",
+      "posters/still-1798240886425-2-my3m75pi.jpg",
+      "posters/still-1798240886425-3-my3m777c.jpg",
+      "posters/still-1798240886425-4-my3m78rs.jpg",
+      "posters/still-1798240886425-5-my3m7a4m.jpg"
+    ],
+    "id": 1798240886425,
+    "title": "Плетёный муж",
+    "type": "movie",
+    "year": 2026,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "мелодрама",
+      "фэнтези",
+      "комедия"
+    ],
+    "rating": 8,
+    "country": "Великобритания, США",
+    "director": "Eleanor Wilson, Alex Huston Fischer",
+    "cast": "Оливия Колман, Александр Скарсгард, Питер Динклэйдж, Элизабет Дебики, Марли Сиу, Набхан Ризван, Ричард Э. Грант, Фил Дэниелс",
+    "budget": "$10 млн",
+    "box_office": "$40,6 млн",
+    "awards": null,
+    "description": "Одинокая рыбачка, живущая на окраине небольшой прибрежной деревни, всю жизнь терпит насмешки от своих соседей. Однажды, устав от одиночества, она обращается к местному корзинщику и заказывает себе мужа, сплетённого из лозы. Её неожиданная привязанность к причудливому творению пробуждает ревность и угрожает порядкам деревни.",
+    "poster": "posters/poster-1798240886425-my3m70m3.jpg",
+    "backdrop": "posters/poster-1798240886425-bg-my3m72c3.jpg",
+    "duration": "1 ч 46 мин",
+    "link": null,
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "cmxxnby08",
+      "love",
+      "cmxxxj0n9"
+    ],
+    "added_at": 1798240901245
+  },
+  {
     "id": 1798177027960,
     "title": "Верни её из мёртвых",
     "type": "movie",
