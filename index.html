@@ -1687,8 +1687,12 @@
   }
 
   function closeOverlaysForTab() {
-    document.getElementById('catalog-modal').classList.remove('open');
-    document.getElementById('settings-modal').classList.remove('open');
+    if (typeof closeModal === 'function') closeModal();
+    if (typeof stopBookSlider === 'function') stopBookSlider();
+    ['catalog-modal', 'settings-modal', 'item-modal', 'admin-modal', 'cat-modal'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    });
   }
 
    function openSettings() {
@@ -1909,9 +1913,11 @@
   }
 
   function toggleQuickFilter() {
+    closeOverlaysForTab();
     if (searchOpen) closeSearch();
     if (panelOpen) closePanel(); else openPanel();
   }
+
 
    function toggleMenu() {
     const nav = document.getElementById('nav');
