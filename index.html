@@ -866,11 +866,27 @@
       opacity: 1;
       pointer-events: auto;
     }
+        @keyframes bookSlideZoomA {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.1) translate3d(-1.8%, -1.2%, 0); }
+    }
+    @keyframes bookSlideZoomB {
+      0% { transform: scale(1.09) translate3d(1.5%, -0.8%, 0); }
+      100% { transform: scale(1) translate3d(-0.8%, 1%, 0); }
+    }
     .book-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      will-change: transform;
+      transform: scale(1);
+    }
+    .book-slide.active:nth-child(odd) img {
+      animation: bookSlideZoomA 5.2s ease-out forwards;
+    }
+    .book-slide.active:nth-child(even) img {
+      animation: bookSlideZoomB 5.2s ease-out forwards;
     }
     .book-nav {
       position: absolute;
@@ -979,7 +995,8 @@
       .stills-grid { grid-template-columns: repeat(3, 1fr); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .book-hero-bg { animation: none; }
+      .book-hero-bg,
+      .book-slide.active img { animation: none !important; }
     }
 
      /* Мобильная версия книжной карточки: одно окно с затемнённым постером на фоне */
