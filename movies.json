@@ -4768,7 +4768,7 @@
       "фантастика"
     ],
     "rating": 8.3,
-    "poster": "posters/poster-1797695038687-my1tipza.jpg",
+    "poster": "posters/poster-1797695038687-my28bhh1.jpg",
     "link": "https://www.kinopoisk.ru/film/1236063/?socialAlias=MTcwODU0NjEx",
     "is_best_of_year": false,
     "year_end": null,
@@ -4787,7 +4787,10 @@
     "franchises": [],
     "collections": [
       "cmxwlcbh5"
-    ]
+    ],
+    "backdrop": "posters/poster-1797695038687-bg-my28bjvl.jpg",
+    "duration": "2 ч 30 мин",
+    "oscar_best_animated": false
   },
   {
     "id": 1797694864309,
