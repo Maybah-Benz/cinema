@@ -1,5 +1,42 @@
 [
   {
+    "id": 1798176304563,
+    "title": "Военная машина",
+    "type": "movie",
+    "year": 2026,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "боевик",
+      "фантастика",
+      "триллер"
+    ],
+    "rating": 7,
+    "country": "Австралия, США",
+    "director": "Патрик Хьюз",
+    "cast": "Алан Ритчсон, Стефан Джеймс, Блейк Ричардсон, Деннис Куэйд, Эсай Моралес, Джай Кортни, Алекс Кинг, Кейнан Лонсдейл",
+    "budget": "$80 млн",
+    "box_office": null,
+    "awards": null,
+    "description": "Во время последней изнурительной миссии на подготовке рейнджеров боевой инженер должен возглавить подразделение в схватке с гигантской потусторонней машиной-убийцей.",
+    "poster": "posters/poster-1798176304563-my2jqsul.jpg",
+    "backdrop": "posters/poster-1798176304563-bg-my2jqura.jpg",
+    "duration": "1 ч 49 мин",
+    "link": "https://www.kinopoisk.ru/film/6943933/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "ufo",
+      "cmxwidq8r"
+    ],
+    "added_at": 1798176309560
+  },
+  {
     "id": 1798176140767,
     "title": "Милосердие",
     "type": "movie",
