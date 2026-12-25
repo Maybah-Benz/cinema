@@ -1,5 +1,42 @@
 [
   {
+    "id": 1798174322478,
+    "title": "На краю Оук-стрит",
+    "type": "movie",
+    "year": 2026,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "фантастика",
+      "детектив",
+      "триллер"
+    ],
+    "rating": 7,
+    "country": "США",
+    "director": "Дэвид Роберт Митчелл",
+    "cast": "Энн Хэтэуэй, Юэн Макгрегор, Мэйси Стелла, Кристиан Конвери, Джордан Дэвис, Пи Джей Бирн, Хадсон Мик, Энн Ги Бёрд",
+    "budget": "$80 млн",
+    "box_office": "$120 млн",
+    "awards": null,
+    "description": "Июль 1982-го года. Семейство Платт живёт в пригороде. Однажды в их тихом районе начинают происходить странные явления: по ночам что-то гремит и вспыхивает, во дворе у соседки вырастает причудливое растение, во дворе у соседа — огромная куча экскрементов. Потом случается блэкаут, и, проснувшись поутру, Платты обнаруживают, что их квартал каким-то образом перенёсся на сотни миллионов лет назад, и по улицам теперь бродят голодные динозавры.",
+    "poster": "posters/poster-1798174322478-my2ikbgk.jpg",
+    "backdrop": "posters/poster-1798174322478-bg-my2ikdis.jpg",
+    "duration": "1 ч 39 мин",
+    "link": "https://www.kinopoisk.ru/film/5287148/?utm_referrer=www.google.com&socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "cmxwm5zh6",
+      "cmxwidq8r"
+    ],
+    "added_at": 1798174327605
+  },
+  {
     "id": 1798109679938,
     "title": "Агент Картер",
     "type": "series",
