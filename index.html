@@ -604,18 +604,19 @@
 
     /* ---------- МОДАЛЬНОЕ ОКНО КАРТОЧКИ («КНИГА») ---------- */
     .book-modal {
-      max-width: 940px;
-      width: 95vw;
+      max-width: 1180px;
+      width: 96vw;
       padding: 0;
       overflow: hidden;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 0.92fr 1.28fr;
       grid-template-rows: minmax(0, 1fr);
-      height: min(640px, 88vh);
+      height: min(620px, 88vh);
       max-height: 88vh;
       position: relative;
       border: 1px solid var(--border);
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      background: #0f1014;
     }
     .book-modal.oscar-winner {
       border-color: rgba(245, 197, 24, 0.7);
@@ -642,14 +643,40 @@
       background: var(--accent);
       border-color: var(--accent);
     }
-    .book-left {
+    .book-left-wrap {
+      position: relative;
       min-height: 0;
-      padding: 28px 30px 28px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0f1014;
+    }
+    .book-left-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center 20%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .book-left-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 16, 20, 0.80) 0%, rgba(15, 16, 20, 0.91) 45%, rgba(15, 16, 20, 0.97) 100%);
+    }
+    .book-left {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      min-height: 0;
+      padding: 28px 28px 28px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 14px;
-      border-right: 1px solid var(--border);
+      color: #f3f4f6;
     }
     .book-kicker {
       font-size: 0.82rem;
@@ -659,36 +686,37 @@
       color: var(--accent);
     }
     .book-title {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 800;
       line-height: 1.2;
+      color: #f3f4f6;
     }
     .book-specs {
       display: grid;
-      grid-template-columns: 130px 1fr;
+      grid-template-columns: 120px 1fr;
       gap: 8px 12px;
       font-size: 0.92rem;
       padding: 10px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
     }
     .book-spec-lbl {
-      color: var(--muted);
+      color: #b4bcc8;
       font-weight: 600;
     }
     .book-spec-val {
-      color: var(--text);
+      color: #f3f4f6;
       font-weight: 500;
     }
     .book-desc {
       font-size: 0.95rem;
       line-height: 1.55;
-      color: var(--text);
+      color: #f3f4f6;
       white-space: pre-line;
     }
-      .book-awards {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
+    .book-awards {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 12px;
       padding: 14px 16px;
       font-size: 0.92rem;
@@ -697,9 +725,6 @@
       align-items: center;
       text-align: center;
       gap: 10px;
-    }
-    :root[data-theme="light"] .book-awards {
-      background: rgba(0, 0, 0, 0.025);
     }
     .book-awards-group {
       width: 100%;
@@ -711,10 +736,10 @@
     .book-awards-group + .book-awards-group {
       margin-top: 6px;
       padding-top: 12px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
     }
     .book-awards-lbl {
-      color: var(--text);
+      color: #f3f4f6;
       font-weight: 800;
       font-size: 0.96rem;
       letter-spacing: 0.5px;
@@ -755,12 +780,6 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    :root[data-theme="light"] .book-awards-group:not(.is-oscar) .book-awards-lbl,
-    :root[data-theme="light"] .book-awards-group:not(.is-oscar) .award-text {
-      background: linear-gradient(180deg, #68707d 0%, #3d434d 55%, #1f2329 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
 
     /* Золотой металлический градиент для группы «Оскар» */
     .book-awards-group.is-oscar .book-awards-lbl,
@@ -774,30 +793,108 @@
     }
 
     .book-kp-btn {
-      margin-top: auto;
+      margin-top: 2px;
+      align-self: stretch;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       text-decoration: none;
       text-align: center;
+      flex-shrink: 0;
     }
     .book-right {
-      background: var(--poster-bg);
+      background: #0b0c0f;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       position: relative;
+      user-select: none;
     }
-    .book-right img {
+    .book-slides {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .book-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.55s ease;
+      pointer-events: none;
+    }
+    .book-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .book-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .book-mobile-bg {
-      display: none;
+    .book-slide-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(11, 12, 15, 0.55) 0%, rgba(11, 12, 15, 0) 24%);
+      pointer-events: none;
+    }
+    .book-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(15, 16, 20, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .book-right:hover .book-nav {
+      opacity: 1;
+    }
+    .book-nav:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .book-nav.prev { left: 14px; }
+    .book-nav.next { right: 14px; }
+    .book-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 16, 20, 0.55);
+      backdrop-filter: blur(6px);
+    }
+    .book-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: width 0.2s, background 0.2s;
+    }
+    .book-dot.active {
+      width: 20px;
+      border-radius: 4px;
+      background: var(--accent);
     }
 
      /* Мобильная версия книжной карточки: одно окно с затемнённым постером на фоне */
@@ -816,38 +913,14 @@
       .book-right {
         display: none;
       }
-      .book-mobile-bg {
-        display: block;
-        position: absolute;
-        inset: 0;
-        background-size: cover;
-        background-position: center;
-        z-index: 0;
-      }
-      .book-mobile-bg::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(180deg, rgba(15, 16, 20, 0.78) 0%, rgba(15, 16, 20, 0.92) 45%, rgba(15, 16, 20, 0.98) 100%);
+      .book-left-wrap {
+        border-right: none;
       }
       .book-left {
-        position: relative;
-        z-index: 1;
-        border-right: none;
         padding: 24px 20px;
-        color: #f3f4f6;
-      }
-      .book-left .book-spec-val,
-      .book-left .book-desc,
-      .book-left .book-title {
-        color: #f3f4f6;
-      }
-      .book-left .book-spec-lbl {
-        color: #b4bcc8;
       }
       .book-specs {
         grid-template-columns: 110px 1fr;
-        border-color: rgba(255, 255, 255, 0.15);
       }
     }
 
@@ -1204,7 +1277,7 @@
     <div class="backup-block" id="backup-block">
       <div class="modal-sub">Постеры и резервная копия</div>
       <button type="button" class="btn-secondary" id="migrate-posters-btn" onclick="migrateAllPosters()">Сохранить все постеры в GitHub</button>
-      <button type="button" class="btn-secondary" id="fill-backdrops-btn" onclick="fillMissingMediaFromTmdb()">Докачать широкие фоны и битые постеры из TMDB</button>
+      <button type="button" class="btn-secondary" id="fill-backdrops-btn" onclick="fillMissingMediaFromTmdb()">Докачать фоны, постеры и 5 кадров из TMDB</button>
       <button type="button" class="btn-secondary" onclick="downloadBackup()">Скачать копию (JSON)</button>
       <button type="button" class="btn-secondary" onclick="document.getElementById('backup-file').click()">Восстановить из файла</button>
       <input type="file" id="backup-file" accept="application/json,.json" style="display:none;" onchange="onBackupFile(this)" />
@@ -1302,8 +1375,7 @@
 <!-- Окно детальной карточки фильма / сериала -->
 <div class="modal-backdrop" id="item-modal" onclick="if (event.target === this) closeModalById('item-modal')">
   <div class="modal book-modal" id="book-modal-box">
-    <div class="book-mobile-bg" id="book-mobile-bg"></div>
-        <div class="book-top-actions">
+    <div class="book-top-actions">
       <button type="button" class="book-admin-btn" id="book-edit-btn" title="Редактировать" aria-label="Редактировать">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
@@ -1314,14 +1386,16 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
       </button>
     </div>
-    </button>
-    <div class="book-left">
-      <div class="book-kicker" id="book-kicker">О фильме</div>
-      <h2 class="book-title" id="book-title"></h2>
-      <div class="book-specs" id="book-specs"></div>
-      <div class="book-desc" id="book-desc"></div>
-      <div class="book-awards" id="book-awards" style="display:none;"></div>
-      <a class="btn-primary book-kp-btn" id="book-kp-btn" href="#" target="_blank" rel="noopener noreferrer">Подробнее на Кинопоиске</a>
+    <div class="book-left-wrap">
+      <div class="book-left-bg" id="book-left-bg"></div>
+      <div class="book-left">
+        <div class="book-kicker" id="book-kicker">О фильме</div>
+        <h2 class="book-title" id="book-title"></h2>
+        <div class="book-specs" id="book-specs"></div>
+        <div class="book-desc" id="book-desc"></div>
+        <a class="btn-primary book-kp-btn" id="book-kp-btn" href="#" target="_blank" rel="noopener noreferrer">Подробнее на Кинопоиске</a>
+        <div class="book-awards" id="book-awards" style="display:none;"></div>
+      </div>
     </div>
     <div class="book-right" id="book-right"></div>
   </div>
@@ -2643,28 +2717,89 @@
       awardsEl.style.display = 'none';
     }
 
+    const leftBg = document.getElementById('book-left-bg');
+    const posterSrc = item.poster ? (POSTER_BLOB_CACHE[item.poster] || item.poster) : '';
+    leftBg.style.backgroundImage = posterSrc ? cssUrl(posterSrc) : 'none';
+
     const right = document.getElementById('book-right');
+    stopBookSlider();
     right.innerHTML = '';
-    const mobBg = document.getElementById('book-mobile-bg');
-    if (item.poster) {
-      const posterSrc = POSTER_BLOB_CACHE[item.poster] || item.poster;
-      const im = document.createElement('img');
-      im.src = posterSrc;
-      im.alt = item.title;
-      im.onerror = () => {
-        const fb = document.createElement('div');
-        fb.className = 'no-poster';
-        fb.textContent = item.title;
-        im.replaceWith(fb);
-      };
-      right.appendChild(im);
-      mobBg.style.backgroundImage = "url('" + encodeURI(posterSrc) + "')";
+
+    const rawGallery = Array.isArray(item.stills) && item.stills.length
+      ? item.stills
+      : (item.backdrop ? [item.backdrop] : (item.poster ? [item.poster] : []));
+    const gallery = rawGallery.map(u => POSTER_BLOB_CACHE[u] || u).filter(Boolean);
+
+    if (gallery.length) {
+      const slidesWrap = document.createElement('div');
+      slidesWrap.className = 'book-slides';
+      const slideEls = gallery.map((src, idx) => {
+        const sl = document.createElement('div');
+        sl.className = 'book-slide' + (idx === 0 ? ' active' : '');
+        const im = document.createElement('img');
+        im.src = src;
+        im.alt = (item.title || '') + (gallery.length > 1 ? ' — кадр ' + (idx + 1) : '');
+        sl.appendChild(im);
+        const sh = document.createElement('div');
+        sh.className = 'book-slide-shade';
+        sl.appendChild(sh);
+        slidesWrap.appendChild(sl);
+        return sl;
+      });
+      right.appendChild(slidesWrap);
+
+      if (gallery.length > 1) {
+        let curSlide = 0;
+        const dotEls = [];
+        const goSlide = (nextIdx, manual) => {
+          curSlide = ((nextIdx % gallery.length) + gallery.length) % gallery.length;
+          slideEls.forEach((el, i) => el.classList.toggle('active', i === curSlide));
+          dotEls.forEach((el, i) => el.classList.toggle('active', i === curSlide));
+          if (manual) startBookSlider();
+        };
+        const startBookSlider = () => {
+          stopBookSlider();
+          bookSlideTimer = setInterval(() => goSlide(curSlide + 1, false), 4500);
+        };
+
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'book-nav prev';
+        prevBtn.innerHTML = CHEVRON_L;
+        prevBtn.setAttribute('aria-label', 'Предыдущий кадр');
+        prevBtn.onclick = (e) => { e.stopPropagation(); goSlide(curSlide - 1, true); };
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'book-nav next';
+        nextBtn.innerHTML = CHEVRON_R;
+        nextBtn.setAttribute('aria-label', 'Следующий кадр');
+        nextBtn.onclick = (e) => { e.stopPropagation(); goSlide(curSlide + 1, true); };
+
+        const dotsBox = document.createElement('div');
+        dotsBox.className = 'book-dots';
+        gallery.forEach((_, idx) => {
+          const d = document.createElement('button');
+          d.type = 'button';
+          d.className = 'book-dot' + (idx === 0 ? ' active' : '');
+          d.setAttribute('aria-label', 'Кадр ' + (idx + 1));
+          d.onclick = (e) => { e.stopPropagation(); goSlide(idx, true); };
+          dotsBox.appendChild(d);
+          dotEls.push(d);
+        });
+
+        right.appendChild(prevBtn);
+        right.appendChild(nextBtn);
+        right.appendChild(dotsBox);
+        right.onmouseenter = stopBookSlider;
+        right.onmouseleave = startBookSlider;
+        startBookSlider();
+      }
     } else {
       const np = document.createElement('div');
       np.className = 'no-poster';
-      np.textContent = item.title;
+      np.textContent = item.title || '';
       right.appendChild(np);
-      mobBg.style.backgroundImage = 'none';
     }
 
     document.getElementById('item-modal').classList.add('open');
@@ -2887,6 +3022,7 @@
   function openModal() {
     if (!isAdmin()) return;
     editId = null;
+    pendingTmdbStills = [];
     document.getElementById('modal-title').textContent = 'Добавить в коллекцию';
     document.querySelector('#modal form').reset();
     fillCatChecks(new Array(), new Array());
@@ -2900,6 +3036,7 @@
     const item = items.find(i => sameId(i.id, id));
     if (!item) return;
     editId = item.id;
+    pendingTmdbStills = [];
     const form = document.querySelector('#modal form');
     if (form) form.reset();
     document.getElementById('modal-title').textContent = 'Редактировать запись';
@@ -2936,9 +3073,14 @@ function closeModal() {
 editId = null;
 document.getElementById('modal').classList.remove('open');
 }
+let bookSlideTimer = null;
+function stopBookSlider() {
+  if (bookSlideTimer) { clearInterval(bookSlideTimer); bookSlideTimer = null; }
+}
 function closeModalById(id) {
-document.getElementById(id).classList.remove('open');
-updateTabBar();
+  if (id === 'item-modal') stopBookSlider();
+  document.getElementById(id).classList.remove('open');
+  updateTabBar();
 }
 async function saveItem(e) {
 e.preventDefault();
@@ -3002,8 +3144,23 @@ return;
 }
 }
 
+let stillsVal = Array.isArray(base.stills) ? base.stills.slice() : [];
+if (pendingTmdbStills.length) {
+  const uploadedStills = [];
+  for (let s = 0; s < pendingTmdbStills.length; s++) {
+    btn.textContent = 'Сохраняю кадры (' + (s + 1) + '/' + pendingTmdbStills.length + ')...';
+    try {
+      const localStill = await uploadPosterFromUrl(pendingTmdbStills[s], itemId + '-st' + (s + 1));
+      uploadedStills.push(localStill);
+    } catch (e) {}
+  }
+  if (uploadedStills.length) stillsVal = uploadedStills;
+  pendingTmdbStills = [];
+}
+
 btn.textContent = 'Сохраняю карточку...';
 const itemData = Object.assign(new Object(), base, {
+stills: stillsVal,
 id: itemId,
 title: document.getElementById('f-title').value.trim(),
 type: type,
@@ -3279,15 +3436,34 @@ await deletePosterFile(oldPoster, updated);
     box.style.display = 'block';
   }
 
+    let pendingTmdbStills = [];
+
+  async function fetchTmdbStillsUrls(kind, id) {
+    try {
+      const imgData = await tmdbGet('/' + kind + '/' + id + '/images', { include_image_language: 'null,en,ru' });
+      const backs = listOf(imgData.backdrops);
+      return backs
+        .filter(b => b && b.file_path)
+        .slice(0, 5)
+        .map(b => tmdbBackdropBase() + b.file_path);
+    } catch (e) {
+      return [];
+    }
+  }
+
   async function tmdbPick(kind, id, ow) {
     if (tmdbBusy) return;
     tmdbBusy = true;
-    tmdbMsg('Загружаю данные...');
+    tmdbMsg('Загружаю данные и кадры...');
     try {
       const params = { language: 'ru-RU', append_to_response: kind === 'tv' ? 'aggregate_credits' : 'credits' };
-      const d = await tmdbGet('/' + kind + '/' + id, params);
+      const [d, stillsUrls] = await Promise.all([
+        tmdbGet('/' + kind + '/' + id, params),
+        fetchTmdbStillsUrls(kind, id)
+      ]);
+      pendingTmdbStills = stillsUrls;
       applyTmdbData(kind, d, ow);
-      tmdbMsg('Поля заполнены. Проверьте данные и поставьте свою оценку.', 'ok');
+      tmdbMsg('Поля и кадры (' + stillsUrls.length + ' шт.) заполнены. Проверьте данные и поставьте оценку.', 'ok');
     } catch (err) {
       tmdbMsg(err.message, 'err');
     }
@@ -3650,16 +3826,17 @@ await deletePosterFile(oldPoster, updated);
       const it = items[i];
       const pOk = await checkImageLoads(it.poster);
       const bOk = await checkImageLoads(it.backdrop);
-      if (!pOk || !bOk) toFix.push({ index: i, needPoster: !pOk, needBackdrop: !bOk });
+      const sOk = Array.isArray(it.stills) && it.stills.length >= 3;
+      if (!pOk || !bOk || !sOk) toFix.push({ index: i, needPoster: !pOk, needBackdrop: !bOk, needStills: !sOk });
     }
 
     if (!toFix.length) {
-      backupMsg('У всех проектов уже есть рабочие постеры и широкие фоны!', 'ok');
+      backupMsg('У всех проектов уже есть рабочие постеры, широкие фоны и кадры!', 'ok');
       btn.disabled = false;
       return;
     }
 
-    if (!confirm('Найдено проектов без широкого фона или с битым постером: ' + toFix.length + '.\n\nНайти их в TMDB и сохранить картинки в репозиторий GitHub?')) {
+    if (!confirm('Найдено проектов для докачки (фоны, постеры или 5 кадров): ' + toFix.length + '.\n\nНайти их в TMDB и сохранить картинки в репозиторий GitHub?')) {
       btn.disabled = false;
       return;
     }
@@ -3691,6 +3868,21 @@ await deletePosterFile(oldPoster, updated);
         if (task.needBackdrop && hit.backdrop_path) {
           it.backdrop = await uploadPosterWithRetry(tmdbBackdropBase() + hit.backdrop_path, it.id + '-bg');
           changed = true;
+        }
+        if (task.needStills && hit.id) {
+          const urls = await fetchTmdbStillsUrls(ep, hit.id);
+          const savedStills = [];
+          for (let s = 0; s < urls.length; s++) {
+            try {
+              const p = await uploadPosterWithRetry(urls[s], it.id + '-st' + (s + 1));
+              savedStills.push(p);
+            } catch (e) {}
+            await new Promise(r => setTimeout(r, 150));
+          }
+          if (savedStills.length) {
+            it.stills = savedStills;
+            changed = true;
+          }
         }
         if (changed) done++;
         await new Promise(r => setTimeout(r, 250));
