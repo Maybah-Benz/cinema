@@ -7665,7 +7665,7 @@
       "триллер"
     ],
     "rating": 10,
-    "poster": "posters/poster-1797677064053-my1tktly.jpg",
+    "poster": "posters/poster-1797677064053-my32wvdf.jpg",
     "link": "https://www.kinopoisk.ru/film/10355286/?socialAlias=MTcwODU0NjEx",
     "is_best_of_year": true,
     "year_end": null,
@@ -7683,17 +7683,18 @@
     "oscar_best_picture": false,
     "franchises": [],
     "collections": [
-      "cmxwirx37",
-      "cmxxmryqf"
+      "cmxxmryqf",
+      "cmxwirx37"
     ],
-    "backdrop": "posters/poster-1797677064053-bg-my1tkv8c.jpg",
+    "backdrop": "posters/poster-1797677064053-bg-my32wx7e.jpg",
     "duration": "1 ч 48 мин",
     "stills": [
-      "posters/poster-1797677064053-st1-my2rfdlz.jpg",
-      "posters/poster-1797677064053-st2-my2rffkf.jpg",
       "posters/poster-1797677064053-st3-my2rfhb8.jpg",
       "posters/poster-1797677064053-st4-my2rfj2y.jpg",
-      "posters/poster-1797677064053-st5-my2rfknn.jpg"
-    ]
+      "posters/still-1797677064053-3-my32wyiw.jpg",
+      "posters/still-1797677064053-4-my32wzyd.jpg",
+      "posters/still-1797677064053-5-my32x1lm.jpg"
+    ],
+    "oscar_best_animated": false
   }
 ]
