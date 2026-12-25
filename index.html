@@ -1487,7 +1487,7 @@
 </div>
 
 <!-- Окно добавления / редактирования -->
-<div class="modal-backdrop" id="modal">
+<div class="modal-backdrop" id="modal" onmousedown="this._mdTarget = event.target" onclick="if (event.target === this && this._mdTarget === this) closeModal()">
   <form class="modal" onsubmit="saveItem(event)">
     <h2 id="modal-title">Добавить в коллекцию</h2>
     <div class="title-row">
@@ -3301,9 +3301,19 @@ updateTmdbUi();
 document.getElementById('modal').classList.add('open');
 }
 function closeModal() {
-editId = null;
-document.getElementById('modal').classList.remove('open');
+  if (saving) return;
+  editId = null;
+  if (Array.isArray(formStills)) {
+    formStills.forEach(entry => {
+      if (entry && entry.isLocalBlob) {
+        try { URL.revokeObjectURL(entry.preview); } catch (e) {}
+      }
+    });
+    formStills = [];
+  }
+  document.getElementById('modal').classList.remove('open');
 }
+
 let bookSlideTimer = null;
 function stopBookSlider() {
   if (bookSlideTimer) { clearInterval(bookSlideTimer); bookSlideTimer = null; }
