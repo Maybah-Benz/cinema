@@ -1362,7 +1362,7 @@
     <div class="backup-block" id="backup-block">
       <div class="modal-sub">Постеры и резервная копия</div>
       <button type="button" class="btn-secondary" id="migrate-posters-btn" onclick="migrateAllPosters()">Сохранить все постеры в GitHub</button>
-      <button type="button" class="btn-secondary" id="fill-backdrops-btn" onclick="fillMissingMediaFromTmdb()">Докачать фоны, постеры и 5 кадров из TMDB</button>
+      <button type="button" class="btn-secondary" id="fill-backdrops-btn" onclick="fillMissingMediaFromTmdb()">Докачать широкие фоны и битые постеры из TMDB</button>
       <button type="button" class="btn-secondary" onclick="downloadBackup()">Скачать копию (JSON)</button>
       <button type="button" class="btn-secondary" onclick="document.getElementById('backup-file').click()">Восстановить из файла</button>
       <input type="file" id="backup-file" accept="application/json,.json" style="display:none;" onchange="onBackupFile(this)" />
@@ -1536,6 +1536,14 @@
     <textarea id="f-description" rows="3" placeholder="Описание фильма или сериала"></textarea>
     <input type="url" id="f-poster" placeholder="Ссылка на постер (необязательно)" />
     <input type="url" id="f-backdrop" placeholder="Широкий фон для баннера «Топ года» (необязательно)" />
+    <div class="stills-editor">
+      <div class="stills-head">
+        <span class="modal-sub" id="stills-count-lbl">Кадры из фильма (0 из 5)</span>
+        <button type="button" class="btn-secondary" id="stills-add-btn" style="padding:6px 12px; font-size:0.84rem;" onclick="document.getElementById('f-stills-files').click()">+ Добавить кадры</button>
+        <input type="file" id="f-stills-files" accept="image/jpeg,image/png,image/webp" multiple style="display:none;" onchange="onStillsFiles(this)" />
+      </div>
+      <div class="stills-grid" id="f-stills-preview"></div>
+    </div>
     <input type="url" id="f-link" placeholder="Ссылка на Кинопоиск (необязательно)" />
     <div id="f-cats-wrap" style="display:flex; flex-direction:column; gap:8px;">
       <div class="modal-sub">Франшизы</div>
@@ -3127,12 +3135,119 @@
     if (on) ye.value = '';
   }
 
+    const MAX_STILLS = 5;
+  let formStills = [];
+
+  function renderStillsEditor() {
+    const grid = document.getElementById('f-stills-preview');
+    const lbl = document.getElementById('stills-count-lbl');
+    const addBtn = document.getElementById('stills-add-btn');
+    if (!grid) return;
+    grid.innerHTML = '';
+    lbl.textContent = 'Кадры из фильма (' + formStills.length + ' из ' + MAX_STILLS + ')';
+    addBtn.disabled = formStills.length >= MAX_STILLS;
+
+    formStills.forEach((entry, idx) => {
+      const card = document.createElement('div');
+      card.className = 'still-thumb';
+      const im = document.createElement('img');
+      im.src = entry.preview;
+      im.alt = 'Кадр ' + (idx + 1);
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'still-del';
+      del.title = 'Убрать кадр';
+      del.textContent = '×';
+      del.onclick = () => {
+        if (entry.isLocalBlob) {
+          try { URL.revokeObjectURL(entry.preview); } catch (e) {}
+        }
+        formStills.splice(idx, 1);
+        renderStillsEditor();
+      };
+      card.appendChild(im);
+      card.appendChild(del);
+      grid.appendChild(card);
+    });
+  }
+
+  function onStillsFiles(inp) {
+    const files = Array.from(inp.files || []);
+    inp.value = '';
+    if (!files.length) return;
+    const freeSlots = MAX_STILLS - formStills.length;
+    if (freeSlots <= 0) {
+      alert('Можно добавить максимум ' + MAX_STILLS + ' кадров.');
+      return;
+    }
+    if (files.length > freeSlots) {
+      alert('Будут добавлены только первые ' + freeSlots + ' кадр(а) — максимум ' + MAX_STILLS + ' шт.');
+    }
+    files.slice(0, freeSlots).forEach(file => {
+      formStills.push({
+        file: file,
+        path: null,
+        preview: URL.createObjectURL(file),
+        isLocalBlob: true
+      });
+    });
+    renderStillsEditor();
+  }
+
+  function compressStillFile(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const maxW = 1280;
+        let w = img.naturalWidth || 1280;
+        let h = img.naturalHeight || 720;
+        if (w > maxW) {
+          h = Math.round(h * (maxW / w));
+          w = maxW;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        canvas.toBlob(b => (b ? resolve(b) : reject(new Error('Ошибка сжатия кадра'))), 'image/jpeg', 0.86);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('Не удалось прочитать файл изображения'));
+      };
+      img.src = url;
+    });
+  }
+
+  async function uploadStillFile(file, itemId, num) {
+    const blob = await compressStillFile(file);
+    const cleanId = String(itemId || Date.now()).replace(/[^a-zA-Z0-9_-]/g, '');
+    const path = 'posters/still-' + cleanId + '-' + num + '-' + Date.now().toString(36) + '.jpg';
+    const content = await fileToBase64(blob);
+    const r = await fetch(REPO_URL + '/contents/' + path, {
+      method: 'PUT',
+      headers: {
+        'Authorization': 'token ' + getToken(),
+        'Accept': 'application/vnd.github.v3+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ message: 'Add still ' + cleanId, content: content })
+    });
+    if (!r.ok) throw new Error('GitHub HTTP ' + r.status);
+    POSTER_BLOB_CACHE[path] = URL.createObjectURL(blob);
+    return path;
+  }
+
   function openModal() {
     if (!isAdmin()) return;
     editId = null;
-    pendingTmdbStills = [];
+    formStills = [];
     document.getElementById('modal-title').textContent = 'Добавить в коллекцию';
     document.querySelector('#modal form').reset();
+    renderStillsEditor();
     fillCatChecks(new Array(), new Array());
     toggleSeriesFields();
     updateTmdbUi();
@@ -3144,7 +3259,15 @@
     const item = items.find(i => sameId(i.id, id));
     if (!item) return;
     editId = item.id;
-    pendingTmdbStills = [];
+    formStills = Array.isArray(item.stills)
+      ? item.stills.filter(Boolean).slice(0, MAX_STILLS).map(p => ({
+          file: null,
+          path: p,
+          preview: POSTER_BLOB_CACHE[p] || p,
+          isLocalBlob: false
+        }))
+      : [];
+    renderStillsEditor();
     const form = document.querySelector('#modal form');
     if (form) form.reset();
     document.getElementById('modal-title').textContent = 'Редактировать запись';
@@ -3252,23 +3375,29 @@ return;
 }
 }
 
-let stillsVal = Array.isArray(base.stills) ? base.stills.slice() : [];
-if (pendingTmdbStills.length) {
-  const uploadedStills = [];
-  for (let s = 0; s < pendingTmdbStills.length; s++) {
-    btn.textContent = 'Сохраняю кадры (' + (s + 1) + '/' + pendingTmdbStills.length + ')...';
+const finalStills = [];
+for (let s = 0; s < formStills.length; s++) {
+  const entry = formStills[s];
+  if (entry.path) {
+    finalStills.push(entry.path);
+  } else if (entry.file) {
+    btn.textContent = 'Загружаю кадр ' + (s + 1) + ' из ' + formStills.length + '...';
     try {
-      const localStill = await uploadPosterFromUrl(pendingTmdbStills[s], itemId + '-st' + (s + 1));
-      uploadedStills.push(localStill);
-    } catch (e) {}
+      const savedPath = await uploadStillFile(entry.file, itemId, s + 1);
+      finalStills.push(savedPath);
+    } catch (err) {
+      alert('Не удалось загрузить кадр №' + (s + 1) + ': ' + err.message);
+      saving = false;
+      btn.disabled = false;
+      btn.textContent = origBtnText;
+      return;
+    }
   }
-  if (uploadedStills.length) stillsVal = uploadedStills;
-  pendingTmdbStills = [];
 }
 
 btn.textContent = 'Сохраняю карточку...';
 const itemData = Object.assign(new Object(), base, {
-stills: stillsVal,
+stills: finalStills,
 id: itemId,
 title: document.getElementById('f-title').value.trim(),
 type: type,
@@ -3301,12 +3430,20 @@ itemData.collections = readChecks('f-collections');
 }
 if (!existing) itemData.added_at = Date.now();
 const oldPoster = existing && existing.poster ? String(existing.poster).trim() : '';
+const oldStills = existing && Array.isArray(existing.stills) ? existing.stills.slice() : [];
 const updated = existing
 ? items.map(i => sameId(i.id, existing.id) ? itemData : i)
 : new Array(itemData).concat(items);
 const ok = await syncToGitHub(updated);
-if (ok && oldPoster && oldPoster !== String(posterVal || '').trim()) {
-await deletePosterFile(oldPoster, updated);
+if (ok) {
+  if (oldPoster && oldPoster !== String(posterVal || '').trim()) {
+    await deletePosterFile(oldPoster, updated);
+  }
+  for (let s = 0; s < oldStills.length; s++) {
+    if (!finalStills.includes(oldStills[s])) {
+      await deletePosterFile(oldStills[s], updated);
+    }
+  }
 }
 saving = false;
 btn.disabled = false;
@@ -3544,34 +3681,15 @@ await deletePosterFile(oldPoster, updated);
     box.style.display = 'block';
   }
 
-    let pendingTmdbStills = [];
-
-  async function fetchTmdbStillsUrls(kind, id) {
-    try {
-      const imgData = await tmdbGet('/' + kind + '/' + id + '/images', { include_image_language: 'null,en,ru' });
-      const backs = listOf(imgData.backdrops);
-      return backs
-        .filter(b => b && b.file_path)
-        .slice(0, 5)
-        .map(b => tmdbBackdropBase() + b.file_path);
-    } catch (e) {
-      return [];
-    }
-  }
-
-  async function tmdbPick(kind, id, ow) {
+      async function tmdbPick(kind, id, ow) {
     if (tmdbBusy) return;
     tmdbBusy = true;
-    tmdbMsg('Загружаю данные и кадры...');
+    tmdbMsg('Загружаю данные...');
     try {
       const params = { language: 'ru-RU', append_to_response: kind === 'tv' ? 'aggregate_credits' : 'credits' };
-      const [d, stillsUrls] = await Promise.all([
-        tmdbGet('/' + kind + '/' + id, params),
-        fetchTmdbStillsUrls(kind, id)
-      ]);
-      pendingTmdbStills = stillsUrls;
+      const d = await tmdbGet('/' + kind + '/' + id, params);
       applyTmdbData(kind, d, ow);
-      tmdbMsg('Поля и кадры (' + stillsUrls.length + ' шт.) заполнены. Проверьте данные и поставьте оценку.', 'ok');
+      tmdbMsg('Поля заполнены. Проверьте данные и поставьте свою оценку.', 'ok');
     } catch (err) {
       tmdbMsg(err.message, 'err');
     }
@@ -3934,17 +4052,16 @@ await deletePosterFile(oldPoster, updated);
       const it = items[i];
       const pOk = await checkImageLoads(it.poster);
       const bOk = await checkImageLoads(it.backdrop);
-      const sOk = Array.isArray(it.stills) && it.stills.length >= 3;
-      if (!pOk || !bOk || !sOk) toFix.push({ index: i, needPoster: !pOk, needBackdrop: !bOk, needStills: !sOk });
+      if (!pOk || !bOk) toFix.push({ index: i, needPoster: !pOk, needBackdrop: !bOk });
     }
 
     if (!toFix.length) {
-      backupMsg('У всех проектов уже есть рабочие постеры, широкие фоны и кадры!', 'ok');
+      backupMsg('У всех проектов уже есть рабочие постеры и широкие фоны!', 'ok');
       btn.disabled = false;
       return;
     }
 
-    if (!confirm('Найдено проектов для докачки (фоны, постеры или 5 кадров): ' + toFix.length + '.\n\nНайти их в TMDB и сохранить картинки в репозиторий GitHub?')) {
+    if (!confirm('Найдено проектов без широкого фона или с битым постером: ' + toFix.length + '.\n\nНайти их в TMDB и сохранить картинки в репозиторий GitHub?')) {
       btn.disabled = false;
       return;
     }
@@ -3976,21 +4093,6 @@ await deletePosterFile(oldPoster, updated);
         if (task.needBackdrop && hit.backdrop_path) {
           it.backdrop = await uploadPosterWithRetry(tmdbBackdropBase() + hit.backdrop_path, it.id + '-bg');
           changed = true;
-        }
-        if (task.needStills && hit.id) {
-          const urls = await fetchTmdbStillsUrls(ep, hit.id);
-          const savedStills = [];
-          for (let s = 0; s < urls.length; s++) {
-            try {
-              const p = await uploadPosterWithRetry(urls[s], it.id + '-st' + (s + 1));
-              savedStills.push(p);
-            } catch (e) {}
-            await new Promise(r => setTimeout(r, 150));
-          }
-          if (savedStills.length) {
-            it.stills = savedStills;
-            changed = true;
-          }
         }
         if (changed) done++;
         await new Promise(r => setTimeout(r, 250));
