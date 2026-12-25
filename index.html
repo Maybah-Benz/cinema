@@ -803,6 +803,11 @@
       text-align: center;
       flex-shrink: 0;
     }
+        @keyframes bookKenBurns {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.08) translate3d(-1.5%, -1%, 0); }
+      100% { transform: scale(1) translate3d(0, 0, 0); }
+    }
     .book-right {
       background: #0b0c0f;
       display: flex;
@@ -811,6 +816,39 @@
       overflow: hidden;
       position: relative;
       user-select: none;
+    }
+    .book-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center 22%;
+      animation: bookKenBurns 22s ease-in-out infinite;
+      will-change: transform;
+    }
+    .book-hero-bg.blur {
+      filter: blur(22px) brightness(0.55) saturate(1.15);
+      transform: scale(1.18);
+      animation: none;
+    }
+    .book-hero-poster {
+      position: relative;
+      z-index: 1;
+      height: calc(100% - 56px);
+      max-width: calc(100% - 48px);
+      aspect-ratio: 2 / 3;
+      border-radius: 14px;
+      object-fit: cover;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .book-hero-shade {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        linear-gradient(90deg, rgba(15, 16, 20, 0.45) 0%, rgba(15, 16, 20, 0) 18%),
+        linear-gradient(0deg, rgba(11, 12, 15, 0.5) 0%, rgba(11, 12, 15, 0) 28%);
+      pointer-events: none;
     }
     .book-slides {
       position: relative;
@@ -834,12 +872,6 @@
       object-fit: cover;
       display: block;
     }
-    .book-slide-shade {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(0deg, rgba(11, 12, 15, 0.55) 0%, rgba(11, 12, 15, 0) 24%);
-      pointer-events: none;
-    }
     .book-nav {
       position: absolute;
       top: 50%;
@@ -858,13 +890,8 @@
       opacity: 0;
       transition: opacity 0.2s, background 0.2s, border-color 0.2s;
     }
-    .book-right:hover .book-nav {
-      opacity: 1;
-    }
-    .book-nav:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
+    .book-right:hover .book-nav { opacity: 1; }
+    .book-nav:hover { background: var(--accent); border-color: var(--accent); }
     .book-nav.prev { left: 14px; }
     .book-nav.next { right: 14px; }
     .book-dots {
@@ -895,6 +922,64 @@
       width: 20px;
       border-radius: 4px;
       background: var(--accent);
+    }
+    .stills-editor {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+    .stills-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stills-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .still-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--poster-bg);
+    }
+    .still-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .still-del {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 16, 20, 0.82);
+      color: #fff;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .still-del:hover { background: var(--danger); }
+    @media (max-width: 600px) {
+      .stills-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .book-hero-bg { animation: none; }
     }
 
      /* Мобильная версия книжной карточки: одно окно с затемнённым постером на фоне */
@@ -2724,35 +2809,37 @@
     const right = document.getElementById('book-right');
     stopBookSlider();
     right.innerHTML = '';
+    right.onmouseenter = null;
+    right.onmouseleave = null;
 
-    const rawGallery = Array.isArray(item.stills) && item.stills.length
-      ? item.stills
-      : (item.backdrop ? [item.backdrop] : (item.poster ? [item.poster] : []));
-    const gallery = rawGallery.map(u => POSTER_BLOB_CACHE[u] || u).filter(Boolean);
+    const manualStills = Array.isArray(item.stills)
+      ? item.stills.map(u => POSTER_BLOB_CACHE[u] || u).filter(Boolean)
+      : [];
+    const backdropSrc = item.backdrop ? (POSTER_BLOB_CACHE[item.backdrop] || item.backdrop) : '';
 
-    if (gallery.length) {
+    if (manualStills.length) {
       const slidesWrap = document.createElement('div');
       slidesWrap.className = 'book-slides';
-      const slideEls = gallery.map((src, idx) => {
+      const slideEls = manualStills.map((src, idx) => {
         const sl = document.createElement('div');
         sl.className = 'book-slide' + (idx === 0 ? ' active' : '');
         const im = document.createElement('img');
         im.src = src;
-        im.alt = (item.title || '') + (gallery.length > 1 ? ' — кадр ' + (idx + 1) : '');
+        im.alt = (item.title || '') + (manualStills.length > 1 ? ' — кадр ' + (idx + 1) : '');
         sl.appendChild(im);
         const sh = document.createElement('div');
-        sh.className = 'book-slide-shade';
+        sh.className = 'book-hero-shade';
         sl.appendChild(sh);
         slidesWrap.appendChild(sl);
         return sl;
       });
       right.appendChild(slidesWrap);
 
-      if (gallery.length > 1) {
+      if (manualStills.length > 1) {
         let curSlide = 0;
         const dotEls = [];
         const goSlide = (nextIdx, manual) => {
-          curSlide = ((nextIdx % gallery.length) + gallery.length) % gallery.length;
+          curSlide = ((nextIdx % manualStills.length) + manualStills.length) % manualStills.length;
           slideEls.forEach((el, i) => el.classList.toggle('active', i === curSlide));
           dotEls.forEach((el, i) => el.classList.toggle('active', i === curSlide));
           if (manual) startBookSlider();
@@ -2778,7 +2865,7 @@
 
         const dotsBox = document.createElement('div');
         dotsBox.className = 'book-dots';
-        gallery.forEach((_, idx) => {
+        manualStills.forEach((_, idx) => {
           const d = document.createElement('button');
           d.type = 'button';
           d.className = 'book-dot' + (idx === 0 ? ' active' : '');
@@ -2795,6 +2882,27 @@
         right.onmouseleave = startBookSlider;
         startBookSlider();
       }
+    } else if (backdropSrc) {
+      const bg = document.createElement('div');
+      bg.className = 'book-hero-bg';
+      bg.style.backgroundImage = cssUrl(backdropSrc);
+      const shade = document.createElement('div');
+      shade.className = 'book-hero-shade';
+      right.appendChild(bg);
+      right.appendChild(shade);
+    } else if (posterSrc) {
+      const bg = document.createElement('div');
+      bg.className = 'book-hero-bg blur';
+      bg.style.backgroundImage = cssUrl(posterSrc);
+      const im = document.createElement('img');
+      im.className = 'book-hero-poster';
+      im.src = posterSrc;
+      im.alt = item.title || '';
+      const shade = document.createElement('div');
+      shade.className = 'book-hero-shade';
+      right.appendChild(bg);
+      right.appendChild(im);
+      right.appendChild(shade);
     } else {
       const np = document.createElement('div');
       np.className = 'no-poster';
