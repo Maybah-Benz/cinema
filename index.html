@@ -1204,6 +1204,7 @@
     <div class="backup-block" id="backup-block">
       <div class="modal-sub">Постеры и резервная копия</div>
       <button type="button" class="btn-secondary" id="migrate-posters-btn" onclick="migrateAllPosters()">Сохранить все постеры в GitHub</button>
+      <button type="button" class="btn-secondary" id="fill-backdrops-btn" onclick="fillMissingMediaFromTmdb()">Докачать широкие фоны и битые постеры из TMDB</button>
       <button type="button" class="btn-secondary" onclick="downloadBackup()">Скачать копию (JSON)</button>
       <button type="button" class="btn-secondary" onclick="document.getElementById('backup-file').click()">Восстановить из файла</button>
       <input type="file" id="backup-file" accept="application/json,.json" style="display:none;" onchange="onBackupFile(this)" />
@@ -3616,6 +3617,98 @@ await deletePosterFile(oldPoster, updated);
     }
     if (problems.length) {
       report.textContent = 'Не удалось сохранить:\n' + problems.join('\n');
+      report.style.display = 'block';
+    }
+    btn.disabled = false;
+  }
+
+  function checkImageLoads(src) {
+    return new Promise((resolve) => {
+      if (!src) { resolve(false); return; }
+      const img = new Image();
+      const t = setTimeout(() => resolve(false), 6000);
+      img.onload = () => { clearTimeout(t); resolve(img.naturalWidth > 20); };
+      img.onerror = () => { clearTimeout(t); resolve(false); };
+      img.src = src;
+    });
+  }
+
+  async function fillMissingMediaFromTmdb() {
+    if (!isAdmin()) return;
+    const key = tmdbKey();
+    if (!key) {
+      backupMsg('Сначала укажите TMDB API Key в разделе «Админ».', 'err');
+      return;
+    }
+
+    const btn = document.getElementById('fill-backdrops-btn');
+    btn.disabled = true;
+    backupMsg('Проверяю базу фильмов и сериалов...');
+
+    const toFix = [];
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      const pOk = await checkImageLoads(it.poster);
+      const bOk = await checkImageLoads(it.backdrop);
+      if (!pOk || !bOk) toFix.push({ index: i, needPoster: !pOk, needBackdrop: !bOk });
+    }
+
+    if (!toFix.length) {
+      backupMsg('У всех проектов уже есть рабочие постеры и широкие фоны!', 'ok');
+      btn.disabled = false;
+      return;
+    }
+
+    if (!confirm('Найдено проектов без широкого фона или с битым постером: ' + toFix.length + '.\n\nНайти их в TMDB и сохранить картинки в репозиторий GitHub?')) {
+      btn.disabled = false;
+      return;
+    }
+
+    const updated = items.map(i => Object.assign(new Object(), i));
+    let done = 0;
+    let failed = 0;
+    const errList = [];
+
+    for (let k = 0; k < toFix.length; k++) {
+      const task = toFix[k];
+      const it = updated[task.index];
+      backupMsg('Обработка ' + (k + 1) + ' из ' + toFix.length + ': ' + it.title + '...');
+      try {
+        const ep = it.type === 'series' ? 'tv' : 'movie';
+        const params = { query: it.title, language: 'ru-RU', include_adult: 'false' };
+        if (it.year) {
+          if (ep === 'tv') params.first_air_date_year = it.year; else params.year = it.year;
+        }
+        const data = await tmdbGet('/search/' + ep, params);
+        const hit = (data.results && data.results[0]) || null;
+        if (!hit) throw new Error('не найдено в TMDB');
+
+        let changed = false;
+        if (task.needPoster && hit.poster_path) {
+          it.poster = await uploadPosterWithRetry(tmdbImgBase() + hit.poster_path, it.id);
+          changed = true;
+        }
+        if (task.needBackdrop && hit.backdrop_path) {
+          it.backdrop = await uploadPosterWithRetry(tmdbBackdropBase() + hit.backdrop_path, it.id + '-bg');
+          changed = true;
+        }
+        if (changed) done++;
+        await new Promise(r => setTimeout(r, 250));
+      } catch (e) {
+        failed++;
+        errList.push('• ' + it.title + ': ' + (e.message || 'ошибка'));
+      }
+    }
+
+    if (done > 0) {
+      backupMsg('Сохраняю обновлённый movies.json (' + done + ')...');
+      await syncToGitHub(updated);
+    }
+
+    const report = document.getElementById('migrate-report');
+    backupMsg('Готово! Обновлено проектов: ' + done + ' из ' + toFix.length + (failed ? ', ошибок: ' + failed : ''), failed ? 'err' : 'ok');
+    if (errList.length && report) {
+      report.textContent = errList.join('\n');
       report.style.display = 'block';
     }
     btn.disabled = false;
