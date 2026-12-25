@@ -4308,7 +4308,6 @@ await deletePosterFile(oldPoster, updated);
   function heroList() {
     return items.filter(isTopNow)
       .sort((a, b) => (Number(b.rating) - Number(a.rating)) || (addedOf(b) - addedOf(a)))
-      .slice(0, 10);
   }
 
   function heroMakeSlide(item) {
