@@ -1,5 +1,42 @@
 [
   {
+    "id": 1798176851181,
+    "title": "Колония",
+    "type": "movie",
+    "year": 2026,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "ужасы",
+      "боевик",
+      "фантастика"
+    ],
+    "rating": 7.1,
+    "country": "Южная Корея",
+    "director": "Ён Сан Хо",
+    "cast": "Чон Джи Хён, Ку Гё-хван, Чи Чхан-ук, Щин Хён бин, Ким Щин-нок, Го Су, Ли Джун-ок, Ким Джон-тхэ",
+    "budget": "$12 млн",
+    "box_office": "$53,1 млн",
+    "awards": null,
+    "description": "Во время конференции по биотехнологиям, проходящей в высотном здании торгового центра, происходит акт биотерроризма — опасный вирус вырывается на свободу и начинает превращать людей в агрессивных тварей. Власти закрывают небоскрёб на карантин, а немногим уцелевшим приходится своими силами противостоять жутким существам, которые обладают коллективным разумом и эволюционируют с ужасающей скоростью.",
+    "poster": "posters/poster-1798176851181-my2k2imi.jpg",
+    "backdrop": "posters/poster-1798176851181-bg-my2k2kjw.jpg",
+    "duration": "2 ч 2 мин",
+    "link": "https://www.kinopoisk.ru/film/6705911/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "cmxwikgi0",
+      "cmxzyh8w9"
+    ],
+    "added_at": 1798176856142
+  },
+  {
     "id": 1798176631427,
     "title": "Медведь",
     "type": "series",
