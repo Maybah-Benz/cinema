@@ -1,5 +1,40 @@
 [
   {
+    "id": 1798175982964,
+    "title": "Последний рубеж",
+    "type": "movie",
+    "year": 2026,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "военный",
+      "боевик"
+    ],
+    "rating": 7,
+    "country": "США",
+    "director": "Род Лури",
+    "cast": "Скотт Иствуд, Колин Хэнкс, Онжаню Эллис, Тейлор Джон Смит, Лорни МакФадьен, Атанас Сребрев, Алфи Стюарт, Джонатан Юнгер",
+    "budget": "$10 млн",
+    "box_office": "$803 тыс.",
+    "awards": null,
+    "description": "Во время Арденнской операции раненый американский офицер Джон Касл оказывается в тылу врага. Оставшийся единственным выжившим в отряде, он пытается пробиться к своим, имея при себе лишь военный радиопередатчик. Теперь Каслу надо будет попытаться выжить, но это будет весьма непросто.",
+    "poster": "posters/poster-1798175982964-my2jjwks.jpg",
+    "backdrop": "posters/poster-1798175982964-bg-my2jjyx0.jpg",
+    "duration": "1 ч 43 мин",
+    "link": "https://www.kinopoisk.ru/film/10919087/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "war"
+    ],
+    "added_at": 1798175989967
+  },
+  {
     "id": 1798175935240,
     "title": "Наследник",
     "type": "movie",
