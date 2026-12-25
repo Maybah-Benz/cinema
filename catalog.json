@@ -390,5 +390,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1797876973676.png",
     "tint": true
+  },
+  {
+    "id": "cmy2jzcsd",
+    "name": "Про Кухню",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1798176702087.png",
+    "tint": true
   }
 ]
