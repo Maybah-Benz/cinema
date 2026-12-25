@@ -4206,7 +4206,7 @@
       "вестерн"
     ],
     "rating": 8.4,
-    "poster": "posters/poster-1797715374457-my1thy4e.jpg",
+    "poster": "posters/poster-1797715374457-my28av43.jpg",
     "link": "https://www.kinopoisk.ru/film/195434/?socialAlias=MTcwODU0NjEx",
     "is_best_of_year": false,
     "year_end": null,
@@ -4227,7 +4227,10 @@
     ],
     "collections": [
       "crime"
-    ]
+    ],
+    "backdrop": "posters/poster-1797715374457-bg-my28awy8.jpg",
+    "duration": "2 ч 2 мин",
+    "oscar_best_animated": false
   },
   {
     "id": 1797715154759,
