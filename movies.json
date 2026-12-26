@@ -7252,7 +7252,7 @@
       "ужасы"
     ],
     "rating": 8.5,
-    "poster": "posters/poster-1797693095025-my1tjlsg.jpg",
+    "poster": "posters/poster-1797693095025-my4r1ia9.jpg",
     "link": "https://www.kinopoisk.ru/film/5463793/?socialAlias=MTcwODU0NjEx",
     "is_best_of_year": true,
     "year_end": null,
@@ -7272,15 +7272,16 @@
     "collections": [
       "cmxwirx37"
     ],
-    "backdrop": "posters/poster-1797693095025-bg-my1tjnxb.jpg",
+    "backdrop": "posters/poster-1797693095025-bg-my4r1kjx.jpg",
     "duration": "1 ч 50 мин",
     "stills": [
-      "posters/poster-1797693095025-st1-my2rcibz.jpg",
-      "posters/poster-1797693095025-st2-my2rck44.jpg",
-      "posters/poster-1797693095025-st3-my2rclrr.jpg",
-      "posters/poster-1797693095025-st4-my2rcnil.jpg",
-      "posters/poster-1797693095025-st5-my2rcpg2.jpg"
-    ]
+      "posters/still-1797693095025-1-my4r1m7o.jpg",
+      "posters/still-1797693095025-2-my4r1no1.jpg",
+      "posters/still-1797693095025-3-my4r1p36.jpg",
+      "posters/still-1797693095025-4-my4r1qj4.jpg",
+      "posters/still-1797693095025-5-my4r1s5o.jpg"
+    ],
+    "oscar_best_animated": false
   },
   {
     "id": 1797692962350,
