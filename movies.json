@@ -7511,7 +7511,7 @@
       "драма"
     ],
     "rating": 8.5,
-    "poster": "posters/poster-1797677693116-my1d3a1r.jpg",
+    "poster": "posters/poster-1797677693116-my4r8ikj.jpg",
     "link": "https://www.kinopoisk.ru/film/6530127/?socialAlias=MTcwODU0NjEx",
     "is_best_of_year": true,
     "year_end": null,
@@ -7529,18 +7529,19 @@
     "oscar_best_picture": false,
     "franchises": [],
     "collections": [
-      "love",
-      "cmxxnby08"
+      "cmxxnby08",
+      "love"
     ],
-    "backdrop": "posters/poster-1797677693116-bg-my1tke9e.jpg",
+    "backdrop": "posters/poster-1797677693116-bg-my4r8kmj.jpg",
     "duration": "1 ч 36 мин",
     "stills": [
-      "posters/poster-1797677693116-st1-my2re2vk.jpg",
       "posters/poster-1797677693116-st2-my2re4w4.jpg",
       "posters/poster-1797677693116-st3-my2re6lr.jpg",
-      "posters/poster-1797677693116-st4-my2re8ep.jpg",
-      "posters/poster-1797677693116-st5-my2rea2s.jpg"
-    ]
+      "posters/still-1797677693116-3-my4r8m70.jpg",
+      "posters/still-1797677693116-4-my4r8ni9.jpg",
+      "posters/still-1797677693116-5-my4r8p3i.jpg"
+    ],
+    "oscar_best_animated": false
   },
   {
     "id": 1797677583720,
