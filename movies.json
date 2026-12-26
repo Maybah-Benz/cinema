@@ -7468,7 +7468,7 @@
       "криминал"
     ],
     "rating": 8.5,
-    "poster": "posters/poster-1797691891085-my1tk7lh.jpg",
+    "poster": "posters/poster-1797691891085-my4r5n2d.jpg",
     "link": "https://www.kinopoisk.ru/film/7400696/?socialAlias=MTcwODU0NjEx",
     "is_best_of_year": true,
     "year_end": null,
@@ -7489,15 +7489,16 @@
       "crime",
       "cmxwl3imj"
     ],
-    "backdrop": "posters/poster-1797691891085-bg-my1tkbcn.jpg",
+    "backdrop": "posters/poster-1797691891085-bg-my4r5p1c.jpg",
     "duration": "1 ч 50 мин",
     "stills": [
-      "posters/poster-1797691891085-st1-my2rdtq7.jpg",
-      "posters/poster-1797691891085-st2-my2rdvil.jpg",
       "posters/poster-1797691891085-st3-my2rdx7e.jpg",
       "posters/poster-1797691891085-st4-my2rdyq2.jpg",
-      "posters/poster-1797691891085-st5-my2re0nf.jpg"
-    ]
+      "posters/still-1797691891085-3-my4r5qp2.jpg",
+      "posters/still-1797691891085-4-my4r5s2v.jpg",
+      "posters/still-1797691891085-5-my4r5tg3.jpg"
+    ],
+    "oscar_best_animated": false
   },
   {
     "id": 1797677693116,
