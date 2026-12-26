@@ -2423,25 +2423,27 @@
     "box_office": "$720 млн",
     "awards": "Премия канала MTV: Лучший актерский состав («Клуб неудачников»); Премия «Золотой трейлер»: Лучший фильм ужасов, Лучший постер фильма ужасов; Премия iHorror Awards: Лучший широкопрокатный фильм ужасов, Лучший актер в фильме ужасов Билл Скарсгард, Лучший ремейк или сиквел фильма ужасов; Премия Ассоциации кинокритиков Вашингтона: Лучший молодой актер или актриса София Лиллис; Премия Общества кинокритиков Сиэтла: Лучшая роль молодого актера или актрисы София Лиллис, Злодей года Билл Скарсгард; Премия Общества кинокритиков Хьюстона: Лучший постер; Премия «Брэм Стокер»: Лучший сценарий.",
     "description": "Когда в городке Дерри, начинают пропадать дети, несколько ребят сталкиваются со своими величайшими страхами и вынуждены помериться силами со злобным клоуном Пеннивайзом, чьи проявления жестокости и список жертв уходят в глубь веков.",
-    "poster": "posters/poster-1798040450686-my28ye9r.jpg",
+    "poster": "posters/poster-1798040450686-my4plkvr.jpg",
     "link": "https://www.kinopoisk.ru/film/453397/?socialAlias=MTcwODU0NjEx",
     "is_best_of_year": false,
     "best_year": null,
     "oscar_best_picture": false,
     "franchises": [],
     "collections": [
-      "cmxwlwuc7",
-      "cmxwm5zh6"
+      "cmxwm5zh6",
+      "cmxwlwuc7"
     ],
     "added_at": 1798040454359,
-    "backdrop": "posters/poster-1798040450686-bg-my28yft5.jpg",
+    "backdrop": "posters/poster-1798040450686-bg-my4plmzu.jpg",
     "stills": [
-      "posters/poster-1798040450686-st1-my2qizgj.jpg",
-      "posters/poster-1798040450686-st2-my2qj152.jpg",
-      "posters/poster-1798040450686-st3-my2qj2w8.jpg",
-      "posters/poster-1798040450686-st4-my2qj4ly.jpg",
-      "posters/poster-1798040450686-st5-my2qj6aq.jpg"
-    ]
+      "posters/poster-1798040450686-st5-my2qj6aq.jpg",
+      "posters/still-1798040450686-2-my4plohh.jpg",
+      "posters/still-1798040450686-3-my4plptk.jpg",
+      "posters/still-1798040450686-4-my4plrby.jpg",
+      "posters/still-1798040450686-5-my4plsp9.jpg"
+    ],
+    "duration": "2 ч 15 мин",
+    "oscar_best_animated": false
   },
   {
     "id": 1798040226777,
