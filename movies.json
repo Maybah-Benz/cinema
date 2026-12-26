@@ -1,6 +1,50 @@
 [
   {
     "stills": [
+      "posters/still-1798320964624-1-my4xvhp1.jpg",
+      "posters/still-1798320964624-2-my4xvjnx.jpg",
+      "posters/still-1798320964624-3-my4xvl8p.jpg",
+      "posters/still-1798320964624-4-my4xvmqs.jpg",
+      "posters/still-1798320964624-5-my4xvobs.jpg"
+    ],
+    "id": 1798320964624,
+    "title": "Плохой Санта",
+    "type": "movie",
+    "year": 2003,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "драма",
+      "комедия",
+      "криминал"
+    ],
+    "rating": 7.8,
+    "country": "США, Германия",
+    "director": "Терри Цвигофф",
+    "cast": "Билли Боб Торнтон, Тони Кокс, Лорен Грэм, Brett Kelly, Лорен Том, Джон Риттер, Берни Мак, Аджай Найду",
+    "budget": "$23 млн",
+    "box_office": "$76,5 млн",
+    "awards": "Премия «ОБЩЕСТВА КИНОКРИТИКОВ ФИНИКСА»: Лучшая работа молодого актёра в главной роли или роли второго плана Бретт Келли",
+    "description": "Вилли — необычный Санта-Клаус. Раз в год на Рождество он вместе со своим напарником грабит очередной универмаг. К тому же в прошлом он отсидел в тюрьме, был не единожды женат, а ныне Вилли — злостный бабник и пропойца. Он по-настоящему плохой, невыносимый Санта! Но нашелся мальчуган, который все-таки в него поверил. И Вилли придется творить настоящие чудеса, чтоб на сей раз довести задуманное до конца!",
+    "poster": "posters/poster-1798320964624-my4xvddt.jpg",
+    "backdrop": "posters/poster-1798320964624-bg-my4xvfz3.jpg",
+    "duration": "1 ч 31 мин",
+    "link": "https://www.kinopoisk.ru/film/1828/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "crime",
+      "cmy4wgiq8"
+    ],
+    "added_at": 1798320981453
+  },
+  {
+    "stills": [
       "posters/still-1798320724872-1-my4xqbgf.jpg",
       "posters/still-1798320724872-2-my4xqcsi.jpg",
       "posters/still-1798320724872-3-my4xqe7q.jpg",
