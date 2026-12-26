@@ -1,6 +1,51 @@
 [
   {
     "stills": [
+      "posters/still-1798320724872-1-my4xqbgf.jpg",
+      "posters/still-1798320724872-2-my4xqcsi.jpg",
+      "posters/still-1798320724872-3-my4xqe7q.jpg",
+      "posters/still-1798320724872-4-my4xqfk7.jpg",
+      "posters/still-1798320724872-5-my4xqgze.jpg"
+    ],
+    "id": 1798320724872,
+    "title": "Полярный Экспресс",
+    "type": "movie",
+    "year": 2004,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "приключения",
+      "мультфильм",
+      "семейный",
+      "фэнтези"
+    ],
+    "rating": 8,
+    "country": "США",
+    "director": "Роберт Земекис",
+    "cast": "Том Хэнкс, Leslie Zemeckis, Эдди Дизен, Нона Гэй, Peter Scolari, Майкл Джитер, Джош Хатчерсон, Дэрил Сабара",
+    "budget": "$165 млн",
+    "box_office": "$318 млн",
+    "awards": "Премия «ГРЭММИ»: Лучшая песня, написанная для кино, телевидения или других визуальных медиа; Премия «БЭМБИ»: Международный фильм Том Хэнкс; Премия «МОЛОДОЙ АКТЁР»: Лучший молодой актёрский состав в художественном фильме, Премия имени Джеки Кугана; Премия «ASCAP FILM AND TELEVISION MUSIC AWARDS»: Самые кассовые фильмы Алан Сильвестри",
+    "description": "Необыкновенное путешествие маленького мальчика на волшебном поезде \"Полярный экспресс\" на Северный полюс к Санта-Клаусу в канун Рождества.",
+    "poster": "posters/poster-1798320724872-my4xq8c2.jpg",
+    "backdrop": "posters/poster-1798320724872-bg-my4xqa3g.jpg",
+    "duration": "1 ч 40 мин",
+    "link": "https://www.kinopoisk.ru/film/3755/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "cmxwlwuc7",
+      "cmy4wgiq8"
+    ],
+    "added_at": 1798320738865
+  },
+  {
+    "stills": [
       "posters/still-1798320500933-1-my4xlj1o.jpg",
       "posters/still-1798320500933-2-my4xlkju.jpg",
       "posters/still-1798320500933-3-my4xlmac.jpg",
