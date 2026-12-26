@@ -1,6 +1,50 @@
 [
   {
     "stills": [
+      "posters/still-1798319467701-1-my4wzdnf.jpg",
+      "posters/still-1798319467701-2-my4wzf7x.jpg",
+      "posters/still-1798319467701-3-my4wzgvq.jpg",
+      "posters/still-1798319467701-4-my4wzi5a.jpg",
+      "posters/still-1798319467701-5-my4wzjkm.jpg"
+    ],
+    "id": 1798319467701,
+    "title": "Подарок на Рождество",
+    "type": "movie",
+    "year": 1996,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "семейный",
+      "приключения",
+      "комедия"
+    ],
+    "rating": 7.2,
+    "country": "США",
+    "director": "Брайан Левант",
+    "cast": "Арнольд Шварценеггер, Синбад, Фил Хартмен, Джейк Ллойд, Рита Уилсон, Robert Conrad, Martin Mull, Джеймс Белуши",
+    "budget": "$60 млн",
+    "box_office": "$130 млн",
+    "awards": "Премия «BLOCKBUSTER ENTERTAINMENT AWARDS»: Любимый актёр второго плана (семейный фильм) Синбад; Премия «ЗОЛОТАЯ КАМЕРА»: Лучший международный актёр Арнольд Шварценеггер",
+    "description": "Ужасно занятый на работе отец постоянно опаздывает на семейные мероприятия. После очередной неявки на выступление собственного сына по карате он обещает купить ему на Рождество суперигрушку — Турбомена и, естественно, в суете рождественских хлопот благополучно забывает об обещании.  И вот начинается лихорадочная гонка за упомянутой игрушкой в самый последний день. Но уж больно много желающих, а игрушек осталось всего ничего.",
+    "poster": "posters/poster-1798319467701-my4wzabq.jpg",
+    "backdrop": "posters/poster-1798319467701-bg-my4wzc1q.jpg",
+    "duration": "1 ч 29 мин",
+    "link": "https://www.kinopoisk.ru/film/6300/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "cmxwlwuc7",
+      "cmy4wgiq8"
+    ],
+    "added_at": 1798319482088
+  },
+  {
+    "stills": [
       "posters/still-1798318435033-1-my4wdafy.jpg",
       "posters/still-1798318435033-2-my4wdc3q.jpg",
       "posters/still-1798318435033-3-my4wdexy.jpg",
