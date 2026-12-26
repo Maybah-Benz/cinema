@@ -398,5 +398,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1797876973676.png",
     "tint": true
+  },
+  {
+    "id": "cmy4wgiq8",
+    "name": "Про Новый Год",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1798318587472.png",
+    "tint": true
   }
 ]
