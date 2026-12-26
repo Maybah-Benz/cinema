@@ -1,5 +1,43 @@
 [
   {
+    "stills": [],
+    "id": 1798320144781,
+    "title": "Меню",
+    "type": "movie",
+    "year": 2022,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "комедия",
+      "ужасы"
+    ],
+    "rating": 7.4,
+    "country": "США",
+    "director": "Марк Милод",
+    "cast": "Аня Тейлор-Джой, Рэйф Файнс, Николас Холт, Джанет Мактир, Пол Адельштейн, Роб Янг, Эйми Карреро, Джон Легуизамо",
+    "budget": "$35 млн",
+    "box_office": "$79,6 млн",
+    "awards": "Премия «ВЫБОР КРИТИКОВ»: Лучшая мужская роль в фильме ужасов Рэйф Файнс; Премия «ФАНТАСТИК ФЕСТ»: Приз зрительских симпатий",
+    "description": "Марго и Тайлер едут на отдаленный остров, чтобы попасть на ужин в эксклюзивный ресторан, где шеф-повар Словик приготовил роскошное меню с некоторыми шокирующими сюрпризами.",
+    "poster": "posters/poster-1798320144781-my4xdsqp.jpg",
+    "backdrop": "posters/poster-1798320144781-bg-my4xdux1.jpg",
+    "duration": "1 ч 47 мин",
+    "link": "https://www.kinopoisk.ru/film/1257264/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "cmxxmryqf",
+      "cmxxnby08",
+      "cmy2jzcsd"
+    ],
+    "added_at": 1798320150771
+  },
+  {
     "stills": [
       "posters/still-1798320013963-1-my4xb4rh.jpg",
       "posters/still-1798320013963-2-my4xb6b8.jpg",
