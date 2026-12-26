@@ -1,6 +1,12 @@
 [
   {
-    "stills": [],
+    "stills": [
+      "posters/still-1798320144781-1-my4xfyu3.jpg",
+      "posters/still-1798320144781-2-my4xg0ho.jpg",
+      "posters/still-1798320144781-3-my4xg1x4.jpg",
+      "posters/still-1798320144781-4-my4xg3i2.jpg",
+      "posters/still-1798320144781-5-my4xg58i.jpg"
+    ],
     "id": 1798320144781,
     "title": "Меню",
     "type": "movie",
@@ -21,8 +27,8 @@
     "box_office": "$79,6 млн",
     "awards": "Премия «ВЫБОР КРИТИКОВ»: Лучшая мужская роль в фильме ужасов Рэйф Файнс; Премия «ФАНТАСТИК ФЕСТ»: Приз зрительских симпатий",
     "description": "Марго и Тайлер едут на отдаленный остров, чтобы попасть на ужин в эксклюзивный ресторан, где шеф-повар Словик приготовил роскошное меню с некоторыми шокирующими сюрпризами.",
-    "poster": "posters/poster-1798320144781-my4xdsqp.jpg",
-    "backdrop": "posters/poster-1798320144781-bg-my4xdux1.jpg",
+    "poster": "posters/poster-1798320144781-my4xfub1.jpg",
+    "backdrop": "posters/poster-1798320144781-bg-my4xfx8b.jpg",
     "duration": "1 ч 47 мин",
     "link": "https://www.kinopoisk.ru/film/1257264/?socialAlias=MTcwODU0NjEx",
     "is_best_of_year": false,
