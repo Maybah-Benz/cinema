@@ -1,6 +1,49 @@
 [
   {
     "stills": [
+      "posters/still-1798320500933-1-my4xlj1o.jpg",
+      "posters/still-1798320500933-2-my4xlkju.jpg",
+      "posters/still-1798320500933-3-my4xlmac.jpg",
+      "posters/still-1798320500933-4-my4xlnvd.jpg",
+      "posters/still-1798320500933-5-my4xlpgd.jpg"
+    ],
+    "id": 1798320500933,
+    "title": "Поменяться местами",
+    "type": "movie",
+    "year": 1983,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "комедия"
+    ],
+    "rating": 7.6,
+    "country": "США",
+    "director": "Джон Лэндис",
+    "cast": "Дэн Эйкройд, Эдди Мёрфи, Ральф Беллами, Дон Амичи, Денхолм Эллиотт, Джейми Ли Кёртис, Пол Глисон, Фрэнк Оз",
+    "budget": "$15 млн",
+    "box_office": "$90,4 млн",
+    "awards": "Премия BAFTA: Лучшая мужская роль второго плана Денхолм Эллиотт, Лучшая женская роль второго плана Джейми Ли Кёртис; Премия «NAACP IMAGE AWARDS»: Выдающийся актёр в кинофильме Эдди Мерфи",
+    "description": "Жизнь респектабельного бизнесмена Луиса Уинтропа Третьего, управляющего богатейшей компании с Уолл-Стрит, круто меняется после того, как его боссы, братья Дьюк, заключают необычное пари. Один из братьев посчитал, что управлять компанией может кто угодно, даже самый отъявленный и необразованный проходимец. Поставив на кон доллар, братья находят для своего эксперимента уличного мошенника Билли Рэя Валентайна, которому и предлагают возглавить компанию вместо Уинтропа.",
+    "poster": "posters/poster-1798320500933-my4xlfjw.jpg",
+    "backdrop": "posters/poster-1798320500933-bg-my4xlhg3.jpg",
+    "duration": "1 ч 58 мин",
+    "link": "https://www.kinopoisk.ru/film/5285/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "cmxxnby08",
+      "cmxxtgxqe",
+      "cmy4wgiq8"
+    ],
+    "added_at": 1798320516140
+  },
+  {
+    "stills": [
       "posters/still-1798320144781-1-my4xfyu3.jpg",
       "posters/still-1798320144781-2-my4xg0ho.jpg",
       "posters/still-1798320144781-3-my4xg1x4.jpg",
