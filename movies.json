@@ -315,7 +315,7 @@
       "фантастика",
       "триллер"
     ],
-    "rating": 7,
+    "rating": 6.7,
     "country": "Австралия, США",
     "director": "Патрик Хьюз",
     "cast": "Алан Ритчсон, Стефан Джеймс, Блейк Ричардсон, Деннис Куэйд, Эсай Моралес, Джай Кортни, Алекс Кинг, Кейнан Лонсдейл",
@@ -323,8 +323,8 @@
     "box_office": null,
     "awards": null,
     "description": "Во время последней изнурительной миссии на подготовке рейнджеров боевой инженер должен возглавить подразделение в схватке с гигантской потусторонней машиной-убийцей.",
-    "poster": "posters/poster-1798176304563-my2jqsul.jpg",
-    "backdrop": "posters/poster-1798176304563-bg-my2jqura.jpg",
+    "poster": "posters/poster-1798176304563-my4wkm1x.jpg",
+    "backdrop": "posters/poster-1798176304563-bg-my4wknrt.jpg",
     "duration": "1 ч 49 мин",
     "link": "https://www.kinopoisk.ru/film/6943933/?socialAlias=MTcwODU0NjEx",
     "is_best_of_year": false,
@@ -338,9 +338,6 @@
     ],
     "added_at": 1798176309560,
     "stills": [
-      "posters/poster-1798176304563-st1-my2q5wmq.jpg",
-      "posters/poster-1798176304563-st2-my2q5y88.jpg",
-      "posters/poster-1798176304563-st3-my2q6031.jpg",
       "posters/poster-1798176304563-st4-my2q61u6.jpg",
       "posters/poster-1798176304563-st5-my2q63gj.jpg"
     ]
