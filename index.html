@@ -999,6 +999,10 @@
       .book-slide.active img { animation: none !important; }
     }
 
+    .book-mob-stills {
+      display: none;
+    }
+
      /* Мобильная версия книжной карточки: одно окно с затемнённым постером на фоне */
     @media (max-width: 768px) {
       #item-modal {
@@ -1023,6 +1027,45 @@
       }
       .book-specs {
         grid-template-columns: 110px 1fr;
+      }
+      .book-mob-stills {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 2px;
+      }
+      .book-mob-track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: #0b0c0f;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .book-mob-track::-webkit-scrollbar {
+        display: none;
+      }
+      .book-mob-slide {
+        flex: 0 0 100%;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      .book-mob-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .book-mob-dots {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
       }
     }
 
@@ -1520,6 +1563,7 @@
         <div class="book-specs" id="book-specs"></div>
         <div class="book-desc" id="book-desc"></div>
         <a class="btn-primary book-kp-btn" id="book-kp-btn" href="#" target="_blank" rel="noopener noreferrer">Подробнее на Кинопоиске</a>
+        <div class="book-mob-stills" id="book-mob-stills" style="display:none;"></div>
         <div class="book-awards" id="book-awards" style="display:none;"></div>
       </div>
     </div>
@@ -2871,6 +2915,48 @@
       ? item.stills.map(u => POSTER_BLOB_CACHE[u] || u).filter(Boolean)
       : [];
     const backdropSrc = item.backdrop ? (POSTER_BLOB_CACHE[item.backdrop] || item.backdrop) : '';
+
+    const mobStillsEl = document.getElementById('book-mob-stills');
+    mobStillsEl.innerHTML = '';
+    if (manualStills.length) {
+      const mTrack = document.createElement('div');
+      mTrack.className = 'book-mob-track';
+      manualStills.forEach((src, idx) => {
+        const sBox = document.createElement('div');
+        sBox.className = 'book-mob-slide';
+        const im = document.createElement('img');
+        im.src = src;
+        im.alt = (item.title || '') + ' — кадр ' + (idx + 1);
+        sBox.appendChild(im);
+        mTrack.appendChild(sBox);
+      });
+      mobStillsEl.appendChild(mTrack);
+
+      if (manualStills.length > 1) {
+        const mDots = document.createElement('div');
+        mDots.className = 'book-mob-dots';
+        const dots = manualStills.map((_, idx) => {
+          const d = document.createElement('button');
+          d.type = 'button';
+          d.className = 'book-dot' + (idx === 0 ? ' active' : '');
+          d.setAttribute('aria-label', 'Кадр ' + (idx + 1));
+          d.onclick = () => {
+            mTrack.scrollTo({ left: idx * mTrack.clientWidth, behavior: 'smooth' });
+          };
+          mDots.appendChild(d);
+          return d;
+        });
+        mTrack.addEventListener('scroll', () => {
+          const w = mTrack.clientWidth || 1;
+          const activeIdx = Math.round(mTrack.scrollLeft / w);
+          dots.forEach((el, i) => el.classList.toggle('active', i === activeIdx));
+        }, { passive: true });
+        mobStillsEl.appendChild(mDots);
+      }
+      mobStillsEl.style.display = '';
+    } else {
+      mobStillsEl.style.display = 'none';
+    }
 
     if (manualStills.length) {
       const slidesWrap = document.createElement('div');
