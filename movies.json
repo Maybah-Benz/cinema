@@ -1,6 +1,47 @@
 [
   {
     "stills": [
+      "posters/still-1798407717506-1-my6divq9.jpg",
+      "posters/still-1798407717506-2-my6dix7s.jpg",
+      "posters/still-1798407717506-3-my6diynk.jpg",
+      "posters/still-1798407717506-4-my6dj092.jpg"
+    ],
+    "id": 1798407717506,
+    "title": "Мэйдэй",
+    "type": "movie",
+    "year": 2026,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "боевик",
+      "комедия"
+    ],
+    "rating": 7.8,
+    "country": "США",
+    "director": "Джонатан Голдштейн, Джон Фрэнсис Дейли",
+    "cast": "Райан Рейнольдс, Кеннет Брана, Марцин Дороцинский, Мария Бакалова, Дэвид Морс, Кларк Джонсон, Венди Крюсон, Луис Канселми",
+    "budget": "$120 млн",
+    "box_office": null,
+    "awards": null,
+    "description": "Пилот ВМС США, выполняя сверхсекретную миссию во время холодной войны, не может выбраться из тыла врага, и его единственный шанс на спасение — союз с эксцентричным бывшим сотрудником КГБ.",
+    "poster": "posters/poster-1798407717506-my6dis76.jpg",
+    "backdrop": "posters/poster-1798407717506-bg-my6diu88.jpg",
+    "duration": "1 ч 50 мин",
+    "link": "https://www.kinopoisk.ru/film/6446910/?utm_referrer=www.google.com&socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "cmxwlwuc7"
+    ],
+    "added_at": 1798407730158
+  },
+  {
+    "stills": [
       "posters/still-1798321628392-1-my4y9ox2.jpg",
       "posters/still-1798321628392-2-my4y9qes.jpg",
       "posters/still-1798321628392-3-my4y9sgu.jpg",
