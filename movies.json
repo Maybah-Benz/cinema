@@ -2821,14 +2821,22 @@
     "oscar_best_picture": false,
     "franchises": [],
     "collections": [
+      "cmxwm5zh6",
       "space",
-      "cmxwidq8r",
       "cmxwlwuc7",
-      "cmxwm5zh6"
+      "cmxwidq8r"
     ],
     "added_at": 1798041400987,
     "backdrop": "posters/poster-1798041393510-bg-my28y5wx.jpg",
-    "stills": []
+    "stills": [
+      "posters/still-1798041393510-1-my7ddeel.jpg",
+      "posters/still-1798041393510-2-my7ddfyj.jpg",
+      "posters/still-1798041393510-3-my7ddhec.jpg",
+      "posters/still-1798041393510-4-my7ddisk.jpg",
+      "posters/still-1798041393510-5-my7ddkaf.jpg"
+    ],
+    "duration": null,
+    "oscar_best_animated": false
   },
   {
     "id": 1798040743539,
