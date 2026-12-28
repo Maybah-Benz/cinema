@@ -7753,7 +7753,14 @@
     ],
     "backdrop": "posters/poster-1797693095025-bg-my1tjnxb.jpg",
     "duration": "1 ч 50 мин",
-    "stills": []
+    "stills": [
+      "posters/still-1797693095025-1-my7cdhyj.jpg",
+      "posters/still-1797693095025-2-my7cdjbl.jpg",
+      "posters/still-1797693095025-3-my7cdkpx.jpg",
+      "posters/still-1797693095025-4-my7cdm0y.jpg",
+      "posters/still-1797693095025-5-my7cdnj4.jpg"
+    ],
+    "oscar_best_animated": false
   },
   {
     "id": 1797692962350,
