@@ -1589,8 +1589,13 @@
     "backdrop": "posters/poster-1798063240030-bg-my28wk2w.jpg",
     "stills": [
       "posters/poster-1798063240030-st2-my2qaqix.jpg",
-      "posters/poster-1798063240030-st5-my2qav3o.jpg"
-    ]
+      "posters/poster-1798063240030-st5-my2qav3o.jpg",
+      "posters/still-1798063240030-3-my7d6bpz.jpg",
+      "posters/still-1798063240030-4-my7d6d39.jpg",
+      "posters/still-1798063240030-5-my7d6ejq.jpg"
+    ],
+    "duration": null,
+    "oscar_best_animated": false
   },
   {
     "id": 1798063006621,
