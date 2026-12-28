@@ -8008,15 +8008,19 @@
     "oscar_best_picture": false,
     "franchises": [],
     "collections": [
-      "love",
-      "cmxxnby08"
+      "cmxxnby08",
+      "love"
     ],
     "backdrop": "posters/poster-1797677693116-bg-my1tke9e.jpg",
     "duration": "1 ч 36 мин",
     "stills": [
-      "posters/poster-1797677693116-st2-my2re4w4.jpg",
-      "posters/poster-1797677693116-st3-my2re6lr.jpg"
-    ]
+      "posters/poster-1797677693116-st3-my2re6lr.jpg",
+      "posters/still-1797677693116-2-my7csawx.jpg",
+      "posters/still-1797677693116-3-my7csck4.jpg",
+      "posters/still-1797677693116-4-my7cse0v.jpg",
+      "posters/still-1797677693116-5-my7csfbv.jpg"
+    ],
+    "oscar_best_animated": false
   },
   {
     "id": 1797677583720,
