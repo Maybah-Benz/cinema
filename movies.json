@@ -6771,11 +6771,13 @@
     "backdrop": "posters/poster-1797713741445-bg-my293lyu.jpg",
     "stills": [
       "posters/poster-1797713741445-st1-my2r659d.jpg",
-      "posters/poster-1797713741445-st2-my2r674n.jpg",
-      "posters/poster-1797713741445-st3-my2r6908.jpg",
-      "posters/poster-1797713741445-st4-my2r6atu.jpg",
-      "posters/poster-1797713741445-st5-my2r6cna.jpg"
-    ]
+      "posters/still-1797713741445-2-my7dsypc.jpg",
+      "posters/still-1797713741445-3-my7dt0du.jpg",
+      "posters/still-1797713741445-4-my7dt1sh.jpg",
+      "posters/still-1797713741445-5-my7dt3jc.jpg"
+    ],
+    "duration": null,
+    "oscar_best_animated": false
   },
   {
     "id": 1797713557048,
