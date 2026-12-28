@@ -6372,17 +6372,19 @@
     "oscar_best_picture": false,
     "franchises": [],
     "collections": [
-      "cmxwm3cpi",
-      "cmxxmryqf"
+      "cmxxmryqf",
+      "cmxwm3cpi"
     ],
     "backdrop": "posters/poster-1797715575427-bg-my292wi3.jpg",
     "stills": [
-      "posters/poster-1797715575427-st1-my2r3ky1.jpg",
-      "posters/poster-1797715575427-st2-my2r3muj.jpg",
       "posters/poster-1797715575427-st3-my2r3onf.jpg",
-      "posters/poster-1797715575427-st4-my2r3qmw.jpg",
-      "posters/poster-1797715575427-st5-my2r3sfc.jpg"
-    ]
+      "posters/poster-1797715575427-st5-my2r3sfc.jpg",
+      "posters/still-1797715575427-3-my7ulzxz.jpg",
+      "posters/still-1797715575427-4-my7um2kb.jpg",
+      "posters/still-1797715575427-5-my7um3wf.jpg"
+    ],
+    "duration": null,
+    "oscar_best_animated": false
   },
   {
     "id": 1797715374457,
