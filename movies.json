@@ -4403,12 +4403,14 @@
     "added_at": 1798014287575,
     "backdrop": "posters/poster-1798014282614-bg-my290dbm.jpg",
     "stills": [
-      "posters/poster-1798014282614-st1-my2qrvjj.jpg",
-      "posters/poster-1798014282614-st2-my2qrwxp.jpg",
-      "posters/poster-1798014282614-st3-my2qryld.jpg",
       "posters/poster-1798014282614-st4-my2qs0f8.jpg",
-      "posters/poster-1798014282614-st5-my2qs23p.jpg"
-    ]
+      "posters/still-1798014282614-2-my7e56vw.jpg",
+      "posters/still-1798014282614-3-my7e5a1s.jpg",
+      "posters/still-1798014282614-4-my7e5bli.jpg",
+      "posters/still-1798014282614-5-my7e5dig.jpg"
+    ],
+    "duration": null,
+    "oscar_best_animated": false
   },
   {
     "id": 1798013837275,
