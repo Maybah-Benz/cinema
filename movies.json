@@ -4055,8 +4055,12 @@
     "backdrop": "posters/poster-1798021552766-bg-my1ouh3f.jpg",
     "duration": "1 ч 58 мин",
     "stills": [
-      "posters/poster-1798021552766-st3-my2qq6wh.jpg"
-    ]
+      "posters/poster-1798021552766-st3-my2qq6wh.jpg",
+      "posters/still-1798021552766-2-my7apsbk.jpg",
+      "posters/still-1798021552766-3-my7aptzx.jpg",
+      "posters/still-1798021552766-5-my7apwcl.jpg"
+    ],
+    "oscar_best_animated": false
   },
   {
     "id": 1798020882019,
