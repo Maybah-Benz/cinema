@@ -4905,7 +4905,17 @@
       "crime",
       "cmxyhzkt6"
     ],
-    "added_at": 1797931382880
+    "added_at": 1797931382880,
+    "stills": [
+      "posters/still-1797931380195-1-my7ecv54.jpg",
+      "posters/still-1797931380195-2-my7ecwod.jpg",
+      "posters/still-1797931380195-3-my7ecyb2.jpg",
+      "posters/still-1797931380195-4-my7ed07f.jpg",
+      "posters/still-1797931380195-5-my7ed1wt.jpg"
+    ],
+    "backdrop": "posters/poster-1797931380195-bg-my7ecsvb.webp",
+    "duration": null,
+    "oscar_best_animated": false
   },
   {
     "id": 1797897567646,
