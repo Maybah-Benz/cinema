@@ -7789,12 +7789,14 @@
     ],
     "backdrop": "posters/poster-1797693186992-bg-my294wc4.jpg",
     "stills": [
-      "posters/poster-1797693186992-st1-my2rc927.jpg",
       "posters/poster-1797693186992-st2-my2rcau2.jpg",
-      "posters/poster-1797693186992-st3-my2rccma.jpg",
-      "posters/poster-1797693186992-st4-my2rce9e.jpg",
-      "posters/poster-1797693186992-st5-my2rcg03.jpg"
-    ]
+      "posters/poster-1797693186992-st5-my2rcg03.jpg",
+      "posters/still-1797693186992-3-my7vfk74.jpg",
+      "posters/still-1797693186992-4-my7vfm0d.jpg",
+      "posters/still-1797693186992-5-my7vfnoj.jpg"
+    ],
+    "duration": "1 ч 20 мин",
+    "oscar_best_animated": false
   },
   {
     "id": 1797693095025,
