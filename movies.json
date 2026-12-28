@@ -3361,17 +3361,22 @@
     "oscar_best_picture": false,
     "franchises": [],
     "collections": [
-      "cmxwidq8r",
+      "cmxzyh8w9",
       "cmxwlpx54",
       "cmxwlwuc7",
-      "cmxzyh8w9"
+      "cmxwidq8r"
     ],
     "added_at": 1798030905548,
     "backdrop": "posters/poster-1798030895551-bg-my1tg9og.jpg",
     "duration": "1 ч 58 мин",
     "stills": [
-      "posters/poster-1798030895551-st4-my2qlpsz.jpg"
-    ]
+      "posters/poster-1798030895551-st4-my2qlpsz.jpg",
+      "posters/still-1798030895551-2-my7d1pih.jpg",
+      "posters/still-1798030895551-3-my7d1r7z.jpg",
+      "posters/still-1798030895551-4-my7d1t6d.jpg",
+      "posters/still-1798030895551-5-my7d1uhh.jpg"
+    ],
+    "oscar_best_animated": false
   },
   {
     "id": 1798030148910,
