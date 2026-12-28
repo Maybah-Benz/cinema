@@ -1617,7 +1617,7 @@
       <div class="stills-head">
         <span class="modal-sub" id="stills-count-lbl">Кадры из фильма (0 из 5)</span>
         <button type="button" class="btn-secondary" id="stills-add-btn" style="padding:6px 12px; font-size:0.84rem;" onclick="document.getElementById('f-stills-files').click()">+ Добавить кадры</button>
-        <input type="file" id="f-stills-files" accept="image/jpeg,image/png,image/webp" multiple style="display:none;" onchange="onStillsFiles(this)" />
+        <input type="file" id="f-stills-files" accept="image/*" multiple style="display:none;" onchange="onStillsFiles(this)" />
       </div>
       <div class="stills-grid" id="f-stills-preview"></div>
     </div>
@@ -3511,23 +3511,31 @@ return;
 }
 
 const finalStills = [];
+const failedStills = [];
 for (let s = 0; s < formStills.length; s++) {
   const entry = formStills[s];
   if (entry.path) {
     finalStills.push(entry.path);
   } else if (entry.file) {
     btn.textContent = 'Загружаю кадр ' + (s + 1) + ' из ' + formStills.length + '...';
-    try {
-      const savedPath = await uploadStillFile(entry.file, itemId, s + 1);
+    let savedPath = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        savedPath = await uploadStillFile(entry.file, itemId, s + 1);
+        break;
+      } catch (err) {
+        if (attempt === 0) await new Promise(r => setTimeout(r, 800));
+      }
+    }
+    if (savedPath) {
       finalStills.push(savedPath);
-    } catch (err) {
-      alert('Не удалось загрузить кадр №' + (s + 1) + ': ' + err.message);
-      saving = false;
-      btn.disabled = false;
-      btn.textContent = origBtnText;
-      return;
+    } else {
+      failedStills.push(s + 1);
     }
   }
+}
+if (failedStills.length) {
+  alert('Кадр(ы) № ' + failedStills.join(', ') + ' не удалось обработать (возможно, формат HEIC/AVIF или сбой сети) — они пропущены, остальные сохранены.');
 }
 
 btn.textContent = 'Сохраняю карточку...';
