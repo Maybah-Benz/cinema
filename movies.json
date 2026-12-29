@@ -2060,12 +2060,14 @@
     "added_at": 1798061066538,
     "backdrop": "posters/poster-1798061063102-bg-my28x8tt.jpg",
     "stills": [
-      "posters/poster-1798061063102-st1-my2qdivl.jpg",
-      "posters/poster-1798061063102-st2-my2qdl05.jpg",
-      "posters/poster-1798061063102-st3-my2qdmwc.jpg",
       "posters/poster-1798061063102-st4-my2qdott.jpg",
-      "posters/poster-1798061063102-st5-my2qdqpn.jpg"
-    ]
+      "posters/still-1798061063102-2-my88karr.jpg",
+      "posters/still-1798061063102-3-my88kcjw.jpg",
+      "posters/still-1798061063102-4-my88ke07.jpg",
+      "posters/still-1798061063102-5-my88kfhz.jpg"
+    ],
+    "duration": "1 ч 36 мин",
+    "oscar_best_animated": false
   },
   {
     "id": 1798060954617,
