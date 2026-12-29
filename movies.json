@@ -6146,7 +6146,7 @@
   },
   {
     "id": 1797758034368,
-    "title": "Тихое Место 2",
+    "title": "Тихое место 2",
     "type": "movie",
     "year": 2021,
     "genres": [
@@ -6173,18 +6173,20 @@
     "oscar_best_picture": false,
     "franchises": [],
     "collections": [
-      "cmxwidq8r",
+      "cmxwm5zh6",
       "cmxwlpx54",
-      "cmxwm5zh6"
+      "cmxwidq8r"
     ],
     "backdrop": "posters/poster-1797758034368-bg-my292jmd.jpg",
     "stills": [
-      "posters/poster-1797758034368-st1-my2r2a2b.jpg",
-      "posters/poster-1797758034368-st2-my2r2bsd.jpg",
-      "posters/poster-1797758034368-st3-my2r2dgb.jpg",
-      "posters/poster-1797758034368-st4-my2r2fdc.jpg",
-      "posters/poster-1797758034368-st5-my2r2h3e.jpg"
-    ]
+      "posters/poster-1797758034368-st5-my2r2h3e.jpg",
+      "posters/still-1797758034368-2-my88oddz.jpg",
+      "posters/still-1797758034368-3-my88of7i.jpg",
+      "posters/still-1797758034368-4-my88ogq5.jpg",
+      "posters/still-1797758034368-5-my88oivi.jpg"
+    ],
+    "duration": "1 ч 37 мин",
+    "oscar_best_animated": false
   },
   {
     "id": 1797757911753,
