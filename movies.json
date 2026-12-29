@@ -6599,11 +6599,13 @@
     "backdrop": "posters/poster-1797714439390-bg-my2938uj.jpg",
     "stills": [
       "posters/poster-1797714439390-st1-my2r4vi4.jpg",
-      "posters/poster-1797714439390-st2-my2r4x9g.jpg",
-      "posters/poster-1797714439390-st3-my2r4yw6.jpg",
-      "posters/poster-1797714439390-st4-my2r50l6.jpg",
-      "posters/poster-1797714439390-st5-my2r526l.jpg"
-    ]
+      "posters/poster-1797714439390-st5-my2r526l.jpg",
+      "posters/still-1797714439390-3-my8923gr.jpg",
+      "posters/still-1797714439390-4-my892589.jpg",
+      "posters/still-1797714439390-5-my8926sd.jpg"
+    ],
+    "duration": "1 ч 46 мин",
+    "oscar_best_animated": false
   },
   {
     "id": 1797714282150,
