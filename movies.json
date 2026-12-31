@@ -1,6 +1,49 @@
 [
   {
     "stills": [
+      "posters/still-1798713815521-1-mybfrmu4.jpg",
+      "posters/still-1798713815521-2-mybfroa1.jpg",
+      "posters/still-1798713815521-3-mybfrplp.jpg",
+      "posters/still-1798713815521-4-mybfrr1e.jpg",
+      "posters/still-1798713815521-5-mybfrsmh.jpg"
+    ],
+    "id": 1798713815521,
+    "title": "Еретик",
+    "type": "movie",
+    "year": 2024,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "ужасы",
+      "триллер"
+    ],
+    "rating": 7.6,
+    "country": "США",
+    "director": "Скотт Бек, Брайан Вудс",
+    "cast": "Хью Грант, Софи Тэтчер, Хлоя Ист, Тофер Грейс, Elle Young, Джули Линн Мортенсен, Haylie Hansen, Эль МакКиннон",
+    "budget": "$10 млн",
+    "box_office": "$51,9 млн",
+    "awards": "Премия «ВЫБОР КРИТИКОВ»: Лучший злодей в фильме Хью Грант; Премия «ЛЕО»: Лучший монтаж в драматическом полнометражном фильме; Премия «КАНАДСКОЙ ГИЛЬДИИ МОНТАЖЁРОВ»: Лучший монтаж в игровом полнометражном фильме; Премия «МАКГАФФИН»: Лучший современный полнометражный фильм; Премия «CLIO ENTERTAINMENT AWARDS»: Бронзовая награда за трейлер",
+    "description": "Церковная миссия приводит двух девушек к дверям обманчиво безобидного мистера Рида. Не успев опомниться, они оказываются в его дьявольской ловушке, построенной с целью проверить их веру на прочность. Чтобы выжить, им придется пройти серию изощренных испытаний и столкнуться с тем, что не поддается рациональному объяснению. Теперь выбор, во что верить, для них означает выбор между жизнью и смертью.",
+    "poster": "posters/poster-1798713815521-mybfrjbo.jpg",
+    "backdrop": "posters/poster-1798713815521-bg-mybfrlf9.jpg",
+    "duration": "1 ч 50 мин",
+    "link": "https://www.kinopoisk.ru/film/5942378/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "cmxxmryqf",
+      "cmxwm3cpi"
+    ],
+    "added_at": 1798713830708
+  },
+  {
+    "stills": [
       "posters/still-1798713406712-1-mybfm438.jpg",
       "posters/still-1798713406712-2-mybfm6vs.jpg",
       "posters/still-1798713406712-3-mybfm88g.jpg",
