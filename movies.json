@@ -1,6 +1,52 @@
 [
   {
     "stills": [
+      "posters/still-1798713134614-1-mybfd1gr.jpg",
+      "posters/still-1798713134614-2-mybfd2zr.jpg",
+      "posters/still-1798713134614-3-mybfd51y.jpg",
+      "posters/still-1798713134614-4-mybfd6pb.jpg",
+      "posters/still-1798713134614-5-mybfd8ej.jpg"
+    ],
+    "id": 1798713134614,
+    "title": "Удачи, веселья, не сдохни",
+    "type": "movie",
+    "year": 2026,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "фантастика",
+      "боевик",
+      "приключения",
+      "комедия"
+    ],
+    "rating": 8,
+    "country": "США, Германия",
+    "director": "Гор Вербински",
+    "cast": "Сэм Рокуэлл, Джуно Темпл, Хейли Лу Ричардсон, Майкл Пенья, Зази Битц, Азим Чодри, Том Тейлор, Джорджия Гудман",
+    "budget": "$20 млн",
+    "box_office": "$9,8 млн",
+    "awards": "Премия «МЕЖДУНАРОДНЫЙ КИНОФЕСТИВАЛЬ В ТАОРМИНЕ»: Лучший фильм Гор Вербински; Премия «GOLDEN TRAILER AWARDS»: Лучший независимый трейлер",
+    "description": "Одним вечером в обычной закусочной появляется странного вида мужчина. Он утверждает, что прибыл из будущего, и пытается привлечь посетителей к борьбе с неуправляемым искусственным интеллектом, который скоро поработит человечество. А поскольку присутствующие ему не верят, считая психом, незнакомец, угрожая взорвать себя вместе с остальными, сам набирает отряд «добровольцев» и вместе с ними отправляется выполнять свою миссию.",
+    "poster": "posters/poster-1798713134614-mybfcxpt.jpg",
+    "backdrop": "posters/poster-1798713134614-bg-mybfczqt.jpg",
+    "duration": "2 ч 14 мин",
+    "link": "https://www.kinopoisk.ru/film/463492/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": true,
+    "best_year": 2026,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "cmxwlpx54",
+      "cmxwlwuc7",
+      "cmxxnby08"
+    ],
+    "added_at": 1798713151358
+  },
+  {
+    "stills": [
       "posters/still-1798407717506-1-my6dmkgc.jpg",
       "posters/still-1798407717506-2-my6dmlpm.jpg",
       "posters/still-1798407717506-3-my6dmn4v.jpg",
