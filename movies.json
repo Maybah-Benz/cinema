@@ -1,6 +1,48 @@
 [
   {
     "stills": [
+      "posters/still-1798714600162-1-mybg8g34.jpg",
+      "posters/still-1798714600162-2-mybg8hp4.jpg",
+      "posters/still-1798714600162-3-mybg8jab.jpg",
+      "posters/still-1798714600162-4-mybg8kyi.jpg",
+      "posters/still-1798714600162-5-mybg8mez.jpg"
+    ],
+    "id": 1798714600162,
+    "title": "Территория",
+    "type": "series",
+    "year": 2020,
+    "year_end": 2023,
+    "year_ongoing": false,
+    "seasons": "2 сезона",
+    "episodes": "15 серий",
+    "genres": [
+      "драма"
+    ],
+    "rating": 7.7,
+    "country": "Россия",
+    "director": null,
+    "cast": "Глеб Калюжный, Андрей Мерзликин, Анастасия Чистякова, Ксения Отинова, Алексей Розин, Клавдия Коршунова, Евгений Мундум, Сергей Колесов",
+    "budget": null,
+    "box_office": null,
+    "awards": null,
+    "description": "Сериал-путешествие, основанный на легендах и суевериях Пермского края, в котором героям по пути от одной загадки к другой предстоит осознать собственное предназначение.\n\n19-летний Егор Чудинов вместе со своим дядей приезжает в одну из деревень Пермского края, чтобы найти родителей, которые пропали во время этнографической экспедиции. Узнав от участкового о том, что на городищах видели стоянку, Егор вместе с дядей и двумя студентками отправляются на поиски. И чем дальше герои продвигаются вглубь территории, которая живет по своим законам и традициям, тем больше понимают, что оказались здесь не случайно…",
+    "poster": "posters/poster-1798714600162-mybg8ccf.jpg",
+    "backdrop": "posters/poster-1798714600162-bg-mybg8eif.jpg",
+    "duration": null,
+    "link": null,
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "cmxwlw6cj",
+      "cmy0d62v4"
+    ],
+    "added_at": 1798714615310
+  },
+  {
+    "stills": [
       "posters/still-1798714299137-1-mybg1zz1.jpg",
       "posters/still-1798714299137-2-mybg21cm.jpg",
       "posters/still-1798714299137-3-mybg22qd.jpg",
