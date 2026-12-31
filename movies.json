@@ -1,6 +1,48 @@
 [
   {
     "stills": [
+      "posters/still-1798729643035-1-mybp6w42.jpg",
+      "posters/still-1798729643035-2-mybp6xmy.jpg",
+      "posters/still-1798729643035-3-mybp6z43.jpg",
+      "posters/still-1798729643035-4-mybp70gv.jpg",
+      "posters/still-1798729643035-5-mybp71y4.jpg"
+    ],
+    "id": 1798729643035,
+    "title": "Ёлки 2",
+    "type": "movie",
+    "year": 2011,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "комедия",
+      "мелодрама"
+    ],
+    "rating": 7,
+    "country": "Россия",
+    "director": "Александр Котт, Александр Баранов, Дмитрий Киселёв, Леван Габриадзе",
+    "cast": "Сергей Светлаков, Иван Ургант, Вера Брежнева, Сергей Безруков, Владимир Меньшов, Гоша Куценко, Александр Головин, Виктор Вержбицкий",
+    "budget": null,
+    "box_office": null,
+    "awards": null,
+    "description": "За этот год много чего произошло, но наступит день, который всё расставит на свои места. Продолжение новогодних историй, которые происходили в жизни героев в фильме «Ёлки».",
+    "poster": "posters/poster-1798729643035-mybp6rpa.jpg",
+    "backdrop": "posters/poster-1798729643035-bg-mybp6uk4.jpg",
+    "duration": "1 ч 46 мин",
+    "link": "https://www.kinopoisk.ru/film/573817/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "cmy4wgiq8"
+    ],
+    "added_at": 1798729659098
+  },
+  {
+    "stills": [
       "posters/still-1798729364098-1-mybp2yg9.jpg",
       "posters/still-1798729364098-2-mybp304g.jpg",
       "posters/still-1798729364098-3-mybp32hd.jpg",
