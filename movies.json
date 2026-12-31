@@ -1,6 +1,48 @@
 [
   {
     "stills": [
+      "posters/still-1798730127461-1-mybpha0l.jpg",
+      "posters/still-1798730127461-2-mybphcj5.jpg",
+      "posters/still-1798730127461-3-mybphf60.jpg",
+      "posters/still-1798730127461-4-mybphhhm.jpg",
+      "posters/still-1798730127461-5-mybphjv0.jpg"
+    ],
+    "id": 1798730127461,
+    "title": "Ёлки 1914",
+    "type": "movie",
+    "year": 2014,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "комедия",
+      "драма"
+    ],
+    "rating": 5.5,
+    "country": "Россия",
+    "director": "Александр Карпиловский, Тимур Бекмамбетов, Александр Котт, Дмитрий Киселёв, Zaur Zaseyev, Olga Kharina, Юрий Быков, Екатерина Телегина, Андрей Кавун",
+    "cast": "Сергей Светлаков, Иван Ургант, Александр Головин, Константин Хабенский, Александр Домогаров, Катерина Шпица, Александр Половцев, Мария Порошина",
+    "budget": "$2,4 млн",
+    "box_office": "$12,8 млн",
+    "awards": null,
+    "description": "100 лет назад, Российская империя… Канун Рождества. Декабрьские пробки, праздничные гулянья, роскошные балы и скромные праздники, титулованные дворяне и обычные крестьяне, царская семья и солдаты первой мировой войны, прогрессивные поэты и первые фигуристы - все было по-другому, за исключением … праздника. Люди готовились, жили, верили, мечтали и ждали настоящего чуда - Рождества!",
+    "poster": "posters/poster-1798730127461-mybph5f7.jpg",
+    "backdrop": "posters/poster-1798730127461-bg-mybph7mn.jpg",
+    "duration": "1 ч 46 мин",
+    "link": "https://www.kinopoisk.ru/film/687193/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "cmy4wgiq8"
+    ],
+    "added_at": 1798730148592
+  },
+  {
+    "stills": [
       "posters/still-1798729887900-1-mybpc4tt.jpg",
       "posters/still-1798729887900-2-mybpc77j.jpg",
       "posters/still-1798729887900-3-mybpc9q4.jpg",
