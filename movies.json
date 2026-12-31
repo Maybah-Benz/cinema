@@ -1,6 +1,47 @@
 [
   {
     "stills": [
+      "posters/still-1798729158339-1-mybowhbm.jpg",
+      "posters/still-1798729158339-2-mybowj0i.jpg",
+      "posters/still-1798729158339-3-mybowkof.jpg",
+      "posters/still-1798729158339-4-mybowm2h.jpg",
+      "posters/still-1798729158339-5-mybownnx.jpg"
+    ],
+    "id": 1798729158339,
+    "title": "Ёлки",
+    "type": "movie",
+    "year": 2010,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "комедия"
+    ],
+    "rating": 7.3,
+    "country": "Россия",
+    "director": "Ярослав Чеважевский, Тимур Бекмамбетов, Ignas Jonynas, Александр Войтинский, Дмитрий Киселёв, Александр Андрющенко",
+    "cast": "Иван Ургант, Сергей Светлаков, Елена Плаксина, Вера Брежнева, Никита Пресняков, Борис Хвошнянский, Алина Булынко, Сергей Походаев",
+    "budget": "$5,8 млн",
+    "box_office": "$25 млн",
+    "awards": null,
+    "description": "События самой новогодней комедии ЁЛКИ происходят в 11 городах: Калиниграде, Казани, Перми, Уфе, Бавлах, Екатеринбурге, Красноярске, Якутске, Новосибирске, Санкт-Петербурге и Москве. Герои фильма — таксист и поп-дива, бизнесмен и актер, сноубордист и лыжник, студент и пенсионерка, пожарник и директриса, вор и милиционер, гастарбайтер и Президент России. Все они оказываются в самый канун Нового года в очень непростой ситуации, выйти из которой им поможет только чудо... или Теория шести рукопожатий, согласно которой каждый человек на земле знает другого через шесть знакомых.",
+    "poster": "posters/poster-1798729158339-mybowdoh.jpg",
+    "backdrop": "posters/poster-1798729158339-bg-mybowfrt.jpg",
+    "duration": "1 ч 30 мин",
+    "link": "https://www.kinopoisk.ru/film/493768/?utm_referrer=www.google.com&socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "cmy4wgiq8"
+    ],
+    "added_at": 1798729173861
+  },
+  {
+    "stills": [
       "posters/still-1798720578289-1-mybjsld1.jpg",
       "posters/still-1798720578289-2-mybjsmtp.jpg",
       "posters/still-1798720578289-3-mybjsob6.jpg",
