@@ -1,6 +1,12 @@
 [
   {
-    "stills": [],
+    "stills": [
+      "posters/still-1798713406712-1-mybfm438.jpg",
+      "posters/still-1798713406712-2-mybfm6vs.jpg",
+      "posters/still-1798713406712-3-mybfm88g.jpg",
+      "posters/still-1798713406712-4-mybfm9ma.jpg",
+      "posters/still-1798713406712-5-mybfmb2d.jpg"
+    ],
     "id": 1798713406712,
     "title": "Начало",
     "type": "movie",
