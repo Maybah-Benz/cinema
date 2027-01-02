@@ -1,6 +1,49 @@
 [
   {
     "stills": [
+      "posters/still-1798883524239-1-mye8t2xw.jpg",
+      "posters/still-1798883524239-2-mye8t4ht.jpg",
+      "posters/still-1798883524239-3-mye8t64v.jpg",
+      "posters/still-1798883524239-4-mye8t8g4.jpg",
+      "posters/still-1798883524239-5-mye8tao6.jpg"
+    ],
+    "id": 1798883524239,
+    "title": "Зелёная миля",
+    "type": "movie",
+    "year": 1999,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "фэнтези",
+      "драма",
+      "криминал"
+    ],
+    "rating": 9.8,
+    "country": "США",
+    "director": "Фрэнк Дарабонт",
+    "cast": "Том Хэнкс, Дэвид Морс, Бонни Хант, Майкл Кларк Дункан, Джеймс Кромвелл, Майкл Джитер, Грэм Грин, Даг Хатчисон",
+    "budget": "$60 млн",
+    "box_office": "$287 млн",
+    "awards": "Премия «САТУРН»: Лучший приключенческий фильм, боевик или триллер, Лучшая мужская роль второго плана Майкл Кларк Дункан, Лучшая женская роль второго плана Патриша Кларксон; Премия «ВЫБОР КРИТИКОВ»: Лучший адаптированный сценарий, Лучшая мужская роль второго плана Майкл Кларк Дункан; Премия «ВЫБОР НАРОДА»: Любимый фильм, Любимый драматический фильм",
+    "description": "Пол Эджкомб — начальник блока смертников в тюрьме «Холодная гора», каждый из узников которого однажды проходит «зеленую милю» по пути к месту казни. Пол повидал много заключённых и надзирателей за время работы. Однако гигант Джон Коффи, обвинённый в страшном преступлении, стал одним из самых необычных обитателей блока.",
+    "poster": "posters/poster-1798883524239-mye8szaf.jpg",
+    "backdrop": "posters/poster-1798883524239-bg-mye8t1jd.jpg",
+    "duration": "3 ч 9 мин",
+    "link": "https://www.kinopoisk.ru/film/435/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "cmy0d62v4"
+    ],
+    "added_at": 1798883541517
+  },
+  {
+    "stills": [
       "posters/still-1798883035035-1-mye8ilfu.jpg",
       "posters/still-1798883035035-2-mye8imjw.jpg",
       "posters/still-1798883035035-3-mye8invi.jpg",
@@ -38,7 +81,6 @@
     "oscar_best_animated": false,
     "franchises": [],
     "collections": [
-      "cmye8kn51",
       "cmxwlwuc7"
     ],
     "added_at": 1798883048527
