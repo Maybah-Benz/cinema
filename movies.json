@@ -1,6 +1,52 @@
 [
   {
     "stills": [
+      "posters/still-1798884767553-1-mye9jq37.jpg",
+      "posters/still-1798884767553-2-mye9jrei.jpg",
+      "posters/still-1798884767553-3-mye9jsug.jpg",
+      "posters/still-1798884767553-4-mye9jtwy.jpg",
+      "posters/still-1798884767553-5-mye9jvfs.jpg"
+    ],
+    "id": 1798884767553,
+    "title": "Человек-бензопила",
+    "type": "series",
+    "year": 2022,
+    "year_end": null,
+    "year_ongoing": true,
+    "seasons": "2 сезона",
+    "episodes": "12 серий",
+    "genres": [
+      "аниме",
+      "мультфильм",
+      "боевик и приключения",
+      "нф и фэнтези",
+      "драма"
+    ],
+    "rating": 8.8,
+    "country": "Япония",
+    "director": null,
+    "cast": "Кикуносукэ Тоя, Томори Кусуноки, Сёго Саката, Файруз Ай, Мария Исэ, Карин Такахаси, Таку Ясиро, Кэндзиро Цуда",
+    "budget": null,
+    "box_office": null,
+    "awards": "Премия «CRUNCHYROLL ANIME AWARDS»: Лучший новый сериал, Лучшая озвучка на английском языке, Лучшая озвучка на испанском языке, Лучшая озвучка на кастильском испанском языке, Лучшая озвучка на немецком языке, Лучшая озвучка на итальянском языке; Премия «JAPAN EXPO AWARDS»: Лучший опенинг; Премия «ANIME TRENDING AWARDS»: Лучшее аниме в жанре экшн или приключения",
+    "description": "Дэндзи хотел жить спокойной жизнью со своей девушкой, но, чтобы расплатиться с оставшимися от отца долгами, был вынужден заниматься нелегальной охотой на демонов и однажды погиб. Его не самый обычный домашний питомец Потита каким-то образом слился с его мертвым телом, и теперь парень способен превращать конечности в бензопилы. Такого ценного кадра нанимает Бюро общественной безопасности, чтобы тот снова охотился на демонов — теперь официально.",
+    "poster": "posters/poster-1798884767553-mye9jmo4.jpg",
+    "backdrop": "posters/poster-1798884767553-bg-mye9joqt.jpg",
+    "duration": null,
+    "link": "https://www.kinopoisk.ru/series/2040161/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "crime",
+      "cmxwm5zh6"
+    ],
+    "added_at": 1798884781699
+  },
+  {
+    "stills": [
       "posters/still-1798884439361-1-mye9coc6.jpg",
       "posters/still-1798884439361-2-mye9cprw.jpg",
       "posters/still-1798884439361-3-mye9cr7a.jpg",
