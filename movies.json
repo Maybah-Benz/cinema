@@ -124,7 +124,9 @@
     "best_year": null,
     "oscar_best_picture": true,
     "oscar_best_animated": false,
-    "franchises": [],
+    "franchises": [
+      "cmxwgzhfy"
+    ],
     "collections": [
       "cmxwlwuc7"
     ],
