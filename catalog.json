@@ -422,5 +422,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1798318587472.png",
     "tint": true
+  },
+  {
+    "id": "cmye9s4km",
+    "name": "Детективы",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1798885162016.png",
+    "tint": true
   }
 ]
