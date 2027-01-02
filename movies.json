@@ -1,6 +1,50 @@
 [
   {
     "stills": [
+      "posters/still-1798882733118-1-mye8c3xk.jpg",
+      "posters/still-1798882733118-2-mye8c5aw.jpg",
+      "posters/still-1798882733118-3-mye8c6vd.jpg",
+      "posters/still-1798882733118-4-mye8c8bs.jpg",
+      "posters/still-1798882733118-5-mye8c9n1.jpg"
+    ],
+    "id": 1798882733118,
+    "title": "Конг: Остров черепа",
+    "type": "movie",
+    "year": 2017,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "боевик",
+      "приключения",
+      "фэнтези"
+    ],
+    "rating": 7.1,
+    "country": "Китай, США",
+    "director": "Джордан Вот-Робертс",
+    "cast": "Том Хиддлстон, Сэмюэл Л. Джексон, Джон Гудман, Бри Ларсон, Цзин Тянь, Тоби Кеббелл, Джон Ортис, Кори Ховкинс",
+    "budget": "$185 млн",
+    "box_office": "$567 млн",
+    "awards": null,
+    "description": "Действие фильма переносит зрителя в 70-е года прошлого века. Главный герой организует экспедицию к Острову Черепа, вечно покрытого туманом, на котором когда-то был пойман Кинг-Конг, чтобы найти пропавшего брата и некую таинственную субстанцию. Во время нелегких поисков путешественникам предстоит столкнуться с кошмарным миром монстров жуткого острова.",
+    "poster": "posters/poster-1798882733118-mye8c0us.jpg",
+    "backdrop": "posters/poster-1798882733118-bg-mye8c2jf.jpg",
+    "duration": "1 ч 58 мин",
+    "link": "https://www.kinopoisk.ru/film/843147/?utm_referrer=www.google.com&socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "cmxwm5zh6",
+      "cmxwlwuc7"
+    ],
+    "added_at": 1798882747005
+  },
+  {
+    "stills": [
       "posters/still-1798731346526-1-mybq7e2d.jpg",
       "posters/still-1798731346526-2-mybq7foj.jpg",
       "posters/still-1798731346526-3-mybq7hhf.jpg",
