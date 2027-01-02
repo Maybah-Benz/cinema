@@ -1922,7 +1922,8 @@
 
   function bestYearOf(i) { return Number(i.best_year || i.year); }
 
-  function isTopNow(i) { return Boolean(i.is_best_of_year) && bestYearOf(i) === CURRENT_YEAR; }
+  function isTopNow(i) { return Boolean(i.is_best_of_year); }
+
 
   function yearLabel(i) {
     const y = String(i.year);
