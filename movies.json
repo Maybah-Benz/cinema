@@ -8888,7 +8888,7 @@
     "rating": 7.7,
     "poster": "posters/poster-1797677583720-my1tkgw7.jpg",
     "link": "https://www.kinopoisk.ru/film/5452841/?socialAlias=MTcwODU0NjEx",
-    "is_best_of_year": true,
+    "is_best_of_year": false,
     "year_end": null,
     "year_ongoing": false,
     "seasons": null,
@@ -8900,7 +8900,7 @@
     "box_office": "$400 млн",
     "awards": "Премия «Бензопила»: Лучший дебютный фильм, Лучшая операторская работа, Лучшая музыка",
     "description": "Когда неудачливый продавец мебели Кларк обнаруживает скрытый портал в другое измерение в подвале своего магазина, он оказывается в бесконечном лабиринте извилистых жёлтых коридоров. В этом мире время и пространство не подчиняются логике, а нечто жуткое может скрываться за каждым углом.",
-    "best_year": 2026,
+    "best_year": null,
     "oscar_best_picture": false,
     "franchises": [],
     "collections": [
