@@ -406,5 +406,13 @@
     "icon_type": "url",
     "icon": "icons/icon-1798318587472.png",
     "tint": true
+  },
+  {
+    "id": "cmye8kn51",
+    "name": "История Жизни",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1798883133760.png",
+    "tint": true
   }
 ]
