@@ -1,6 +1,47 @@
 [
   {
     "stills": [
+      "posters/still-1798883997146-1-mye937bh.jpg",
+      "posters/still-1798883997146-2-mye938xp.jpg"
+    ],
+    "id": 1798883997146,
+    "title": "Выстрел в пустоту",
+    "type": "movie",
+    "year": 2017,
+    "year_end": null,
+    "year_ongoing": false,
+    "seasons": null,
+    "episodes": null,
+    "genres": [
+      "криминал",
+      "драма",
+      "триллер"
+    ],
+    "rating": 8.6,
+    "country": "США",
+    "director": "Рик Роман Во",
+    "cast": "Николай Костер-Вальдау, Омари Хардвик, Джон Бернтал, Лейк Белл, Эмори Коэн, Джеффри Донован, Холт Маккэллани, Эван Джонс",
+    "budget": null,
+    "box_office": null,
+    "awards": null,
+    "description": "Роковая случайность, смертельная трагедия, и вся его жизнь летит под откос... Оказавшись за решеткой, он должен научиться жить по новым законам. Ты должен стать борцом, авторитетом или окажешься жертвой. Какую цену придется заплатить, чтобы выжить в этом аду, из которого нет дороги назад?..",
+    "poster": "posters/poster-1798883997146-mye9347e.jpg",
+    "backdrop": "posters/poster-1798883997146-bg-mye935qk.jpg",
+    "duration": "2 ч 1 мин",
+    "link": "https://www.kinopoisk.ru/film/910353/?socialAlias=MTcwODU0NjEx",
+    "is_best_of_year": false,
+    "best_year": null,
+    "oscar_best_picture": false,
+    "oscar_best_animated": false,
+    "franchises": [],
+    "collections": [
+      "cmye8v82v",
+      "crime"
+    ],
+    "added_at": 1798884011230
+  },
+  {
+    "stills": [
       "posters/still-1798883524239-1-mye8t2xw.jpg",
       "posters/still-1798883524239-2-mye8t4ht.jpg",
       "posters/still-1798883524239-3-mye8t64v.jpg",
