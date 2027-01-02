@@ -56,6 +56,14 @@
     "tint": true
   },
   {
+    "id": "cmye8v82v",
+    "name": "Про Тюрьму",
+    "kind": "collection",
+    "icon_type": "url",
+    "icon": "icons/icon-1798883627434.png",
+    "tint": true
+  },
+  {
     "id": "crime",
     "name": "Про Криминал",
     "kind": "collection",
@@ -221,14 +229,6 @@
     "kind": "collection",
     "icon_type": "url",
     "icon": "icons/icon-1797810489112.png",
-    "tint": true
-  },
-  {
-    "id": "cmye8v82v",
-    "name": "Про Тюрьму",
-    "kind": "collection",
-    "icon_type": "url",
-    "icon": "icons/icon-1798883627434.png",
     "tint": true
   },
   {
